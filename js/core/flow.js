@@ -97,6 +97,7 @@ function flushRewards() {
 
 function handleBossDefeat(boss) {
     if (boss.specialBoss === "regret" && !boss.regretFinal) { regretIntercept(boss); return; }
+    if (boss.specialBoss === "brain" && boss.bs && boss.bs.phase === 1) { brainIntercept(boss); return; }
     bossesDefeated++;
     if (!defeatedBossNames.includes(boss.bossName)) defeatedBossNames.push(boss.bossName);
     bossActive = false;
@@ -182,6 +183,7 @@ function applyPerk(id) {
 
 function chooseBossReward(id) {
     if (gameOver || !pendingBossReward) return;
+    if (pendingBossReward.brainFake) return; // 가짜 보상 화면: 선택 불가 (곧 갈라진다)
     if (pendingBossReward.fake) { regretChooseFake(id); return; }
 
     const info = pendingBossReward;

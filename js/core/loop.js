@@ -41,6 +41,8 @@ function updateTimers() {
         riskLevels.swarm
     );
 
+    interval *= 1.5; // 단어 생성 주기 +50%
+
     spawnTimer = setInterval(() => { if (!testNoSpawn) createWord(); }, interval);
 
     animationTimer = setInterval(updateGame, 30);

@@ -90,6 +90,7 @@ function applyBossBarStyle(boss) {
     let key = boss.specialBoss || "";
     let color = "";
     if (key === "regret") key = boss.regretReal ? "regretReal" : "regretFake";
+    if (key === "brain" && boss.bs && boss.bs.phase === 2) key = "brain2";
     if (key === "impossible" && boss.bs) {
         const st = boss.bs;
         color = st.formless ? "#ffffff" : st.forms[st.current].color;
@@ -228,6 +229,18 @@ function updateSkillDisplay() {
         threatTags.push('<span class="risk-tag">' + regretRun.fakeThreat.name + '</span>');
     }
     html += threatTags.length > 0 ? threatTags.join("") : "없음";
+
+    // 화면 옆 고정 패널에도 같은 내용을 보여준다 (아래로 내려가지 않아도 확인 가능)
+    const panelBody = document.getElementById("buildPanelBody");
+    if (panelBody) {
+        panelBody.innerHTML = html;
+        const nA = abilities.filter(a => abilityLevels[a.id] > 0).length +
+            INFINITE_ABILITIES.filter(a => abilityLevels[a.id] > 0).length;
+        const nR = risks.filter(r => riskLevels[r.id] > 0).length +
+            ["doubleSpawn", "brokenWord"].filter(k => threats[k]).length;
+        document.getElementById("buildCount").innerText =
+            "능력 " + nA + " · 위험 " + nR + " · 보상 " + Object.keys(perks).filter(k => perks[k]).length;
+    }
 
     html += `
         <br>

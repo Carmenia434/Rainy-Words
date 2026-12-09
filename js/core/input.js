@@ -120,7 +120,10 @@ function handleTypingInput() {
     const result = damageWord(exactIndex, attack, true);
     registerResult(result);
     thornPunish(target);
-    if (result && result.reflected) {
+    if (result && result.reflected && target.bs && target.bs.phase === 2) {
+        // 2페이즈 카운터: 화면이 갈라지며 즉사 (부활 효과는 적용)
+        brainCounterKill(target);
+    } else if (result && result.reflected) {
         // 반사 구간: 보스에게 피해를 주지 못하고 플레이어가 공격당한다
         const dealt = loseHp(target.attackPower || getEnemyAttackPower() * 2);
         updateStatus();
@@ -141,7 +144,7 @@ function handleTypingInput() {
                     ? "💨 완벽의 형태가 피해를 회피했습니다!"
                     : "💨 민첩 엘리트가 공격을 회피했습니다!")
                 : "공격 성공! 피해량 " + fmt(result.damage) +
-                  (result.parried ? " ⚔ 패링! 전뇌의 지배자가 2초간 행동 불가!" : "");
+                  (result.parried ? " ⚔ 패링! 전뇌적 유희의 사역이 2초간 행동 불가!" : "");
     } else if (result) {
         message.innerText = result.type.toUpperCase() + " 처치!";
     }
@@ -220,3 +223,16 @@ function handleTypingInput() {
     flushRewards();
     updateSkillDisplay();
 }
+
+// 능력/위험 패널 접기/펼치기 (Tab 키, 머리글 클릭). 입력창 포커스를 빼앗지 않는다.
+(function () {
+    const panel = document.getElementById("buildPanel");
+    if (!panel) return;
+    if (window.innerWidth < 1200) panel.classList.remove("open");
+    const head = document.getElementById("buildPanelHead");
+    head.addEventListener("mousedown", e => e.preventDefault());
+    head.addEventListener("click", () => panel.classList.toggle("open"));
+    document.addEventListener("keydown", e => {
+        if (e.key === "Tab") { e.preventDefault(); panel.classList.toggle("open"); }
+    });
+})();

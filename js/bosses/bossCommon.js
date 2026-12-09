@@ -2,7 +2,7 @@
 // js/bosses/bossCommon.js — 보스 공통: 보스 생성, 공격 예고 링, 보스 효과 정리
 // ====================================
 
-function createBoss(forcedName = null) {
+function createBoss(forcedName = null, opts = {}) {
     bossActive = true;
     bossIntroActive = true;
     bossAttackElapsed = 0;
@@ -42,8 +42,11 @@ function createBoss(forcedName = null) {
         regretReal = regretPrepare();
         if (!regretReal) bossHp = Math.ceil(bossHp * 0.65);
     }
-    snapBossStart = takeSnap();
-    snapBossStart.bossName = name;
+    // 전뇌적 유희의 사역 2페이즈는 1페이즈 시작 시점의 스냅샷을 그대로 둔다 (되감기 = 보스전 처음으로)
+    if (!(opts.phase === 2)) {
+        snapBossStart = takeSnap();
+        snapBossStart.bossName = name;
+    }
 
     let boss = createWordObject(randomBossWord(), "boss", bossHp);
     boss.bossName = name;
@@ -65,13 +68,9 @@ function createBoss(forcedName = null) {
         spawnSilentCommanderMinions(boss);
     } else {
         silentCommanderState = null;
-        if (name === "전뇌의 지배자") {
+        if (name === "전뇌적 유희의 사역") {
             boss.specialBoss = "brain";
-            boss.element.style.color = "#3b4541";
-            boss.element.style.textShadow =
-                "0 0 8px #2dff7a, 0 0 18px #19c75a, 0 0 32px #0a8f3a";
-            boss.bs = { disruptClock: 0, current: null, flipAxis: null,
-                        attackClock: 0, reflectClock: 0 };
+            initBrainBoss(boss, opts.phase === 2 ? 2 : 1);
         } else if (name === "타오르는 재앙의 씨앗") {
             boss.specialBoss = "seed";
             boss.bs = { attackClock: 0, igniteClock: 0,
@@ -88,10 +87,11 @@ function createBoss(forcedName = null) {
         }
     }
 
-    document.getElementById("bossNameText").innerText = "⚠ " + name + " ⚠";
+    const shownName = boss.displayName || name;
+    document.getElementById("bossNameText").innerText = "⚠ " + shownName + " ⚠";
     updateBossHeader(boss);
     document.getElementById("bossAlert").style.display = "block";
-    document.getElementById("bossIntroName").innerText = name;
+    document.getElementById("bossIntroName").innerText = shownName;
     document.getElementById("bossIntroOverlay").style.display = "flex";
     message.innerText = "보스가 등장합니다! 잠시 후 전투가 시작됩니다.";
 
