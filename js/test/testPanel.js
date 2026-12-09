@@ -3,7 +3,61 @@
 // ====================================
 
 // 테스트 패널 마크업을 #message 앞에 삽입한다 (이 파일을 로드하지 않으면 패널이 나타나지 않는다)
-document.getElementById("message").insertAdjacentHTML("beforebegin", "<div id=\"testPanel\">\n    <strong>\ud83d\udee0 \ud14c\uc2a4\ud2b8 \ud328\ub110</strong>\n    <div class=\"testRow\">\n        <span>\uc5d8\ub9ac\ud2b8</span>\n        <button onclick=\"testSpawnElite('ironArm')\">\ucca0\uc644</button>\n        <button onclick=\"testSpawnElite('agile')\">\ubbfc\ucca9</button>\n        <button onclick=\"testSpawnElite('madness')\">\uad11\uae30</button>\n        <button onclick=\"testSpawnElite('balance')\">\uade0\ud615</button>\n    </div>\n    <div class=\"testRow\">\n        <span>\ubcf4\uc2a4</span>\n        <button onclick=\"testSpawnBoss('\uce68\ubb35\uc758 \uc9c0\ud718\uad00')\">\uce68\ubb35\uc758 \uc9c0\ud718\uad00</button>\n        <button onclick=\"testSpawnBoss('\uce68\ubab0\ud55c \uacb0\ud54d\uc758 \ud30c\ub3c4')\">\uce68\ubab0\ud55c \uacb0\ud54d\uc758 \ud30c\ub3c4</button>\n        <button onclick=\"testSpawnBoss('\ud6c4\ud68c\uc640 \ube44\uba85\uc758 \uc0ac\ub791')\">\ud6c4\ud68c\uc640 \ube44\uba85\uc758 \uc0ac\ub791</button>\n        <button onclick=\"testSpawnBoss('\uc804\ub1cc\uc758 \uc9c0\ubc30\uc790')\">\uc804\ub1cc\uc758 \uc9c0\ubc30\uc790</button>\n        <button onclick=\"testSpawnBoss('\ud0c0\uc624\ub974\ub294 \uc7ac\uc559\uc758 \uc528\uc557')\">\ud0c0\uc624\ub974\ub294 \uc7ac\uc559\uc758 \uc528\uc557</button>\n        <button onclick=\"testSpawnBoss('\ubd88\uac00\ub2a5\uc758 \uc0ac\uace0\uc640 \uc2e4\ud604')\">\ubd88\uac00\ub2a5\uc758 \uc0ac\uace0\uc640 \uc2e4\ud604</button>\n    </div>\n    <div class=\"testRow\">\n        <span>\ub2e8\uc5b4</span>\n        <button onclick=\"testSpawnWords(1)\">\uc77c\ubc18 \ub2e8\uc5b4 +1</button>\n        <button onclick=\"testSpawnWords(5)\">+5</button>\n        <button onclick=\"testSpawnWords(10)\">+10</button>\n        <button onclick=\"testClearWords()\">\ub2e8\uc5b4 \ubaa8\ub450 \uc81c\uac70</button>\n        <button id=\"spawnBtn\" onclick=\"toggleTestSpawn()\">\uc790\ub3d9 \uc0dd\uc131: ON</button>\n    </div>\n    <div class=\"testRow\">\n        <span>\uc0c1\ud0dc</span>\n        <button onclick=\"testHeal()\">\uccb4\ub825 \ucd5c\ub300 \ud68c\ubcf5</button>\n        <button onclick=\"testKillBoss()\">\ubcf4\uc2a4 \uc989\uc2dc \ucc98\uce58</button>\n        <button onclick=\"testToggleThreat('doubleSpawn')\">\uc704\ud611: \uc30d\ub465\uc774 \uc2b5\uaca9</button>\n        <button onclick=\"testToggleThreat('brokenWord')\">\uc704\ud611: \uad34\uc774 \uc65c\uace1</button>\n    </div>\n    <div class=\"testRow\">\n        <span>\ubcf4\uc0c1</span>\n        <select id=\"testPerkSel\"></select>\n        <button onclick=\"testGrantPerk()\">\ubcf4\uc2a4 \ubcf4\uc0c1 \ubd80\uc5ec</button>\n    </div>\n    <div class=\"testRow\">\n        <span>\ub2a5\ub825</span>\n        <select id=\"testAbilitySel\"></select>\n        <button onclick=\"testGrantAbility()\">\ub2a5\ub825 Lv+1</button>\n        <select id=\"testRiskSel\"></select>\n        <button onclick=\"testGrantRisk()\">\uc704\ud611 Lv+1</button>\n    </div>\n    <div class=\"testRow\">\n        <span>\uae30\ud0c0</span>\n        <button onclick=\"testAddBossKill()\">\ubcf4\uc2a4 \ucc98\uce58 \uc218 +1</button>\n        <button id=\"godBtn\" onclick=\"toggleGodMode()\">\ubb34\uc801: OFF</button>\n        <button onclick=\"testLevelUp()\">\ub808\ubca8 \uc5c5</button>\n        <button id=\"atkBtn\" onclick=\"toggleTestAttack()\">\uacf5\uaca9\ub825 9999: OFF</button>\n    </div>\n</div>\n");
+document.getElementById("message").insertAdjacentHTML("beforebegin", `<div id="testPanel">
+    <strong>🛠 테스트 패널</strong>
+    <div class="testRow">
+        <span>엘리트</span>
+        <button onclick="testSpawnElite('ironArm')">철완</button>
+        <button onclick="testSpawnElite('agile')">민첩</button>
+        <button onclick="testSpawnElite('madness')">광기</button>
+        <button onclick="testSpawnElite('balance')">균형</button>
+    </div>
+    <div class="testRow">
+        <span>보스</span>
+        <button onclick="testSpawnBoss('침묵의 지휘관')">침묵의 지휘관</button>
+        <button onclick="testSpawnBoss('침몰한 결핍의 파도')">침몰한 결핍의 파도</button>
+        <button onclick="testSpawnBoss('후회와 비명의 사랑')">후회와 비명의 사랑</button>
+        <button onclick="testSpawnBoss('전뇌적 유희의 사역')">전뇌적 유희의 사역</button>
+        <button onclick="testSpawnBrainPhase2()">전뇌 2페이즈</button>
+        <button onclick="testSpawnBoss('타오르는 재앙의 씨앗')">타오르는 재앙의 씨앗</button>
+        <button onclick="testSpawnBoss('불가능의 사고와 실현')">불가능의 사고와 실현</button>
+    </div>
+    <div class="testRow">
+        <span>단어</span>
+        <button onclick="testSpawnWords(1)">일반 단어 +1</button>
+        <button onclick="testSpawnWords(5)">+5</button>
+        <button onclick="testSpawnWords(10)">+10</button>
+        <button onclick="testClearWords()">단어 모두 제거</button>
+        <button id="spawnBtn" onclick="toggleTestSpawn()">자동 생성: ON</button>
+    </div>
+    <div class="testRow">
+        <span>상태</span>
+        <button onclick="testHeal()">체력 최대 회복</button>
+        <button onclick="testKillBoss()">보스 즉시 처치</button>
+        <button onclick="testToggleThreat('doubleSpawn')">위협: 쌍둥이 습격</button>
+        <button onclick="testToggleThreat('brokenWord')">위협: 괴이 왜곡</button>
+    </div>
+    <div class="testRow">
+        <span>보상</span>
+        <select id="testPerkSel"></select>
+        <button onclick="testGrantPerk()">보스 보상 부여</button>
+    </div>
+    <div class="testRow">
+        <span>능력</span>
+        <select id="testAbilitySel"></select>
+        <button onclick="testGrantAbility()">능력 Lv+1</button>
+        <select id="testRiskSel"></select>
+        <button onclick="testGrantRisk()">위협 Lv+1</button>
+    </div>
+    <div class="testRow">
+        <span>기타</span>
+        <button onclick="testAddBossKill()">보스 처치 수 +1</button>
+        <button id="godBtn" onclick="toggleGodMode()">무적: OFF</button>
+        <button onclick="testLevelUp()">레벨 업</button>
+        <button id="atkBtn" onclick="toggleTestAttack()">공격력 9999: OFF</button>
+    </div>
+</div>
+`);
 
 
 function toggleGodMode() {
@@ -32,6 +86,14 @@ function testSpawnBoss(name) {
         return;
     }
     createBoss(name);
+}
+
+function testSpawnBrainPhase2() {
+    if (!gameRunning || bossActive || gameOver) {
+        message.innerText = "[테스트] 게임 진행 중(보스전 제외)에만 소환할 수 있습니다.";
+        return;
+    }
+    createBoss(BRAIN_NAME1, { phase: 2 });
 }
 
 function toggleTestAttack() {
