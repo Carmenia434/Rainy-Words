@@ -187,3 +187,15 @@ button {
     .word { font-size: 15px; }
     .boss { font-size: 34px; }
 }
+
+/* 능력/위험 확인 패널: 화면 옆에 고정 (Tab 키 또는 머리글 클릭으로 접기/펼치기) */
+#buildPanel { text-align: left; position: fixed; right: 8px; top: 70px; width: 250px; max-height: 78vh; z-index: 20;
+    background: rgba(10,16,28,.92); border: 1px solid #526b86; border-radius: 8px;
+    font-size: 12px; line-height: 1.7; color: #e8f1ff; overflow: hidden; }
+#buildPanelHead { padding: 5px 10px; cursor: pointer; background: rgba(60,90,130,.45); font-weight: bold;
+    user-select: none; }
+#buildPanelHead small { float: right; opacity: .6; font-weight: normal; }
+#buildPanelBody { padding: 6px 10px 8px; max-height: calc(78vh - 30px); overflow-y: auto; }
+#buildPanel:not(.open) #buildPanelBody { display: none; }
+@media (max-width: 1199px) { #buildPanel { top: auto; bottom: 8px; width: 220px; opacity: .96; }
+    #buildPanelBody { max-height: 45vh; } }

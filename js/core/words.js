@@ -298,7 +298,7 @@ function createWordObject(name, type, hpValue) {
     return word;
 }
 
-// 전뇌의 지배자: 단어를 자모로 분리해서 보여준다 (입력은 원래 단어 그대로)
+// 전뇌적 유희의 사역: 단어를 자모로 분리해서 보여준다 (입력은 원래 단어 그대로)
 let jamoMode = false;
 
 const JAMO_INIT = "ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ".split("");

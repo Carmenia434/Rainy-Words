@@ -86,11 +86,15 @@
 }
 @keyframes darkFlicker { from { opacity: .93; } to { opacity: .55; } }
 #game.brain-blur .word { filter: blur(3px); }
+#game.brain-blur2 .word { filter: blur(6px); }
+#game.brain-blur2 .word.boss { filter: blur(4px); }
 .word.parry-stun { filter: brightness(1.8) drop-shadow(0 0 10px #fff); }
 #grayOverlay {
     display: none; position: absolute; inset: 0;
     background: rgba(128,128,128,.8); z-index: 6; pointer-events: none;
 }
+#grayOverlay.deep { background: rgba(118,118,118,.96); }
+.word.boss.counter { filter: drop-shadow(0 0 14px #ff0000) brightness(1.4) saturate(1.6); }
 .waveChip { position: absolute; transform: translateX(-50%); z-index: 4; padding: 4px 10px;
     border: 1px dashed #7fd7ff; border-radius: 10px; background: rgba(10,30,50,.88);
     color: #dff6ff; font-weight: bold; font-size: 16px; line-height: 1.2; text-align: center;
@@ -188,7 +192,7 @@
 }
 
 /* 보스 보상 능력 효과 */
-/* 푸르가토리움: 남은 단어 (전뇌의 지배자 색, 체력바 없음) */
+/* 푸르가토리움: 남은 단어 (전뇌적 유희의 사역 색, 체력바 없음) */
 .purgatory-ghost {
     position: absolute; transform: translateX(-50%); z-index: 2; pointer-events: none;
     font-weight: bold; font-size: 18px; white-space: nowrap; min-width: 75px; text-align: center;
@@ -348,7 +352,16 @@
 [data-bb="silentCommander"] #bossBar { background: rgba(255,255,255,.14); box-shadow: 0 0 0 1px #fff; }
 [data-bb="silentCommander"] #bossBarFill { background: #000; box-shadow: 0 0 0 1px #fff inset; }
 
-/* 전뇌의 지배자: 초록 + 노이즈 */
+/* 전뇌적 지배의 자비(2페이즈): 검붉은 그라데이션 + 노이즈 */
+#bossAlert[data-bb="brain2"] { --bc: #ff3b3b; }
+[data-bb="brain2"] #bossBarFill { background: linear-gradient(90deg,#2a0006,#8a0f1d 55%,#ff2a2a);
+    animation: bbGlitch .9s steps(1) infinite; }
+[data-bb="brain2"] #bossBarFill::after { content: ""; position: absolute; inset: 0; opacity: .6; mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='20'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9 .6' numOctaves='2' seed='3'/><feColorMatrix type='saturate' values='0'/></filter><rect width='120' height='20' filter='url(%23n)'/></svg>");
+    animation: bbNoise .35s steps(4) infinite; }
+[data-bb="brain2"] #bossBarGlow { opacity: .8; background: linear-gradient(90deg,#3a0008,#c40000,#3a0008); }
+
+/* 전뇌적 유희의 사역: 초록 + 노이즈 */
 #bossAlert[data-bb="brain"] { --bc: #2dff7a; }
 [data-bb="brain"] #bossBarFill { background: linear-gradient(90deg,#14a04a,#2dff7a);
     animation: bbGlitch 1.3s steps(1) infinite; }

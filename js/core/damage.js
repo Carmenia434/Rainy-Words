@@ -179,11 +179,11 @@ function damageWord(index, damage, direct = false) {
             return { alive: true, damage: 0, protected: true };
         }
     }
-    // 전뇌의 지배자: 반사 구간에 직접 공격하면 피해 없이 역공당한다
+    // 전뇌적 유희의 사역: 반사 구간에 직접 공격하면 피해 없이 역공당한다
     if (direct && word.reflecting) {
         return { alive: true, damage: 0, reflected: true };
     }
-    // 전뇌의 지배자: 공격 대기 시간이 50% 이상 남았을 때 직접 공격하면 패링
+    // 전뇌적 유희의 사역: 공격 대기 시간이 50% 이상 남았을 때 직접 공격하면 패링
     if (direct && word.specialBoss === "brain" && word.telegraph &&
         word.telegraph.left >= word.telegraph.duration * 0.5) {
         damage *= 2;
