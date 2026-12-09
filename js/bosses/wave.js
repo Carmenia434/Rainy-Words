@@ -66,6 +66,7 @@ function waveApplyForm(boss) {
     boss.element.style.transition = "color .6s";
     boss.element.style.color = f.color;
     boss.element.style.textShadow = f.glow;
+    applyBossBarStyle(boss); // 상단 체력바 색도 형태를 따라감
 }
 
 // ---------- 입력용 칩 (방어 / 무기 줍기 / 접근 / 이탈) ----------

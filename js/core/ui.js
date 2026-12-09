@@ -84,8 +84,36 @@ function updateWordHealth(word) {
     if (word.type === "boss") updateBossHeader(word);
 }
 
+// 보스별 체력바 색/연출 (css/boss.css의 [data-bb] 규칙과 짝)
+function applyBossBarStyle(boss) {
+    const alert = document.getElementById("bossAlert");
+    let key = boss.specialBoss || "";
+    let color = "";
+    if (key === "regret") key = boss.regretReal ? "regretReal" : "regretFake";
+    if (key === "impossible" && boss.bs) {
+        const st = boss.bs;
+        color = st.formless ? "#ffffff" : st.forms[st.current].color;
+        let sub = document.getElementById("bossSubBars");
+        if (sub.children.length !== st.forms.length) {
+            sub.innerHTML = st.forms.map(() => "<div class='sub'><i></i></div>").join("");
+        }
+        const cap = boss.maxHp * IMPOSSIBLE_CAP_RATIO;
+        const SUB_ORDER = ["fore", "perfect", "order", "doubt"]; // 빨강, 파랑, 보라, 노랑
+        st.forms.forEach((f, i) => {
+            const el = sub.children[SUB_ORDER.indexOf(f.id)];
+            el.style.setProperty("--sc", f.color);
+            el.classList.toggle("cur", !st.formless && i === st.current && !f.banned);
+            el.firstChild.style.width = (f.banned ? 0 : Math.max(0, 1 - f.stored / cap) * 100) + "%"; // 남은 형태 체력
+        });
+    }
+    if (key === "wave" && boss.bs) color = WAVE_FORMS[boss.bs.form].color;
+    if (alert.dataset.bb !== key) alert.dataset.bb = key;
+    if (color) alert.style.setProperty("--bc", color); else alert.style.removeProperty("--bc");
+}
+
 // 화면 맨 위 보스 이름 + 체력바
 function updateBossHeader(boss) {
+    applyBossBarStyle(boss);
     const pct = Math.max(0, boss.hp / boss.maxHp * 100);
     document.getElementById("bossBarFill").style.width = pct + "%";
     document.getElementById("bossBarText").innerText =
