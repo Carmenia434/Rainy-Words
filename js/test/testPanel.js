@@ -50,6 +50,13 @@ document.getElementById("message").insertAdjacentHTML("beforebegin", `<div id="t
         <button onclick="testGrantRisk()">위협 Lv+1</button>
     </div>
     <div class="testRow">
+        <span>밸런스</span>
+        <button onclick="testBalanceShow()">기록 보기</button>
+        <button onclick="testBalanceCopy()">CSV 복사</button>
+        <button onclick="testBalanceClear()">기록 초기화</button>
+    </div>
+    <pre id="balanceOut" style="display:none;text-align:left;white-space:pre-wrap;font-size:11px;margin:6px 0 0"></pre>
+    <div class="testRow">
         <span>기타</span>
         <button onclick="testAddBossKill()">보스 처치 수 +1</button>
         <button id="godBtn" onclick="toggleGodMode()">무적: OFF</button>
@@ -142,6 +149,7 @@ function testHeal() {
 }
 
 function testKillBoss() {
+    balanceDiscard(); // 즉시 처치는 밸런스 기록에서 제외
     if (!bossActive || bossIntroActive || gameOver) {
         message.innerText = "[테스트] 보스전 중에만 사용할 수 있습니다.";
         return;
@@ -260,4 +268,33 @@ function testAddBossKill() {
         " → 단어 난이도 목표 " +
         Math.min(34, 5 + bossesDefeated * WORD_DIFFICULTY_PER_BOSS);
     updateStatus();
+}
+
+// ====================================
+// 밸런스 기록 보기 / 복사 / 초기화 (js/core/balance.js)
+// ====================================
+
+function testBalanceShow() {
+    const out = document.getElementById("balanceOut");
+    if (out.style.display !== "none") { out.style.display = "none"; return; }
+    const last = balanceLog.slice(-8).map(r =>
+        r.boss + " " + r.result + " " + r.sec + "초 받은 피해 " + r.taken + " (" + r.hits + "회)" +
+        (r.result === "패" ? " 보스 잔여 " + r.bossHpLeftPct + "%" : "") + (r.cheat ? " [치트]" : ""));
+    out.innerText = "[요약]\n" + (balanceSummary().join("\n") || "기록 없음") +
+        "\n\n[최근 " + last.length + "판]\n" + last.join("\n");
+    out.style.display = "block";
+}
+
+function testBalanceCopy() {
+    const csv = balanceCsv();
+    const done = () => { message.innerText = "[테스트] 밸런스 기록 " + balanceLog.length + "판을 CSV로 복사했습니다."; };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(csv).then(done, () => { console.log(csv); message.innerText = "[테스트] 복사 실패: 콘솔(F12)에 출력했습니다."; });
+    else { console.log(csv); message.innerText = "[테스트] 복사 불가: 콘솔(F12)에 출력했습니다."; }
+}
+
+function testBalanceClear() {
+    balanceLog = [];
+    balanceSave();
+    document.getElementById("balanceOut").style.display = "none";
+    message.innerText = "[테스트] 밸런스 기록을 초기화했습니다.";
 }

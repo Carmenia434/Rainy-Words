@@ -29,7 +29,7 @@ const WAVE_PATTERN_NAME = { aim: "조준 사격", block: "방어 태세", plant:
 
 let waveState = null;
 
-function waveUnit() { return getEnemyAttackPower(); }
+function waveUnit() { return getEnemyAttackPower() * bossBalance("침몰한 결핍의 파도").atk; }
 
  // '공격력의 1배' = 일반 단어의 공격력
 

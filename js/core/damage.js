@@ -47,6 +47,7 @@ function loseHpTrue(damage) {
     void flash.offsetWidth;
     flash.classList.add("active");
     showDamagePopup("-" + damage + "!");
+    balanceDamage(damage);
     return damage;
 }
 
@@ -98,6 +99,7 @@ function loseHp(damage) {
         invulnMs = 2000;
         game.classList.add("invuln");
     }
+    balanceDamage(damage);
     return damage;
 }
 

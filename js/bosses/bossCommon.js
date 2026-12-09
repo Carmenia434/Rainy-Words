@@ -36,6 +36,8 @@ function createBoss(forcedName = null, opts = {}) {
     if (!usedBossNames.includes(name)) usedBossNames.push(name);
     let bossHp = 150 + stage * 25;
     bossHp = Math.ceil(bossHp * (1 + 0.15 * riskLevels.strongWords));
+    const bal = bossBalance(name);
+    bossHp = Math.ceil(bossHp * bal.hp);
 
     let regretReal = false;
     if (name === "후회와 비명의 사랑") {
@@ -59,7 +61,7 @@ function createBoss(forcedName = null, opts = {}) {
     boss.y = Math.round(game.clientHeight / 2 - 35);
     boss.element.style.left = "50%";
     boss.element.style.top = boss.y + "px";
-    boss.attackPower = getEnemyAttackPower() * 2;
+    boss.attackPower = Math.round(getEnemyAttackPower() * 2 * bal.atk * 100) / 100;
 
     if (name === "침묵의 지휘관") {
         boss.specialBoss = "silentCommander";
@@ -87,6 +89,7 @@ function createBoss(forcedName = null, opts = {}) {
         }
     }
 
+    balanceStart(boss, name, opts);
     const shownName = boss.displayName || name;
     document.getElementById("bossNameText").innerText = "⚠ " + shownName + " ⚠";
     updateBossHeader(boss);

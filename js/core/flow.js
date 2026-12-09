@@ -96,6 +96,7 @@ function flushRewards() {
 // ====================================
 
 function handleBossDefeat(boss) {
+    if (!(boss.specialBoss === "brain" && boss.bs && boss.bs.phase === 1)) balanceEnd("승", boss);
     if (boss.specialBoss === "regret" && !boss.regretFinal) { regretIntercept(boss); return; }
     if (boss.specialBoss === "brain" && boss.bs && boss.bs.phase === 1) { brainIntercept(boss); return; }
     bossesDefeated++;
@@ -347,6 +348,8 @@ function chooseUpgrade(abilityId, riskId) {
 // ====================================
 
 function endGame() {
+
+    balanceEnd("패");
 
     if (tryRewind()) return;
 

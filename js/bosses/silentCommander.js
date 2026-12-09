@@ -25,7 +25,7 @@ function createCommanderMinion(role, label, x, y, usedWords) {
     word.element.style.left = x + "px";
     word.element.style.top = y + "px";
     setWordLabel(word, label);
-    word.attackPower = getEnemyAttackPower() * 2; // 일반 단어의 2배 공격력
+    word.attackPower = Math.round(getEnemyAttackPower() * 2 * bossBalance("침묵의 지휘관").atk * 100) / 100; // 일반 단어의 2배 공격력 × 밸런스 계수
 
     if (role === "wall") {
         word.isWall = true;

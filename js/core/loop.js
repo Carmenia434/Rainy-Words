@@ -203,6 +203,7 @@ function updateGame() {
     if (bossActive) {
         const boss = fallingWords.find(word => word.type === "boss");
         if (!boss) return;
+        balanceTick(30);
 
         if (boss.specialBoss === "silentCommander") {
             updateSilentCommander(30);
