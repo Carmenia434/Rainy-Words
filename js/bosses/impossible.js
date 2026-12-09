@@ -259,6 +259,7 @@ function updateImpossibleFx(boss) {
         el.classList.toggle("current", !st.formless && i === st.current);
     });
     document.getElementById("bodyDark").classList.toggle("show", st.formless);
+    applyBossBarStyle(boss); // 상단 체력바 색 + 형태별 4등분 체력
 }
 
 function showBossShockwave() {

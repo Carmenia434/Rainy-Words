@@ -317,21 +317,75 @@
 #bodyDark.show { opacity: 1; }
 
 #bossAlert {
+    --bc: #ff7777;
     display: none; position: absolute; top: 8px; left: 50%;
     transform: translateX(-50%); width: 80%;
-    padding: 5px 12px 4px; border: 1px solid rgba(255,85,85,.8);
-    border-radius: 12px; background: rgba(90,12,25,.85);
-    color: #ff7777; font-size: 14px; font-weight: bold; text-align: center;
-    text-shadow: 0 0 12px red; z-index: 7; pointer-events: none;
-    animation: bossAlertPulse 1.2s infinite alternate;
+    padding: 2px 4px; background: none; border: none;
+    color: var(--bc); font-size: 14px; font-weight: bold; text-align: center;
+    text-shadow: 0 0 10px var(--bc), 0 1px 3px #000; z-index: 7; pointer-events: none;
 }
-#bossBar { height: 8px; margin-top: 3px; background: #3a1018; border-radius: 4px; overflow: hidden; }
-#bossBarFill { height: 100%; width: 100%; background: linear-gradient(90deg,#ff3b3b,#ff8a5c); }
-#bossBarText { font-size: 10px; color: #ffd0d0; text-shadow: none; }
-@keyframes bossAlertPulse {
-    from { box-shadow: 0 0 5px rgba(255,50,70,.25); }
-    to { box-shadow: 0 0 18px rgba(255,50,70,.75); }
-}
+/* 보스 체력바: 보스마다 data-bb 값으로 색/연출이 달라진다 (js/core/ui.js applyBossBarStyle) */
+#bossBarWrap { position: relative; margin-top: 4px; }
+#bossBarGlow { position: absolute; inset: -5px -4px; border-radius: 10px; filter: blur(7px);
+    opacity: 0; pointer-events: none; }
+#bossBar { position: relative; height: 10px; background: rgba(0,0,0,.55); border-radius: 5px;
+    overflow: hidden; box-shadow: 0 0 0 1px rgba(255,255,255,.12) inset; }
+#bossBarFill { position: relative; height: 100%; width: 100%; border-radius: 5px;
+    background: linear-gradient(90deg,#ff3b3b,#ff8a5c); }
+#bossBarMark { display: none; position: absolute; left: 50%; top: -3px; bottom: -3px; width: 3px;
+    margin-left: -1.5px; background: #1b2230; border-radius: 1px; z-index: 2;
+    box-shadow: 0 0 0 1px rgba(255,255,255,.8); }
+#bossBarText { margin-top: 2px; font-size: 10px; color: #fff; opacity: .85; text-shadow: 0 1px 2px #000; }
+#bossSubBars { display: none; gap: 3px; margin-top: 3px; }
+#bossSubBars .sub { flex: 1; height: 6px; background: rgba(0,0,0,.55); border-radius: 3px; overflow: hidden;
+    box-shadow: 0 0 0 1px rgba(255,255,255,.12) inset; }
+#bossSubBars .sub i { display: block; height: 100%; width: 100%; background: var(--sc); border-radius: 3px;
+    box-shadow: 0 0 6px var(--sc); }
+#bossSubBars .sub.cur { box-shadow: 0 0 0 1px #fff; }
+
+/* 침묵의 지휘관: 검정 + 하얀 테두리 */
+#bossAlert[data-bb="silentCommander"] { --bc: #fff; }
+[data-bb="silentCommander"] #bossBar { background: rgba(255,255,255,.14); box-shadow: 0 0 0 1px #fff; }
+[data-bb="silentCommander"] #bossBarFill { background: #000; box-shadow: 0 0 0 1px #fff inset; }
+
+/* 전뇌의 지배자: 초록 + 노이즈 */
+#bossAlert[data-bb="brain"] { --bc: #2dff7a; }
+[data-bb="brain"] #bossBarFill { background: linear-gradient(90deg,#14a04a,#2dff7a);
+    animation: bbGlitch 1.3s steps(1) infinite; }
+[data-bb="brain"] #bossBarFill::after { content: ""; position: absolute; inset: 0; opacity: .55; mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='20'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9 .6' numOctaves='2' seed='3'/><feColorMatrix type='saturate' values='0'/></filter><rect width='120' height='20' filter='url(%23n)'/></svg>");
+    animation: bbNoise .45s steps(4) infinite; }
+@keyframes bbNoise { 0% { background-position: 0 0; } 25% { background-position: -37px 6px; }
+    50% { background-position: 21px -9px; } 75% { background-position: -64px 3px; } 100% { background-position: 9px 12px; } }
+@keyframes bbGlitch { 0%,100% { transform: none; filter: none; } 8% { transform: translateX(2px); filter: hue-rotate(25deg) brightness(1.4); }
+    12% { transform: translateX(-3px); } 16% { transform: none; filter: none; } 62% { transform: translateX(-2px); filter: brightness(.7); }
+    65% { transform: none; filter: none; } }
+
+/* 타오르는 재앙의 씨앗: 청록 + 불타는 주황 그림자 */
+#bossAlert[data-bb="seed"] { --bc: #19e6c8; }
+[data-bb="seed"] #bossBarFill { background: linear-gradient(90deg,#0fb5a0,#3dffe0); }
+[data-bb="seed"] #bossBarGlow { opacity: 1; background: linear-gradient(90deg,#ff3b00,#ff9a1f,#ffd24a,#ff6a00);
+    animation: bbFlame .7s ease-in-out infinite alternate; }
+@keyframes bbFlame { from { opacity: .65; transform: scaleY(.9); } to { opacity: 1; transform: scaleY(1.25); } }
+
+/* 불가능의 사고와 실현: 현재 형태 색 + 형태별 4등분 체력 */
+[data-bb="impossible"] #bossBarFill { background: var(--bc); box-shadow: 0 0 8px var(--bc); }
+[data-bb="impossible"] #bossSubBars { display: flex; }
+
+/* 침몰한 결핍의 파도: 빛깔 있는 하얀색 + 형태색 그림자 + 50% 절단 */
+[data-bb="wave"] #bossBarFill { background: linear-gradient(90deg,#fff,color-mix(in srgb,var(--bc) 30%,#fff)); }
+[data-bb="wave"] #bossBarGlow { opacity: .95; background: linear-gradient(90deg,transparent,var(--bc),transparent 100%);
+    transition: background .6s; }
+[data-bb="wave"] #bossBarMark { display: block; }
+
+/* 후회와 비명의 사랑: 가짜 = 시안(마젠타 그라데이션), 진짜 = 마젠타(시안 그라데이션) */
+#bossAlert[data-bb="regretFake"] { --bc: #00e5ff; }
+#bossAlert[data-bb="regretReal"] { --bc: #ff2bd6; }
+[data-bb="regretFake"] #bossBarFill { background: linear-gradient(90deg,#00e5ff 20%,#ff2bd6); }
+[data-bb="regretReal"] #bossBarFill { background: linear-gradient(90deg,#ff2bd6 20%,#00e5ff); }
+[data-bb="regretFake"] #bossBarGlow { opacity: .7; background: linear-gradient(90deg,#00e5ff,#ff2bd6); }
+[data-bb="regretReal"] #bossBarGlow { opacity: .7; background: linear-gradient(90deg,#ff2bd6,#00e5ff); }
+
 #bossIntroOverlay {
     display: none; position: absolute; inset: 0; z-index: 9;
     align-items: center; justify-content: center; flex-direction: column;
