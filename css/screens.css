@@ -1,0 +1,189 @@
+/* ====================================
+   css/screens.css — 레벨업/보상 화면, 등급 색, 메시지·스킬 표시, 테스트 패널, 모바일 대응
+   ==================================== */
+
+
+#inputArea { margin: 20px; }
+
+input {
+    width: 75%;
+    max-width: 350px;
+    padding: 13px;
+    font-size: 18px;
+    border-radius: 8px;
+    border: none;
+    text-align: center;
+}
+
+/* 보스 보상/위험 카드 */
+.upgradeCard.bossReward { border-color: #ffd36b; }
+.upgradeCard.bossReward:hover { border-color: #fff0b0; }
+.upgradeCard .tag-boss { color: #ffd36b; font-size: 12px; text-align: center; }
+
+#testPanel {
+    margin: 10px auto;
+    padding: 8px 10px;
+    max-width: 640px;
+    border: 1px dashed #888;
+    border-radius: 8px;
+    font-size: 13px;
+    text-align: center;
+}
+#testPanel .testRow {
+    margin-top: 6px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    justify-content: center;
+    align-items: center;
+}
+#testPanel .testRow span { font-weight: bold; margin-right: 4px; }
+#testPanel select { background: #0d2a33; color: #cfefff; border: 1px solid #2a7a90; border-radius: 6px; padding: 4px; max-width: 150px; }
+#testPanel button { padding: 4px 8px; font-size: 12px; margin: 0; }
+
+button {
+    padding: 12px 20px;
+    background: #00bcd4;
+    border: none;
+    border-radius: 8px;
+    color: white;
+    cursor: pointer;
+    margin: 5px;
+}
+
+#message {
+    min-height: 25px;
+    color: #55e6ff;
+    margin: 10px;
+}
+
+#selectedSkills {
+    max-width: 700px;
+    margin: 15px auto;
+    font-size: 13px;
+    color: #b5c9df;
+}
+
+.skill-tag, .risk-tag {
+    display: inline-block;
+    padding: 6px;
+    margin: 3px;
+    border-radius: 5px;
+}
+
+.skill-tag {
+    background: #17483f;
+    color: #69edb3;
+}
+
+.risk-tag {
+    background: #512b38;
+    color: #ff9292;
+}
+
+/* 레벨업 화면 */
+
+#upgradeScreen {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    background: rgba(0,0,0,.92);
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+    overflow-y: auto;
+}
+
+.upgradeBox {
+    width: 100%;
+    max-width: 900px;
+}
+
+.upgradeBox h2 { color: #55e6ff; }
+
+.upgradeCards {
+    display: flex;
+    gap: 12px;
+}
+
+.upgradeCard {
+    flex: 1;
+    min-width: 0;
+    padding: 15px 10px;
+    background: #26384d;
+    border: 2px solid #526b86;
+    border-radius: 12px;
+    cursor: pointer;
+    text-align: left;
+}
+
+.upgradeCard:hover {
+    border-color: #55e6ff;
+    background: #344c68;
+}
+
+.upgradeCard h3 {
+    text-align: center;
+    color: #ffe66d;
+}
+
+.benefit { color: #69edb3; }
+.risk { color: #ff9292; }
+
+.current-level {
+    background: #172638;
+    padding: 8px;
+    border-radius: 6px;
+    color: #55e6ff;
+    text-align: center;
+    font-size: 13px;
+}
+
+.divider {
+    border-top: 1px solid #526b86;
+    margin: 12px 0;
+}
+
+.upgradeCard.rar-common { border-color: #e8eef5; }
+.upgradeCard.rar-rare { border-color: #4aa8ff; box-shadow: 0 0 14px rgba(74,168,255,.35); }
+.upgradeCard.rar-epic { border-color: #ffd23f; box-shadow: 0 0 18px rgba(255,210,63,.45); }
+.upgradeCard.rar-inf { border-color: #c58bff; box-shadow: 0 0 14px rgba(197,139,255,.35); }
+.rar-tag { text-align: center; font-size: 12px; font-weight: bold; letter-spacing: 1px; }
+.rar-common .rar-tag { color: #e8eef5; }
+.rar-rare .rar-tag { color: #4aa8ff; }
+.rar-epic .rar-tag { color: #ffd23f; }
+.rar-inf .rar-tag { color: #c58bff; }
+.skill-tag.rar-common { background: #2c3440; color: #e8eef5; }
+.skill-tag.rar-rare { background: #17304f; color: #7cc0ff; }
+.skill-tag.rar-epic { background: #4a3d12; color: #ffd23f; }
+.skill-tag.rar-inf { background: #3a2655; color: #d3a8ff; }
+
+@media(max-width:600px) {
+    #game {
+        height: 400px;
+        width: 98%;
+    }
+
+    .upgradeCards {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .upgradeCard {
+        padding: 8px 12px;
+    }
+
+    .upgradeCard h3 {
+        font-size: 16px;
+        margin: 5px;
+    }
+
+    .upgradeCard p {
+        font-size: 12px;
+        margin: 5px;
+    }
+
+    .word { font-size: 15px; }
+    .boss { font-size: 34px; }
+}

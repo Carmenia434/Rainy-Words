@@ -1,0 +1,202 @@
+/* ====================================
+   css/base.css — 기본 레이아웃, HUD, 단어, 피해 팝업, 엘리트 표시
+   ==================================== */
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    padding: 10px;
+    background: #101827;
+    color: white;
+    font-family: Arial, sans-serif;
+    text-align: center;
+}
+
+h1 { color: #55e6ff; }
+
+#info {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 15px auto;
+}
+
+.stat {
+    background: #1c2b40;
+    padding: 10px;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+#xpArea {
+    width: 90%;
+    max-width: 700px;
+    margin: 10px auto;
+    text-align: left;
+}
+
+#xpBar {
+    height: 12px;
+    background: #26384d;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-top: 5px;
+}
+
+#xpFill {
+    height: 100%;
+    width: 0%;
+    background: #55e6ff;
+    transition: width .2s;
+}
+
+#playerHpArea {
+    width: 90%;
+    max-width: 700px;
+    margin: 10px auto 14px;
+    text-align: left;
+}
+#playerHpBar {
+    height: 16px;
+    background: #442b3a;
+    border: 1px solid #9b5269;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-top: 5px;
+}
+#playerHpFill {
+    height: 100%;
+    width: 100%;
+    background: linear-gradient(90deg, #ff526d, #ff9b79);
+    transition: width .2s;
+}
+#playerHpLabel {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    color: #ffdce3;
+}
+
+#game {
+    position: relative;
+    width: 95%;
+    max-width: 700px;
+    height: 500px;
+    margin: auto;
+    background: #1c2b40;
+    border: 3px solid #55e6ff;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.word {
+    position: absolute;
+    transform: translateX(-50%);
+    min-width: 75px;
+    white-space: nowrap;
+    font-weight: bold;
+    font-size: 18px;
+    z-index: 2;
+}
+
+.normal { color: #ffe66d; }
+.elite { color: #ff79dc; text-shadow: 0 0 10px #ff00b7; }
+
+#damageFlash {
+    position: fixed;
+    inset: 0;
+    background: rgba(255, 0, 0, .38);
+    box-shadow: inset 0 0 120px rgba(255, 0, 0, .75);
+    pointer-events: none;
+    opacity: 0;
+    z-index: 999;
+}
+#damageFlash.active { animation: damageFlashAnim .45s ease-out; }
+@keyframes damageFlashAnim {
+    0% { opacity: 1; }
+    100% { opacity: 0; }
+}
+
+.word-hp {
+    width: 100%;
+    height: 6px;
+    background: #552c38;
+    border-radius: 5px;
+    margin-top: 4px;
+    overflow: hidden;
+}
+
+.word-hp-fill {
+    height: 100%;
+    background: #ff6464;
+}
+
+.word-hp-text {
+    font-size: 10px;
+    color: white;
+}
+
+.word-type {
+    font-size: 10px;
+    color: #c9d7e8;
+}
+
+/* 피해 표시 / 무적 */
+.damagePopup {
+    position: absolute;
+    left: 50%;
+    bottom: 70px;
+    transform: translateX(-50%);
+    color: #ff4d4d;
+    font-size: 34px;
+    font-weight: bold;
+    text-shadow: 0 0 10px #ff0000, 0 2px 0 #000;
+    pointer-events: none;
+    z-index: 20;
+    animation: damagePopupAnim .9s ease-out forwards;
+}
+.damagePopup.block { color: #ffe066; text-shadow: 0 0 10px #ffb700, 0 2px 0 #000; font-size: 26px; }
+@keyframes damagePopupAnim {
+    0% { opacity: 1; margin-bottom: 0; transform: translateX(-50%) scale(1.3); }
+    100% { opacity: 0; margin-bottom: 70px; transform: translateX(-50%) scale(1); }
+}
+
+/* 광전사 보상: 피해 직후 멈춤 */
+.word.stunned { filter: brightness(1.6) drop-shadow(0 0 6px #fff); }
+
+/* 다음 단어 미리보기 (라벨 자리, 투명도 50%) */
+.word-type .next-word { opacity: .5; font-size: 12px; }
+.word.frozen { filter: drop-shadow(0 0 6px #7fd8ff); }
+.damagePopup.heal { color: #69edb3; text-shadow: 0 0 10px #14c95a, 0 2px 0 #000; font-size: 26px; }
+#typing.frenzy { box-shadow: 0 0 14px 3px #ff9f1a; border-color: #ff9f1a; }
+
+/* 엘리트 형태별 그라데이션 (기본 보라/분홍 -> 형태 색) */
+.elite-grad {
+    display: inline-block;
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent; color: transparent;
+    text-shadow: none; filter: drop-shadow(0 0 6px rgba(255,0,183,.6));
+}
+.elite-ironArm { background-image: linear-gradient(90deg, #ff79dc 0%, #b9bec6 100%); }
+.elite-agile   { background-image: linear-gradient(90deg, #ff79dc 0%, #6fd3ff 100%); }
+.elite-madness { background-image: linear-gradient(90deg, #ff79dc 0%, #ff2b2b 100%); }
+.elite-balance { background-image: linear-gradient(90deg, #ff79dc 0%, #ffe14d 100%); }
+@keyframes fireExplode {
+    0% { opacity: 0; transform: scale(.4); }
+    25% { opacity: 1; transform: scale(1); }
+    100% { opacity: 0; transform: scale(1.25); }
+}
+#eliteAlert {
+    display: none; position: absolute; top: 58px; left: 50%;
+    transform: translateX(-50%); z-index: 8; padding: 9px 16px;
+    border-radius: 10px; border: 1px solid #ff79dc;
+    background: rgba(74,20,72,.92); color: #ffd5f4;
+    font-weight: bold; box-shadow: 0 0 18px rgba(255,0,183,.45);
+    pointer-events: none; animation: elitePop .25s ease-out;
+}
+@keyframes elitePop {
+    from { opacity: 0; transform: translate(-50%,-12px) scale(.9); }
+    to { opacity: 1; transform: translate(-50%,0) scale(1); }
+}

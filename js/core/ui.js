@@ -1,0 +1,214 @@
+// ====================================
+// js/core/ui.js — 화면 표시: 피해 팝업, 상태창, 능력 목록, 단어/보스 체력바
+// ====================================
+
+ // 레벨업당 공격력 증가
+
+function showDamagePopup(text, extraClass = "") {
+    const popup = document.createElement("div");
+    popup.className = "damagePopup " + extraClass;
+    popup.innerText = text;
+    popup.style.left = (50 + (Math.random() - 0.5) * 24) + "%";
+    game.appendChild(popup);
+    setTimeout(() => popup.remove(), 900);
+}
+
+// ====================================
+// 화면 갱신
+// ====================================
+
+function updateStatus() {
+
+    document.getElementById("score").innerText = score;
+
+    document.getElementById("hp").innerText =
+        fmt(hp) + "/" + maxHp;
+
+    document.getElementById("playerHpText").innerText =
+        fmt(hp) + " / " + maxHp;
+    if (regretFakeShown !== null) {
+        document.getElementById("hp").innerText = fmt(regretFakeShown) + "/" + maxHp;
+        document.getElementById("playerHpText").innerText = fmt(regretFakeShown) + " / " + maxHp;
+    }
+
+    document.getElementById("comboStat").style.display =
+        abilityLevels.precision > 0 ? "" : "none";
+    document.getElementById("combo").innerText = combo;
+    document.getElementById("playerHpFill").style.width =
+        Math.max(0, (regretFakeShown !== null ? regretFakeShown : hp) / maxHp * 100) + "%";
+
+    document.getElementById("attack").innerText =
+        fmt(getAttackPower());
+
+    document.getElementById("enemyAttack").innerText =
+        getEnemyAttackPower();
+
+    document.getElementById("level").innerText = level;
+
+    document.getElementById("stage").innerText = stage;
+
+    document.getElementById("spawnCount").innerText =
+        spawnedCount;
+
+    document.getElementById("xp").innerText = xp;
+
+    document.getElementById("xpNeed").innerText =
+        getRequiredXP();
+
+    document.getElementById("xpFill").style.width =
+        (xp / getRequiredXP() * 100) + "%";
+}
+
+function setBossHud(html) {
+    const hud = document.getElementById("bossStatus");
+    hud.innerHTML = html;
+    hud.style.display = html ? "block" : "none";
+}
+
+// ====================================
+// 체력 표시
+// ====================================
+
+function updateWordHealth(word) {
+
+    let percentage = Math.max(
+        0,
+        word.hp / word.maxHp * 100
+    );
+
+    word.fill.style.width = percentage + "%";
+
+    word.hpText.innerText =
+        Math.ceil(word.hp) + "/" + word.maxHp;
+
+    if (word.type === "boss") updateBossHeader(word);
+}
+
+// 화면 맨 위 보스 이름 + 체력바
+function updateBossHeader(boss) {
+    const pct = Math.max(0, boss.hp / boss.maxHp * 100);
+    document.getElementById("bossBarFill").style.width = pct + "%";
+    document.getElementById("bossBarText").innerText =
+        Math.ceil(Math.max(0, boss.hp)) + " / " + boss.maxHp;
+}
+
+// ====================================
+// 능력 및 위험 표시
+// ====================================
+
+function updateSkillDisplay() {
+
+    let display =
+        document.getElementById("selectedSkills");
+
+    let html = "<strong>획득 능력:</strong><br>";
+
+    let count = 0;
+
+    abilities.forEach(item => {
+
+        let lv = abilityLevels[item.id];
+
+        if (lv > 0) {
+
+            html += `
+                <span class="skill-tag rar-${item.rarity}">
+                    ${item.name} Lv.${lv}
+                </span>
+            `;
+
+            count++;
+        }
+    });
+    INFINITE_ABILITIES.forEach(item => {
+        const lv = abilityLevels[item.id];
+        if (lv > 0) {
+            html += `<span class="skill-tag rar-inf">${item.name} x${lv}</span>`;
+            count++;
+        }
+    });
+
+    if (count === 0) html += "없음";
+
+    html += "<br><strong>획득 위험:</strong><br>";
+
+    count = 0;
+
+    risks.forEach(item => {
+
+        let lv = riskLevels[item.id];
+
+        if (lv > 0) {
+
+            html += `
+                <span class="risk-tag">
+                    ${item.name} x${lv}
+                </span>
+            `;
+
+            count++;
+        }
+    });
+
+    if (count === 0) html += "없음";
+
+    if (abilityLevels.precision > 0 || abilityLevels.frenzy > 0) {
+        html += "<br><strong>상태:</strong> ";
+        if (abilityLevels.precision > 0) {
+            html += "콤보 " + combo + " (피해 +" + (combo * 10) + "%) ";
+        }
+        if (abilityLevels.frenzy > 0) {
+            html += frenzyReady
+                ? "폭주 준비! 다음 공격 x1.5"
+                : "폭주 " + frenzyCount + "/7";
+        }
+        html += "<br>";
+    }
+
+    const abSt = [];
+    if (abilityLevels.lightning > 0) abSt.push("⚡ 번개 " + lightningCount + "/" + (abilityLevels.lightning === 1 ? 7 : 5));
+    if (abilityLevels.breath > 0) abSt.push("🌬 호흡 " + breathCount + "/7" + (breathShield ? " (보호막 ✔)" : ""));
+    if (abilityLevels.blood > 0) abSt.push("🩸 최대 체력 x" + bloodMult().toFixed(1));
+    if (abSt.length > 0) html += "<br><strong>능력 상태:</strong> " + abSt.join(" · ") + "<br>";
+
+    html += "<br><strong>보스 보상:</strong><br>";
+    const perkNames = { ally: "병사", berserk: "광전사", assassin: "암살자", shield: "방패",
+        fore: "예지의 편린" + (perkShield ? " 🔰" : ""),
+        order: "질서의 편린 " + perkOrderCount + "/22",
+        perfect: "완벽의 편린 " + (perkDodge * 100).toFixed(2) + "%",
+        doubt: "의심의 편린 " + perkDoubtCount + "/22",
+        burn: "불타는 씨앗", flame: "꺼지지 않는 불꽃",
+        ash: "차갑게 식은 재 " + perkAsh, field: "멸화의 화염",
+        backup: "백업 코어" + (backupUsed ? " (사용됨)" : ""),
+        rage: "저돌적 분노 " + perkRageCount + "/4",
+        evade: "회피성 집착 " + perkEvadeCount + "/4",
+        watch: "유희성 관망", deep: "심층적 파도 " + perkDeepCount + "/42",
+        session: "세션 :: 리스크", diskette: "디스켓 " + fmt(diskStored),
+        purgatory: "푸르가토리움",
+        rewind: "다시 돌아갈 시간이다!" + (rewindUsed ? " (사용됨)" : ""),
+        party: "멈추지 않는 파티야!", script: "이게 바로 멋있는 각본이다!",
+        toy: "너희는 장난감이잖아!" };
+    const ownedPerks = Object.keys(perks).filter(k => perks[k]);
+    const perkTags = ownedPerks.map(k => `<span class="skill-tag">${perkNames[k]}</span>`);
+    if (regretRun) regretRun.fakePerks.forEach(n => perkTags.push(`<span class="skill-tag">${n}</span>`));
+    html += perkTags.length > 0 ? perkTags.join("") : "없음";
+    html += "<br><strong>보스 위험:</strong><br>";
+    const threatTags = [];
+    if (threats.doubleSpawn) threatTags.push('<span class="risk-tag">쌍둥이 습격 (단어 2개씩 생성)</span>');
+    if (threats.brokenWord) threatTags.push('<span class="risk-tag">괴이 왜곡 (깨진 낱말 0.5%)</span>');
+    if (regretRun && regretRun.fakeThreat) {
+        threatTags.push('<span class="risk-tag">' + regretRun.fakeThreat.name + '</span>');
+    }
+    html += threatTags.length > 0 ? threatTags.join("") : "없음";
+
+    html += `
+        <br>
+        <strong>엘리트 천장 스택:</strong>
+        ${elitePity}
+        <br>
+        <strong>현재 엘리트 확률:</strong>
+        ${getEliteChance().toFixed(1)}%
+    `;
+
+    display.innerHTML = html;
+}

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Typing Survivor</title>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/boss.css">
+<link rel="stylesheet" href="css/screens.css">
+
+</head>
+
+<body>
+
+<h1>⚔ TYPING SURVIVOR ⚔</h1>
+
+<div id="info">
+    <div class="stat">점수: <span id="score">0</span></div>
+    <div class="stat">체력: <span id="hp">5/5</span></div>
+    <div class="stat">공격력: <span id="attack">5</span></div>
+    <div class="stat">적 기본 공격력: <span id="enemyAttack">1</span></div>
+    <div class="stat">레벨: <span id="level">1</span></div>
+    <div class="stat" id="comboStat" style="display:none">콤보: <span id="combo">0</span></div>
+    <div class="stat">스테이지: <span id="stage">1</span></div>
+    <div class="stat">등장 단어: <span id="spawnCount">0</span></div>
+</div>
+
+<div id="playerHpArea">
+    <div id="playerHpLabel">
+        <strong>플레이어 체력</strong>
+        <span id="playerHpText">5 / 5</span>
+    </div>
+    <div id="playerHpBar"><div id="playerHpFill"></div></div>
+</div>
+
+<div id="xpArea">
+    <div>
+        경험치: <span id="xp">0</span> /
+        <span id="xpNeed">20</span>
+    </div>
+    <div id="xpBar">
+        <div id="xpFill"></div>
+    </div>
+</div>
+
+<div id="damageFlash"></div>
+<div id="game">
+    <div id="grayOverlay"></div>
+    <div id="darkOverlay"></div>
+    <div id="waveFog"></div>
+    <div id="waveBanner"></div>
+    <div id="foreBarrier"><span>🔰 보호막</span></div>
+    <div id="formFx">
+        <div class="form-corner c0"></div><div class="form-corner c1"></div>
+        <div class="form-corner c2"></div><div class="form-corner c3"></div>
+        <div id="bodyDark"></div>
+    </div>
+    <div id="lastStandZone"><span>최후의 보루 구역</span></div>
+    <div id="flameGlow"></div>
+    <div id="flameSymbols"></div>
+    <div id="bossAlert">
+        <div id="bossNameText"></div>
+        <div id="bossBar"><div id="bossBarFill"></div></div>
+        <div id="bossBarText"></div>
+    </div>
+    <div id="eliteAlert"></div>
+    <div id="bossIntroOverlay">
+        <em id="bossIntroName"></em>
+        <strong>⚠ 보스 등장! ⚠</strong>
+        <span>전투를 준비하세요...</span>
+    </div>
+</div>
+
+<div id="bossStatus"></div>
+
+<div id="inputArea">
+    <input type="text" id="typing"
+        placeholder="한국어 단어를 입력하세요"
+        autocomplete="off">
+    <br>
+    <button onclick="startGame()">게임 시작</button>
+    <button onclick="restartGame()">다시 시작</button>
+</div>
+
+<div id="message">게임 시작 버튼을 눌러주세요!</div>
+
+<div id="selectedSkills">
+    <strong>획득 능력:</strong> 없음
+    <br>
+    <strong>획득 위험:</strong> 없음
+    <br>
+    <strong>엘리트 천장:</strong> 0
+</div>
+
+<!-- 레벨업 화면 -->
+
+<div id="upgradeScreen">
+    <div class="upgradeBox">
+        <h2 id="upgradeTitle">LEVEL UP!</h2>
+        <p id="upgradeDesc">능력과 위험을 확인하고 선택하세요.</p>
+        <div id="upgradeCards" class="upgradeCards"></div>
+    </div>
+</div>
+
+<!-- 스크립트 로드 순서가 중요합니다: data → core → effects → bosses → perks → test → main -->
+<script src="js/data/words.js"></script>
+<script src="js/data/bossData.js"></script>
+<script src="js/data/abilities.js"></script>
+<script src="js/data/risks.js"></script>
+<script src="js/core/state.js"></script>
+<script src="js/core/ui.js"></script>
+<script src="js/core/words.js"></script>
+<script src="js/core/damage.js"></script>
+<script src="js/core/input.js"></script>
+<script src="js/core/flow.js"></script>
+<script src="js/core/loop.js"></script>
+<script src="js/effects/abilityEffects.js"></script>
+<script src="js/effects/riskEffects.js"></script>
+<script src="js/bosses/bossCommon.js"></script>
+<script src="js/bosses/silentCommander.js"></script>
+<script src="js/bosses/brain.js"></script>
+<script src="js/bosses/seed.js"></script>
+<script src="js/bosses/impossible.js"></script>
+<script src="js/bosses/wave.js"></script>
+<script src="js/bosses/regret.js"></script>
+<script src="js/perks/bossPerks.js"></script>
+<script src="js/perks/wavePerks.js"></script>
+<script src="js/perks/regretPerks.js"></script>
+<!-- 테스트 패널: 공개할 때는 아래 한 줄을 지우세요 -->
+<script src="js/test/testPanel.js"></script>
+<script src="js/main.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,383 @@
+/* ====================================
+   css/boss.css — 보스·병사·능력/위협 효과 연출 (시계, 안개, 가시 단어, 불꽃놀이 등)
+   ==================================== */
+
+.boss { color: #ff5555; text-shadow: 0 0 12px red; font-size: 44px; }
+.commanderMinion { color: #ffe08a; text-shadow: 0 0 5px rgba(255,190,70,.45); }
+.commanderMinion .word-type { color: #ffd28a; }
+.commanderMinion.wall { color: #9ed7ff; text-shadow: 0 0 8px #268dff; }
+.commanderMinion.attack-ready { text-decoration: underline; text-decoration-color: #ff5555; text-decoration-thickness: 2px; }
+
+.attack-ring {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    z-index: 5;
+}
+.attack-ring svg { width: 100%; height: 100%; overflow: visible; }
+.attack-ring circle {
+    fill: none;
+    stroke-width: 4;
+}
+.attack-ring .ring-track { stroke: rgba(255, 85, 85, .22); }
+.attack-ring .ring-fill {
+    stroke: #ff3b3b;
+    filter: drop-shadow(0 0 4px #ff0000);
+}
+.chain-range {
+    position: absolute;
+    z-index: 4;
+    border: 2px solid rgba(85, 230, 255, .9);
+    border-radius: 50%;
+    background: rgba(85, 230, 255, .16);
+    box-shadow: 0 0 22px rgba(85, 230, 255, .35);
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    animation: chainPulse .38s ease-out forwards;
+}
+@keyframes chainPulse {
+    from { opacity: .95; }
+    to { opacity: .15; }
+}
+
+/* 지휘관 예하 병사 색상 */
+.commanderMinion.role-catapult { color: #ffffff; text-shadow: 0 0 6px rgba(255,255,255,.55); }
+.commanderMinion.role-catapult .word-type { color: #ffffff; }
+.commanderMinion.role-knight { color: #c68642; text-shadow: 0 0 6px rgba(198,134,66,.55); }
+.commanderMinion.role-knight .word-type { color: #c68642; }
+.commanderMinion.role-berserker { color: #b57bff; text-shadow: 0 0 6px rgba(181,123,255,.6); }
+.commanderMinion.role-berserker .word-type { color: #b57bff; }
+
+/* 공격해도 피해를 받지 않는 적의 방패 표식 */
+.word.protected::after {
+    content: "🛡️";
+    position: absolute;
+    right: -6px;
+    top: 0;
+    font-size: 20px;
+    filter: drop-shadow(0 0 4px #55e6ff);
+    pointer-events: none;
+}
+
+/* 암살자: 방어 표식과 공격 예고 도형도 단어와 같이 거의 투명하게 */
+.commanderMinion.role-assassin.protected::after { opacity: .05; }
+.commanderMinion.role-assassin .attack-ring { opacity: .06; }
+.commanderMinion.role-assassin.attack-ready { text-decoration-color: rgba(255,85,85,.06); }
+#game.invuln { border-color: #ffe066; box-shadow: 0 0 18px #ffe066; }
+
+/* 아군 병사 */
+.word.ally { color: #7dffa6; text-shadow: 0 0 8px #14c95a; min-width: 80px; text-align: center; }
+.word.ally .word-type { color: #7dffa6; }
+.word.ally.down { color: #aaa; text-shadow: none; filter: grayscale(1); }
+.word.ally.down .word-type { color: #ff9292; }
+.ally-range {
+    position: absolute; z-index: 4; border-radius: 50%;
+    border: 2px solid rgba(125,255,166,.9);
+    background: rgba(125,255,166,.14);
+    transform: translate(-50%, -50%); pointer-events: none;
+    animation: chainPulse .38s ease-out forwards;
+}
+
+#darkOverlay {
+    display: none; position: absolute; inset: 0; z-index: 6; pointer-events: none;
+    background: rgb(0,0,0); animation: darkFlicker 1.6s ease-in-out infinite alternate;
+}
+@keyframes darkFlicker { from { opacity: .93; } to { opacity: .55; } }
+#game.brain-blur .word { filter: blur(3px); }
+.word.parry-stun { filter: brightness(1.8) drop-shadow(0 0 10px #fff); }
+#grayOverlay {
+    display: none; position: absolute; inset: 0;
+    background: rgba(128,128,128,.8); z-index: 6; pointer-events: none;
+}
+.waveChip { position: absolute; transform: translateX(-50%); z-index: 4; padding: 4px 10px;
+    border: 1px dashed #7fd7ff; border-radius: 10px; background: rgba(10,30,50,.88);
+    color: #dff6ff; font-weight: bold; font-size: 16px; line-height: 1.2; text-align: center;
+    pointer-events: none; white-space: nowrap; }
+.waveChip small { display: block; font-size: 10px; color: #9fd8ff; font-weight: normal; }
+.waveChip.def { border-color: #7dffb0; }
+.waveChip.def.on { background: rgba(20,90,50,.92); box-shadow: 0 0 12px #7dffb0; }
+.waveChip.def.locked { border-color: #ff6b6b; opacity: .6; }
+.waveChip.pick { border-color: #ffb86b; }
+.waveChip.in { border-color: #ffd24d; }
+.waveChip.out { border-color: #b68dff; }
+#waveFog { display: none; position: absolute; inset: 0; z-index: 5; pointer-events: none;
+    background: radial-gradient(ellipse at 50% 55%, rgba(210,225,235,.2), rgba(190,205,220,.55));
+    animation: waveFog 2.4s ease-in-out infinite alternate; }
+@keyframes waveFog { from { opacity: .65; } to { opacity: 1; } }
+#waveBanner { display: none; position: absolute; top: 62px; left: 50%; transform: translateX(-50%);
+    z-index: 8; max-width: 92%; padding: 7px 14px; border-radius: 10px; border: 1px solid #fff;
+    background: rgba(8,14,26,.92); font-weight: bold; font-size: 13px; line-height: 1.5;
+    pointer-events: none; text-align: center; }
+.word.boss.wave-guard { filter: drop-shadow(0 0 12px #fff) brightness(1.4); }
+.word.boss.wave-barrier { filter: drop-shadow(0 0 10px #7df) drop-shadow(0 0 4px #7df); }
+.waveChip.in, .waveChip.out { font-size: 28px; padding: 10px 22px; border-width: 2px; }
+.waveChip.in small, .waveChip.out small { font-size: 14px; }
+.commanderMinion.role-clone { color: #d9c2ff; text-shadow: 0 0 8px #a56bff; }
+.commanderMinion.role-clone .word-hp, .commanderMinion.role-clone .word-hp-text { display: none; }
+.word.boss.wave-extra { filter: drop-shadow(0 0 12px #fff) drop-shadow(0 0 6px #7df); }
+.deepWave { position: absolute; left: 0; width: 100%; z-index: 3; pointer-events: none;
+    border-top: 3px solid #9fdcff;
+    background: linear-gradient(to top, rgba(40,120,255,.1), rgba(70,160,255,.5)); }
+.commanderMinion.role-soul { color: #bfe3ff; text-shadow: 0 0 8px #6aa8ff; }
+#bossStatus {
+    display: none; margin: 8px auto 0; max-width: 700px; padding: 6px 10px;
+    font-size: 13px; line-height: 1.6; background: rgba(10,16,28,.85);
+    border: 1px solid #526b86; border-radius: 8px; color: #e8f1ff;
+}
+.word.reflecting { filter: drop-shadow(0 0 10px #ff0000) brightness(1.5); }
+
+/* 연결 반응 선 */
+.link-line {
+    position: absolute; height: 3px; z-index: 4; pointer-events: none;
+    transform-origin: 0 50%; border-radius: 2px;
+    background: linear-gradient(90deg, rgba(85,230,255,.95), rgba(190,255,255,.85));
+    box-shadow: 0 0 10px rgba(85,230,255,.8);
+    animation: linkFade .55s ease-out forwards;
+}
+@keyframes linkFade { from { opacity: 1; } to { opacity: 0; } }
+
+/* 최후의 보루 구역 */
+#lastStandZone {
+    display: none; position: absolute; left: 0; right: 0; bottom: 0; height: 33%;
+    border-top: 2px dashed rgba(255,165,60,.9);
+    background: rgba(255,165,60,.07); pointer-events: none; z-index: 1;
+}
+#lastStandZone span { position: absolute; right: 8px; top: 3px; font-size: 10px; color: rgba(255,185,100,.8); }
+
+/* 타오르는 재앙의 씨앗: 불타는 심볼 / 폭발 */
+#flameGlow { position: absolute; inset: 0; pointer-events: none; z-index: 5; display: none; }
+#flameSymbols {
+    display: none; position: absolute; left: 50%; bottom: 6px; transform: translateX(-50%);
+    gap: 4px; align-items: flex-end; z-index: 7; pointer-events: none;
+}
+#flameSymbols .f1 { font-size: 16px; animation: flameFlicker .5s infinite alternate; }
+#flameSymbols .f2 { font-size: 28px; filter: hue-rotate(-15deg) drop-shadow(0 0 8px #ff6a00); animation: flameFlicker .35s infinite alternate; }
+#flameSymbols .f3 { font-size: 44px; filter: drop-shadow(0 0 14px #ff0000); animation: flameFlicker .25s infinite alternate; }
+@keyframes flameFlicker { from { transform: scale(.92) rotate(-4deg); } to { transform: scale(1.12) rotate(4deg); } }
+.fire-explosion {
+    position: absolute; inset: 0; z-index: 9; pointer-events: none;
+    background: radial-gradient(circle at 50% 50%, rgba(255,230,120,.95) 0%, rgba(255,120,0,.75) 30%, rgba(255,40,0,.35) 55%, transparent 75%);
+    animation: fireExplode .7s ease-out forwards;
+}
+.fire-explosion.big { animation-duration: 1.2s; background: radial-gradient(circle at 50% 50%, #fff 0%, rgba(255,200,60,.95) 25%, rgba(255,60,0,.8) 55%, rgba(120,0,0,.6) 100%); }
+.fire-explosion::after { content: "💥"; position: absolute; left: 50%; top: 50%; font-size: 90px; transform: translate(-50%,-50%); }
+
+/* 망치 충격으로 화면이 크게 한 번 흔들림 */
+#game.hammer-shake { animation: hammerShake .5s cubic-bezier(.2,.9,.3,1); }
+@keyframes hammerShake {
+    0% { transform: translate(0,0); }
+    8% { transform: translate(-18px, 14px) rotate(-1.2deg); }
+    20% { transform: translate(16px, -12px) rotate(1deg); }
+    35% { transform: translate(-10px, 8px) rotate(-.6deg); }
+    55% { transform: translate(6px, -4px); }
+    100% { transform: translate(0,0); }
+}
+.lock-text {
+    position: absolute; left: 50%; bottom: 14px; z-index: 12; pointer-events: none;
+    transform: translateX(-50%); font-size: 34px; font-weight: bold; color: #e7caff;
+    text-shadow: 0 0 14px #b66bff, 0 2px 0 #000; white-space: nowrap;
+    animation: lockText 1.6s ease-out forwards;
+}
+@keyframes lockText {
+    0% { opacity: 0; transform: translateX(-50%) scale(1.8); }
+    12% { opacity: 1; transform: translateX(-50%) scale(1); }
+    75% { opacity: 1; }
+    100% { opacity: 0; }
+}
+
+/* 보스 보상 능력 효과 */
+/* 푸르가토리움: 남은 단어 (전뇌의 지배자 색, 체력바 없음) */
+.purgatory-ghost {
+    position: absolute; transform: translateX(-50%); z-index: 2; pointer-events: none;
+    font-weight: bold; font-size: 18px; white-space: nowrap; min-width: 75px; text-align: center;
+    color: #3b4541; text-shadow: 0 0 8px #2dff7a, 0 0 18px #19c75a, 0 0 32px #0a8f3a;
+}
+#foreBarrier {
+    display: none; position: absolute; left: 0; right: 0; top: 90%; height: 5px; z-index: 4;
+    pointer-events: none;
+    background: linear-gradient(90deg, rgba(255,60,90,.2), #ff5a78 15%, #ffd0d8 50%, #ff5a78 85%, rgba(255,60,90,.2));
+    box-shadow: 0 0 14px #ff3b5c, 0 0 30px rgba(255,59,92,.7);
+    animation: barrierPulse 1s ease-in-out infinite alternate;
+}
+#foreBarrier span { position: absolute; right: 8px; top: -20px; font-size: 12px; font-weight: bold;
+    color: #ffc2cc; text-shadow: 0 0 6px #ff3b5c; }
+#foreBarrier.broken { display: block; animation: barrierBreak .5s ease-out forwards; }
+@keyframes barrierPulse { from { opacity: .7; } to { opacity: 1; } }
+@keyframes barrierBreak {
+    0% { opacity: 1; height: 10px; filter: brightness(2); }
+    100% { opacity: 0; height: 1px; transform: scaleX(1.1); }
+}
+#game.shielded { box-shadow: inset 0 0 36px rgba(255,80,110,.55); }
+.flame-badge { position: absolute; left: 0; top: -16px; font-size: 13px; pointer-events: none; }
+.fire-field {
+    position: absolute; z-index: 1; pointer-events: none; border-radius: 50%;
+    transform: translate(-50%, -50%);
+    background: radial-gradient(circle, rgba(255,110,60,.5), rgba(255,69,20,.36) 65%, rgba(255,69,20,.2));
+    border: 2px solid rgba(255,80,30,.95);
+    box-shadow: 0 0 20px rgba(255,69,20,.8);
+    animation: fieldPulse .8s ease-in-out infinite alternate;
+}
+@keyframes fieldPulse { from { opacity: .6; } to { opacity: 1; } }
+.hammer-fx {
+    position: absolute; z-index: 9; pointer-events: none; border-radius: 50%;
+    border: 4px solid #d9b0ff; background: rgba(182,107,255,.25);
+    transform: translate(-50%, -50%); animation: hammerFx .9s ease-out forwards;
+}
+.hammer-fx::before { content: "🔨"; position: absolute; left: 50%; top: 50%;
+    font-size: 54px; transform: translate(-50%, -50%); }
+@keyframes hammerFx {
+    0% { opacity: 0; transform: translate(-50%, -140%) scale(.6); }
+    30% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+    100% { opacity: 0; transform: translate(-50%, -50%) scale(1.1); }
+}
+.ring-pop { position: absolute; z-index: 9; pointer-events: none; border-radius: 50%;
+    transform: translate(-50%, -50%); animation: ringPop .6s ease-out forwards; }
+@keyframes ringPop { from { opacity: .9; } to { opacity: 0; } }
+
+/* 예지의 방어막 */
+.guard-shield {
+    position: absolute; left: 50%; top: 50%; z-index: 5; pointer-events: none;
+    transform: translate(-50%, -50%); border-radius: 50%;
+    border: 3px solid rgba(255,70,100,.95);
+    background: radial-gradient(circle, rgba(214,32,60,.05) 40%, rgba(214,32,60,.32) 100%);
+    box-shadow: 0 0 18px rgba(214,32,60,.8), inset 0 0 16px rgba(255,90,120,.5);
+    animation: guardPulse 1s ease-in-out infinite alternate;
+}
+@keyframes guardPulse {
+    from { box-shadow: 0 0 10px rgba(214,32,60,.6), inset 0 0 10px rgba(255,90,120,.35); }
+    to { box-shadow: 0 0 26px rgba(255,60,90,.95), inset 0 0 22px rgba(255,120,150,.6); }
+}
+.guard-shard {
+    position: absolute; width: 16px; height: 26px; z-index: 8; pointer-events: none;
+    background: linear-gradient(135deg, #ff8fa3, #8c1126);
+    clip-path: polygon(50% 0, 100% 100%, 0 78%);
+    transform: translate(-50%, -50%);
+    animation: shardFly .75s ease-out forwards;
+}
+.guard-shard.big { width: 26px; height: 42px; animation-duration: 1s; }
+@keyframes shardFly {
+    0% { opacity: 1; transform: translate(-50%, -50%) rotate(0deg) scale(1); }
+    100% { opacity: 0; transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) rotate(var(--rot)) scale(.6); }
+}
+.guard-wave {
+    position: absolute; z-index: 7; pointer-events: none; border-radius: 50%;
+    border: 6px solid rgba(255,60,90,.95); box-shadow: 0 0 24px rgba(255,40,80,.9);
+    transform: translate(-50%, -50%);
+    animation: guardWave .8s ease-out forwards;
+}
+@keyframes guardWave {
+    from { width: 40px; height: 40px; opacity: .95; }
+    to { width: min(130vw, 900px); height: min(130vw, 900px); opacity: 0; }
+}
+
+/* 완벽의 회피 (슈슉) */
+.word.dodge-dash { animation: dodgeDash .35s ease-out; }
+@keyframes dodgeDash {
+    0% { margin-left: 0; filter: blur(0); }
+    30% { margin-left: 70px; filter: blur(3px) brightness(1.6); }
+    65% { margin-left: -30px; filter: blur(2px); }
+    100% { margin-left: 0; filter: blur(0); }
+}
+.dodge-streak {
+    position: absolute; height: 3px; width: 170px; z-index: 8; pointer-events: none;
+    background: linear-gradient(90deg, transparent, rgba(150,215,255,.95), #fff);
+    border-radius: 2px; box-shadow: 0 0 8px rgba(120,200,255,.9);
+    animation: dodgeStreak .35s ease-out forwards;
+}
+@keyframes dodgeStreak {
+    from { opacity: 1; transform: translateX(-60px); }
+    to { opacity: 0; transform: translateX(120px); }
+}
+.dodge-text {
+    position: absolute; z-index: 9; pointer-events: none; font-weight: bold;
+    color: #aee0ff; font-size: 20px; text-shadow: 0 0 10px #4aa3ff;
+    transform: translate(-50%, -50%); animation: dodgeText .6s ease-out forwards;
+}
+@keyframes dodgeText {
+    from { opacity: 1; margin-top: 0; }
+    to { opacity: 0; margin-top: -30px; }
+}
+
+/* 불가능의 사고와 실현: 모서리 형태 색 / 본체 어둠 */
+#formFx { display: none; position: absolute; inset: 0; pointer-events: none; z-index: 1; }
+.form-corner { position: absolute; width: 50%; height: 50%; opacity: .5; transition: opacity .5s; }
+.form-corner.current { opacity: .75; }
+.form-corner.c0 { left: 0; top: 0; background: radial-gradient(ellipse 100% 100% at 0 0, var(--c), transparent); }
+.form-corner.c1 { right: 0; top: 0; background: radial-gradient(ellipse 100% 100% at 100% 0, var(--c), transparent); }
+.form-corner.c2 { left: 0; bottom: 0; background: radial-gradient(ellipse 100% 100% at 0 100%, var(--c), transparent); }
+.form-corner.c3 { right: 0; bottom: 0; background: radial-gradient(ellipse 100% 100% at 100% 100%, var(--c), transparent); }
+.form-corner.desperate { animation: cornerPulse 1.1s ease-in-out infinite; }
+@keyframes cornerPulse { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+#bodyDark {
+    position: absolute; inset: 0; opacity: 0; transition: opacity 1.6s;
+    background: radial-gradient(circle at 50% 50%, rgba(0,0,0,0) 12%, rgba(0,0,0,.6) 55%, rgba(0,0,0,.95) 100%);
+}
+#bodyDark.show { opacity: 1; }
+
+#bossAlert {
+    display: none; position: absolute; top: 8px; left: 50%;
+    transform: translateX(-50%); width: 80%;
+    padding: 5px 12px 4px; border: 1px solid rgba(255,85,85,.8);
+    border-radius: 12px; background: rgba(90,12,25,.85);
+    color: #ff7777; font-size: 14px; font-weight: bold; text-align: center;
+    text-shadow: 0 0 12px red; z-index: 7; pointer-events: none;
+    animation: bossAlertPulse 1.2s infinite alternate;
+}
+#bossBar { height: 8px; margin-top: 3px; background: #3a1018; border-radius: 4px; overflow: hidden; }
+#bossBarFill { height: 100%; width: 100%; background: linear-gradient(90deg,#ff3b3b,#ff8a5c); }
+#bossBarText { font-size: 10px; color: #ffd0d0; text-shadow: none; }
+@keyframes bossAlertPulse {
+    from { box-shadow: 0 0 5px rgba(255,50,70,.25); }
+    to { box-shadow: 0 0 18px rgba(255,50,70,.75); }
+}
+#bossIntroOverlay {
+    display: none; position: absolute; inset: 0; z-index: 9;
+    align-items: center; justify-content: center; flex-direction: column;
+    gap: 12px; background: rgba(8,5,15,.88); color: #ff6666;
+    text-shadow: 0 0 22px #f00; pointer-events: none;
+}
+#bossIntroOverlay strong {
+    font-size: clamp(30px,7vw,52px); letter-spacing: 4px;
+    animation: bossIntroText .45s ease-in-out infinite alternate;
+}
+#bossIntroOverlay span { color: #ffe1e1; font-size: 15px; }
+#bossIntroOverlay em { font-style: normal; font-weight: bold; color: #fff; letter-spacing: 3px;
+    font-size: clamp(22px,5vw,38px); text-shadow: 0 0 18px #ff3b3b, 0 0 36px #a00; }
+@keyframes bossIntroText {
+    from { transform: scale(.96); opacity: .75; }
+    to { transform: scale(1.04); opacity: 1; }
+}
+#bossShockwave {
+    position: absolute; left: 50%; top: 50%; width: 30px; height: 30px;
+    border: 5px solid rgba(255,70,70,.95); border-radius: 50%;
+    transform: translate(-50%,-50%); z-index: 6; pointer-events: none;
+    animation: bossShockwave .65s ease-out forwards;
+}
+@keyframes bossShockwave {
+    from { width: 30px; height: 30px; opacity: .95; }
+    to { width: min(130vw,900px); height: min(130vw,900px); opacity: 0; }
+}
+
+#regretClock { position:absolute; left:50%; top:50%; width:260px; height:260px; margin:-130px 0 0 -130px;
+    z-index:60; pointer-events:none; opacity:var(--bg,.8); filter:drop-shadow(0 0 14px #ff2bd6); }
+#regretClock svg { width:100%; height:100%; }
+.partyWord { position:absolute; transform:translateX(-50%); padding:3px 12px; border:2px solid; border-radius:10px;
+    background:rgba(10,10,25,.75); font-weight:bold; font-size:18px; z-index:20; text-shadow:0 0 6px currentColor; }
+.partyWord.done { opacity:0; transition:opacity .3s; }
+.firework { position:absolute; border-radius:50%; transform:translate(-50%,-50%); opacity:.5; pointer-events:none;
+    z-index:15; animation:fwAnim .6s ease-out forwards; }
+@keyframes fwAnim { from { transform:translate(-50%,-50%) scale(.2); opacity:.6; } to { transform:translate(-50%,-50%) scale(1); opacity:0; } }
+.word.toy { filter:drop-shadow(0 0 8px #ffb3e6); outline:2px dashed #ffb3e6; }
+.word.toy::before { content:"🧸"; position:absolute; top:-18px; left:50%; transform:translateX(-50%); }
+.word.poisoned { filter: drop-shadow(0 0 6px #6dff6d) hue-rotate(40deg); }
+.word.zapped { filter: drop-shadow(0 0 12px #fff) brightness(1.7); }
+#game.breathed { box-shadow: inset 0 0 22px 4px rgba(120,255,220,.55); }
+
+.word.thorn { outline: 2px solid #e04040; box-shadow: 0 0 10px #e04040; }
+.word.warded { box-shadow: 0 0 12px #7df, inset 0 0 8px #7df; }
+.word.revived { filter: drop-shadow(0 0 8px #c58bff); }
+.word.blink-off { visibility: hidden; }
+#fogPatch { position: absolute; z-index: 25; pointer-events: none; border-radius: 40%;
+    background: rgba(210,220,235,.38); backdrop-filter: blur(7px); -webkit-backdrop-filter: blur(7px); }
