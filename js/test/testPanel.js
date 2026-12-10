@@ -29,7 +29,7 @@ document.getElementById("message").insertAdjacentHTML("beforebegin", `<div id="t
         <button onclick="testSpawnHeaven('luna')">루나</button>
         <button onclick="testSpawnHeaven('marte')">마르테</button>
         <button onclick="testSpawnHeaven('mercurio')">메르쿠리오</button>
-        <button onclick="testSpawnHeaven('giove')">조베</button>
+        <button onclick="testSpawnHeaven('giove')">지오베</button>
         <button onclick="testSpawnHeaven('venere')">베네레</button>
         <button onclick="testSpawnHeaven('saturno')">사투르노</button>
     </div>

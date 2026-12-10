@@ -332,6 +332,7 @@ function moveAssassins(delta) {
 // 공격해도 피해를 받지 않는 적에게 방패 표식을 그린다
 function updateShieldMarks() {
     const state = silentCommanderState;
+    if (!state) return; // 틱 도중 게임오버로 상태가 비워진 경우
     const targets = [...state.minions, state.boss];
     for (const w of targets) {
         if (!fallingWords.includes(w)) continue;
