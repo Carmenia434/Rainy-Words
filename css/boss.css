@@ -470,7 +470,7 @@
 [data-bb="heaven"] #bossBarGlow { opacity: .9; background: linear-gradient(90deg, transparent, var(--bc), transparent); }
 .word.heavenWord { border-color: #ffd0ee; }
 .word.heavenWord.hvDodge { opacity: .85; box-shadow: 0 0 10px #4df0e4; }
-.word.hvPrison { box-shadow: 0 0 16px #ffe14a; border-color: #ffe14a; }
+.word.hvPrison { box-shadow: 0 0 16px #b08cff; border-color: #b08cff; }
 .word.bloomed { box-shadow: 0 0 18px #ff8fd0; border-color: #ff8fd0; }
 .waveChip.hvChip.form { border-color: #ffd24a; }
 .waveChip.hvChip.resolve { border-color: #ffffff; box-shadow: 0 0 10px #ffe9a0; }
@@ -489,7 +489,7 @@
 .hvBigCross::before, .hvBigCross::after { content: ""; position: absolute; background: linear-gradient(#fff, #ffe14a); left: 50%; top: 50%;
     transform: translate(-50%,-50%); box-shadow: 0 0 40px #fff6b0; }
 .hvBigCross::before { width: 46px; height: 360px; }
-.hvBigCross::after { width: 230px; height: 46px; top: 38%; }
+.hvBigCross::after { width: 230px; height: 46px; top: calc(50% - 80px); transition: top 1s ease-in-out; }
 @keyframes hvCrossIn { from { opacity: 0; transform: translate(-50%,-50%) scale(.2); } to { opacity: 1; transform: translate(-50%,-50%) scale(1); } }
 .hvSmallCross { position: absolute; color: #fff6b0; text-shadow: 0 0 14px #ffe14a; animation: hvFade .6s forwards; }
 @keyframes hvFade { from { opacity: 0; } to { opacity: 1; } }
@@ -497,7 +497,8 @@
 .hvDoom.dark .hvSmallCross { color: #ffd000; text-shadow: 0 0 10px #000; }
 .hvDoom.dark .hvBigCross::before, .hvDoom.dark .hvBigCross::after { background: #111; box-shadow: 0 0 30px #ffd000; }
 .hvDoom.red { background: rgba(70,0,0,.92); }
-.hvDoom.red .hvSmallCross { color: #ff2a2a; text-shadow: 0 0 14px #ff0000; }
+.hvDoom.red .hvBigCross::after { top: calc(50% + 80px); }
+.hvDoom.red .hvSmallCross { transform: rotate(180deg); color: #ff2a2a; text-shadow: 0 0 14px #ff0000; }
 .hvDoom.red .hvBigCross::before, .hvDoom.red .hvBigCross::after { background: #ff1a1a; box-shadow: 0 0 40px #ff0000; }
 .hvDoom.shatter .hvSmallCross, .hvDoom.shatter .hvBigCross { transition: transform 0.7s ease-in, opacity 0.7s;
     transform: translate(var(--dx), var(--dy)) rotate(var(--rot)); opacity: 0; }
@@ -506,3 +507,11 @@
 .roseAlly.slow { filter: drop-shadow(0 0 10px #c00); font-size: 40px; }
 .thornLine { position: absolute; z-index: 3; width: 0; height: 3px; transform-origin: 0 50%; pointer-events: none;
     background: linear-gradient(90deg, #ff4a6a, #ffd0e0); transition: width .3s linear, opacity .4s; opacity: .95; }
+
+#hvStateText { text-align: center; font-size: 15px; font-weight: bold; color: #fff3c4; text-shadow: 0 0 6px #000; min-height: 0; }
+.taiji { display: inline-block; width: 26px; height: 26px; border-radius: 50%; border: 2px solid #fff; position: relative; box-shadow: 0 0 8px rgba(255,255,255,.6); }
+.taiji::after { content: ""; position: absolute; left: 50%; top: 50%; width: 8px; height: 8px; border-radius: 50%; transform: translate(-50%,-50%); }
+.taiji.yang { background: #fff; } .taiji.yang::after { background: #111; }
+.taiji.yin { background: #111; } .taiji.yin::after { background: #fff; }
+.taiji.bossTaiji { position: absolute; right: -36px; top: 50%; margin-top: -13px; }
+.taiji.playerTaiji { position: absolute; left: 50%; bottom: 8px; transform: translateX(-50%); width: 34px; height: 34px; z-index: 4; }
