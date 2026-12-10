@@ -45,12 +45,12 @@ function resetBrainFx() {
     document.getElementById("darkOverlay").style.display = "none";
 }
 
-// 방해가 바뀔 때마다 전뇌적 유희의 사역은 화면 중앙 80% 영역의 무작위 위치로 이동
+// 방해가 바뀔 때마다 전뇌적 유희의 사역은 화면 중앙 60% 영역의 무작위 위치로 이동
 function moveBrainBoss(boss) {
     const W = game.clientWidth, H = game.clientHeight;
     const hw = boss.element.offsetWidth / 2, h = boss.element.offsetHeight;
-    const minX = Math.max(W * 0.1, hw + 8), maxX = Math.min(W * 0.9, W - hw - 8);
-    const minY = Math.max(H * 0.1, 78), maxY = Math.min(H * 0.9 - h, H - 70 - h);
+    const minX = Math.max(W * 0.2, hw + 8), maxX = Math.min(W * 0.8, W - hw - 8);
+    const minY = Math.max(H * 0.2, 78), maxY = Math.min(H * 0.8 - h, H - 70 - h);
     boss.x = minX + Math.random() * Math.max(0, maxX - minX);
     boss.y = minY + Math.random() * Math.max(0, maxY - minY);
     boss.element.style.transition = "left .4s ease, top .4s ease";

@@ -12,6 +12,8 @@ function startGame() {
         pendingLevelUps > 0 || pendingBossReward) return;
 
     gameRunning = true;
+    document.getElementById("startOverlay").style.display = "none";
+    document.getElementById("gameOverOverlay").style.display = "none";
 
     message.innerText = "단어를 제거하여 생존하세요!";
 

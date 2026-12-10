@@ -269,6 +269,7 @@ function showUpgradeScreen() {
             <p class="benefit">
                 ◆ 능력<br>
                 ${ability.describe(currentLevel + 1)}
+                ${ability.rarity === "common" ? "<br><span style='color:#ffd28a'>＋ 일반 등급: 공격력 +1</span>" : ""}
             </p>
 
             <div class="divider"></div>
@@ -305,6 +306,8 @@ function chooseUpgrade(abilityId, riskId) {
     if (gameOver) return;
 
     abilityLevels[abilityId]++;
+    const picked = abilities.find(a => a.id === abilityId);
+    if (picked && picked.rarity === "common") commonAtkBonus++; // 일반 등급 능력: 공격력 +1
 
     // 세션 :: 리스크: 이후 레벨업 위협은 2배로 적용
     const riskStep = perks.session ? 2 : 1;
@@ -380,6 +383,8 @@ function endGame() {
 
     message.innerText =
         "GAME OVER! 최종 점수: " + score;
+    document.getElementById("goScore").innerText = "최종 점수: " + score;
+    document.getElementById("gameOverOverlay").style.display = "flex";
 }
 
 // ====================================
@@ -438,6 +443,7 @@ function restartGame() {
     gameOver = false;
 
     abilityLevels = freshAbilityLevels();
+    commonAtkBonus = 0;
 
     Object.keys(perks).forEach(k => { perks[k] = false; });
     resetPerkState();
@@ -478,6 +484,7 @@ function restartGame() {
         .style.display = "none";
     document.getElementById("eliteAlert")
         .style.display = "none";
+    document.getElementById("gameOverOverlay").style.display = "none";
 
     updateStatus();
     updateSkillDisplay();
