@@ -1,6 +1,6 @@
 // ====================================
 // js/bosses/heaven.js — 보스: 뒤틀린 천국의 연민
-//   7개의 '유형'(솔레·루나·마르테·메르쿠리오·조베·베네레·사투르노)을 무작위 순서로 하나씩 상대한다.
+//   7개의 '유형'(솔레·루나·마르테·메르쿠리오·지오베·베네레·사투르노)을 무작위 순서로 하나씩 상대한다.
 //   유형 하나의 체력 = 보스 본체 체력의 75%. 쓰러뜨리면 즉시 다음 유형으로 넘어가고 플레이어는 최대 체력의 49%를 회복한다.
 // ====================================
 
@@ -11,7 +11,7 @@ const HV_INFO = {
     luna:     { name: "루나",       color: "#bcd7ff" },
     marte:    { name: "마르테",     color: "#ff5a4a" },
     mercurio: { name: "메르쿠리오", color: "#4df0e4" },
-    giove:    { name: "조베",       color: "#ff6b6b" },
+    giove:    { name: "지오베",     color: "#b08cff" },
     venere:   { name: "베네레",     color: "#ff8fd0" },
     saturno:  { name: "사투르노",   color: "#c9ae7c" }
 };
@@ -50,7 +50,7 @@ function hvPickWord(offset = 0) {
 function hvAfter(ms, fn) { hvTimers.push({ ms, fn }); }
 
 // ---------- 플레이어에게 가해지는 것 ----------
-// mult배의 공격. 전격(조베) 누적과 뇌옥의 +30%를 여기서 처리한다.
+// mult배의 공격. 전격(지오베) 누적과 뇌옥의 +30%를 여기서 처리한다.
 function hvHit(mult, label, opts = {}) {
     if (gameOver || !hv) return 0;
     let dmg = hvAtk() * mult * (hv.type === "giove" && hv.s.prison ? 1.3 : 1);
@@ -251,6 +251,8 @@ function hvTypeCleanup() {
     }
     hvChips.filter(c => c.id !== "resolve").forEach(c => c.el.remove());
     hvChips = hvChips.filter(c => c.id === "resolve");
+    const ps2 = document.getElementById("hvPlayerTaiji"); if (ps2) ps2.remove();
+    if (hv && hv.boss) { const tj = hv.boss.element.querySelector(".taiji"); if (tj) tj.remove(); }
     hvTimers = [];
     hvVuln = 0; hvDotMs = 0;
     hvOutBuffs = hvOutBuffs.filter(b => b.tag === "resolve");
@@ -423,7 +425,7 @@ function heavenAfterDamage(word, damage, direct) {
 function heavenOnDirect(target) {
     if (!hv) return;
     const s = hv.s;
-    if (hv.type === "mercurio") hvMercurioOverload(hv.boss, s);
+    if (hv.type === "mercurio" && target === hv.boss) hvMercurioOverload(hv.boss, s); // 보스를 직접 공격할 때만
     if (hv.type === "saturno") s.inputs = (s.inputs || 0) + 1;
     if (hv.type === "venere") {
         hvWordsOfKind("bloom").forEach(w => {
@@ -458,9 +460,11 @@ const HV_INIT = {}, HV_UPDATE = {};
 HV_INIT.sole = (boss, s) => {
     hv.pform = "양";
     s.form = "음"; s.formClock = 0; s.atk = 0; s.normals = 0; s.lastHeavy = null; s.def = null;
-    setWordLabel(boss, "형이상: 음");
+    hvTaijiBoss(boss, "음");
+    hvTaijiPlayer("양");
     hvChipAdd("form", "☯ 형이상 전환", 3, "left:20%;bottom:10px", () => {
         hv.pform = hv.pform === "양" ? "음" : "양";
+        hvTaijiPlayer(hv.pform);
         message.innerText = "☯ 나의 형이상: " + hv.pform;
     });
 };
@@ -469,7 +473,7 @@ HV_UPDATE.sole = (boss, s, delta) => {
     if (s.formClock >= 10000) {
         s.formClock -= 10000;
         s.form = s.form === "음" ? "양" : "음";
-        setWordLabel(boss, "형이상: " + s.form);
+        hvTaijiBoss(boss, s.form);
         message.innerText = "☯ 솔레의 형이상이 " + s.form + "으로 바뀌었습니다!";
     }
     hvCycle(boss, s, "atk", delta, 2000, 600, () => {
@@ -502,7 +506,7 @@ HV_UPDATE.sole = (boss, s, delta) => {
 };
 
 // ---------- 루나 ----------
-HV_INIT.luna = (boss, s) => { s.atk = 0; s.hits = 0; s.ward = 3; s.usedSince = false; };
+HV_INIT.luna = (boss, s) => { s.atk = 0; s.hits = 0; s.ward = 7; s.usedSince = false; };
 HV_UPDATE.luna = (boss, s, delta) => {
     if (s.doomed) return;
     hvCycle(boss, s, "atk", delta, 3000, 600, () => {
@@ -614,12 +618,10 @@ HV_UPDATE.marte = (boss, s, delta) => {
 // ---------- 메르쿠리오 ----------
 HV_INIT.mercurio = (boss, s) => {
     s.state = "D"; s.stateClock = 0; s.ov = { D: 0, R: 0 }; s.act = 0; s.actTurn = 0; s.rush = null;
-    setWordLabel(boss, "파괴자");
 };
 
 function hvMercurioSetState(boss, s, st) {
     s.state = st; s.stateClock = 0; s.actTurn = 0; s.act = 0;
-    setWordLabel(boss, st === "D" ? "파괴자" : "지배자");
     message.innerText = st === "D" ? "💥 메르쿠리오: 파괴자 — 직접 공격이 -65%!" : "👑 메르쿠리오: 지배자 — 추가 피해가 -65%!";
 }
 
@@ -669,7 +671,7 @@ HV_UPDATE.mercurio = (boss, s, delta) => {
     }
 };
 
-// ---------- 조베 ----------
+// ---------- 지오베 ----------
 const FIB = [0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233, 377, 610, 987];
 
 HV_INIT.giove = (boss, s) => {
@@ -723,13 +725,13 @@ HV_UPDATE.giove = (boss, s, delta) => {
     s.atk += delta;
     if (s.atk >= 2000 && !boss.telegraph) {
         s.atk -= 2000;
-        if (Math.random() < 0.5) hvHit(1.5, "조베의 일격!");
-        else { hvHit(0.5, "조베의 연격!"); hvAfter(300, () => hvHit(0.5, "조베의 연격!")); }
+        if (Math.random() < 0.5) hvHit(1.5, "지오베의 일격!");
+        else { hvHit(0.5, "지오베의 연격!"); hvAfter(300, () => hvHit(0.5, "지오베의 연격!")); }
         if (gameOver) return;
         const vy = (game.clientHeight - 65) / 2000;
         hvSummon({
             kind: "bolt", vy,
-            style: "background:linear-gradient(90deg,#ff3b3b,#ffffff);color:#300;border-color:#ff7a7a;",
+            style: "background:#2a1850;color:#e8dcff;border-color:#b08cff;box-shadow:0 0 12px #b08cff;",
             onExit: () => hvHit(2, "⚡ 놓친 번개!")
         });
     }
@@ -751,8 +753,7 @@ function hvBloomWord(x, y, bloom, awake) {
 HV_INIT.venere = (boss, s) => {
     s.target = null; s.clock = 0; s.bossBloom = 0; s.atk = 0; s.summon = 0;
     const W = game.clientWidth;
-    [0.25, 0.5, 0.75].forEach((r, i) => hvBloomWord(W * r, 160 + (i === 1 ? 70 : 0), 0, false));
-    setWordLabel(boss, "개화 0");
+    [0.25, 0.5, 0.75].forEach((r, i) => hvBloomWord(W * r, i === 1 ? 350 : 150, 0, false));
 };
 
 HV_UPDATE.venere = (boss, s, delta) => {
@@ -770,7 +771,6 @@ HV_UPDATE.venere = (boss, s, delta) => {
     if (gameOver) return;
     if (ws.length === 0 && s.bossBloom < 3) {
         s.bossBloom = 3;
-        setWordLabel(boss, "🌸 만개");
         boss.element.classList.add("bloomed");
         message.innerText = "🌸 모든 단어가 사라지자 보스가 만개합니다!";
     }
@@ -843,12 +843,40 @@ HV_UPDATE.saturno = (boss, s, delta) => {
 // ====================================
 // HUD / 정리
 // ====================================
+function hvStateLine() {
+    const s = hv.s;
+    if (hv.type === "sole") return "☯ 솔레 형이상: " + s.form + " · 나: " + hv.pform;
+    if (hv.type === "mercurio") return s.state === "D" ? "💥 파괴자" : "👑 지배자";
+    if (hv.type === "venere") return s.bossBloom >= 3 ? "🌸 보스 만개" : "🌱 보스 개화 " + s.bossBloom + "/3";
+    return "";
+}
+
+// 음양 표식 (양: 흰 바탕+검은 점 / 음: 검은 바탕+흰 점)
+function hvTaijiBoss(boss, form) {
+    let el = boss.element.querySelector(".taiji");
+    if (!el) { el = document.createElement("span"); boss.element.appendChild(el); }
+    el.className = "taiji bossTaiji " + (form === "양" ? "yang" : "yin");
+}
+
+function hvTaijiPlayer(form) {
+    let el = document.getElementById("hvPlayerTaiji");
+    if (!el) {
+        el = document.createElement("div");
+        el.id = "hvPlayerTaiji";
+        game.appendChild(el);
+    }
+    el.className = "taiji playerTaiji " + (form === "양" ? "yang" : "yin");
+    el.title = "나의 형이상: " + form;
+}
+
 function heavenHud() {
     if (!hv) return;
     const s = hv.s, boss = hv.boss;
     const info = HV_INFO[hv.type];
     let h = "<strong style='color:" + info.color + "'>" + HEAVEN_NAME + " — " + info.name +
         " (" + (hv.idx + 1) + "/7)</strong><br>";
+    const stateEl = document.getElementById("hvStateText");
+    stateEl.innerText = hvStateLine();
     const extra = [];
     if (hvLockMs > 0) extra.push("⛓ 행동 불가 " + (hvLockMs / 1000).toFixed(1));
     if (hvVuln > 0) extra.push("☠ 받는 피해 +" + hvVuln * 20 + "%");
@@ -889,6 +917,8 @@ function heavenHud() {
 function heavenCleanup() {
     hvChips.forEach(c => c.el.remove());
     hvChips = [];
+    const ps = document.getElementById("hvPlayerTaiji"); if (ps) ps.remove();
+    const st = document.getElementById("hvStateText"); if (st) st.innerText = "";
     if (hvPicker) { hvPicker.remove(); hvPicker = null; }
     document.querySelectorAll(".hvDoom").forEach(e => e.remove());
     hvDoomOn = false;
