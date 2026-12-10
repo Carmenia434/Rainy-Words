@@ -21,6 +21,17 @@ document.getElementById("message").insertAdjacentHTML("beforebegin", `<div id="t
         <button onclick="testSpawnBrainPhase2()">전뇌 2페이즈</button>
         <button onclick="testSpawnBoss('타오르는 재앙의 씨앗')">타오르는 재앙의 씨앗</button>
         <button onclick="testSpawnBoss('불가능의 사고와 실현')">불가능의 사고와 실현</button>
+        <button onclick="testSpawnBoss('뒤틀린 천국의 연민')">뒤틀린 천국의 연민</button>
+    </div>
+    <div class="testRow">
+        <span>천국 유형</span>
+        <button onclick="testSpawnHeaven('sole')">솔레</button>
+        <button onclick="testSpawnHeaven('luna')">루나</button>
+        <button onclick="testSpawnHeaven('marte')">마르테</button>
+        <button onclick="testSpawnHeaven('mercurio')">메르쿠리오</button>
+        <button onclick="testSpawnHeaven('giove')">조베</button>
+        <button onclick="testSpawnHeaven('venere')">베네레</button>
+        <button onclick="testSpawnHeaven('saturno')">사투르노</button>
     </div>
     <div class="testRow">
         <span>단어</span>
@@ -86,6 +97,21 @@ function testSpawnBoss(name) {
         return;
     }
     createBoss(name);
+}
+
+// 뒤틀린 천국의 연민을 특정 유형부터 시작한다 (나머지는 무작위 순서로 뒤따른다)
+function testSpawnHeaven(type) {
+    if (!gameRunning || bossActive || gameOver) {
+        message.innerText = "[테스트] 게임 진행 중(보스전 제외)에만 소환할 수 있습니다.";
+        return;
+    }
+    createBoss(HEAVEN_NAME);
+    const boss = fallingWords.find(w => w.type === "boss");
+    if (!boss || !hv) return;
+    hv.order = [type].concat(hv.order.filter(t => t !== type));
+    hv.idx = -1;
+    hvTypeCleanup();
+    hvStartType(boss);
 }
 
 function testSpawnBrainPhase2() {

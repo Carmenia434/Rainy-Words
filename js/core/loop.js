@@ -198,6 +198,8 @@ function updateGame() {
 
     updateAbilityTick(30);
     if (!gameRunning || gameOver) return;
+    heavenGlobalTick(30);
+    if (!gameRunning || gameOver) return;
 
     if (regretTrial) { updateRegretTrial(30); return; }
 
@@ -221,6 +223,7 @@ function updateGame() {
         if (boss.specialBoss === "wave") { updateWaveBoss(boss, 30); return; }
         if (boss.specialBoss === "regret") { updateRegretBoss(boss, 30); return; }
         if (boss.specialBoss === "impossible") { updateImpossibleBoss(boss, 30); return; }
+        if (boss.specialBoss === "heaven") { updateHeavenBoss(boss, 30); return; }
 
         // 보스는 화면 중앙에 고정되고, 주기적으로 공격을 준비한다.
         if (!(boss.stunMs > 0)) bossAttackElapsed += 30;

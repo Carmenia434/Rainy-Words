@@ -62,6 +62,9 @@ function handleTypingInput() {
     const inputWord = typing.value.trim();
     if (!inputWord) return;
 
+    // 뒤틀린 천국의 연민: 행동 불가 중에는 입력이 무시된다
+    if (heavenLocked()) { clearTyping(); return; }
+
     // 쓰러진 아군 병사 복구 입력
     const downed = allies.find(a => a.disabled && a.text === inputWord);
     if (downed) {
@@ -73,20 +76,22 @@ function handleTypingInput() {
 
     if (waveHandleInput(inputWord)) return;
     if (impossibleHandleInput(inputWord)) return;
+    if (heavenHandleInput(inputWord)) return;
     if (partyHandleInput(inputWord)) return;
 
     const exactIndex = fallingWords.findIndex(word =>
         word.text === inputWord &&
         (!bossActive || word.type === "boss" || word.isCommanderMinion ||
-         word.regretSummon || word.regretTrial)
+         word.regretSummon || word.regretTrial || word.heavenWord)
     );
     if (exactIndex === -1) {
         // 단어가 공격으로 바뀐 뒤 남은 이전 입력을 자동으로 비움
         const stillPossible = fallingWords.some(word =>
             word.text.startsWith(inputWord)
         ) || allies.some(a => a.disabled && a.text.startsWith(inputWord))
-            || waveChipPossible(inputWord) || impossibleChipPossible(inputWord) || partyPossible(inputWord);
+            || waveChipPossible(inputWord) || impossibleChipPossible(inputWord) || heavenChipPossible(inputWord) || partyPossible(inputWord);
         if (!stillPossible) {
+            heavenOnTypo();
             if (riskLevels.typoPenalty > 0) typoMs = 3000;
             clearTyping();
             breakComboByWrongWord();
@@ -95,6 +100,8 @@ function handleTypingInput() {
     }
 
     const target = fallingWords[exactIndex];
+    heavenOnDirect(target);
+    pasOnDirect(target);
     const targetX = target.x;
     const targetY = target.y;
     const targetCY = target.y + target.element.offsetHeight / 2;
@@ -120,6 +127,8 @@ function handleTypingInput() {
     const dealtBefore = playerDealtLog;
     const result = damageWord(exactIndex, attack, true);
     registerResult(result);
+    if (result && !result.alive && perks.thorn) thornFire(targetX, targetCY);
+    pasAfter(target);
     thornPunish(target);
     if (result && result.reflected && target.bs && target.bs.phase === 2) {
         // 2페이즈 카운터: 화면이 갈라지며 즉사 (부활 효과는 적용)

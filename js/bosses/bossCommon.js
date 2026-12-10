@@ -82,6 +82,9 @@ function createBoss(forcedName = null, opts = {}) {
         } else if (name === "침몰한 결핍의 파도") {
             boss.specialBoss = "wave";
             initWaveBoss(boss);
+        } else if (name === HEAVEN_NAME) {
+            boss.specialBoss = "heaven";
+            initHeavenBoss(boss);
         } else if (name === "후회와 비명의 사랑") {
             boss.specialBoss = "regret";
             initRegretBoss(boss, regretReal);
@@ -152,6 +155,7 @@ function bossHitPlayer(damage, text) {
 function clearBossEffects() {
     waveCleanup();
     impDefCleanup();
+    heavenCleanup();
     resetBrainFx();
     if (jamoMode) {
         jamoMode = false;

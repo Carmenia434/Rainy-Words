@@ -45,6 +45,7 @@ function addXP(amount) {
 
         // 레벨업 시 현재 체력과 최대 체력이 각각 3 증가 (피의 계약 배수는 최종 단계에서 적용)
         setRawMaxHp(rawMaxHp + LEVEL_HP_GAIN);
+        blessOnLevelUp();
 
         pendingLevelUps++;
         gainedLevels++;
@@ -77,7 +78,7 @@ function flushRewards() {
 
     if (rewardXP > 0) {
         const gain = Math.round(rewardXP * (1 + 0.2 * abilityLevels.greed + 0.05 * abilityLevels.mind) *
-            Math.max(0.2, 1 - 0.04 * riskLevels.xpTax));
+            Math.max(0.2, 1 - 0.04 * riskLevels.xpTax) * blessXpMult());
         rewardXP = 0;
         addXP(gain);
     }
@@ -204,6 +205,7 @@ function chooseBossReward(id) {
 }
 
 function finishBossReward() {
+    blessOnBossReward();
     updateSkillDisplay();
     updateStatus();
     snapLastBoss = takeSnap();
@@ -348,7 +350,7 @@ function chooseUpgrade(abilityId, riskId) {
 
 function endGame() {
 
-    if (tryRewind()) return;
+    if (!hvForceDefeat && tryRewind()) return;
 
     gameRunning = false;
     gameOver = true;

@@ -87,6 +87,8 @@ function loseHp(damage) {
     damage *= impossibleDefenseFactor(); // 불가능의 사고와 실현: 방어 중 받는 피해 50% 감소
     // 회피: 받는 피해 감소
     damage = Math.round(damage * (1 - 0.1 * abilityLevels.evade) * (1 + 0.1 * riskLevels.vulnerable) * 100) / 100;
+    damage = hvIncoming(damage); // 뒤틀린 천국의 연민: 낙인(+20%)·보호막
+    if (damage <= 0) return 0;
     hp = Math.max(0, hp - damage);
     if (abilityLevels.revenge > 0 && damage > 0) revengePending = true;
     tryBackupCore();
@@ -119,7 +121,7 @@ function getAttackPower() {
     // 레벨 1 기준 5, 레벨업마다 +LEVEL_ATTACK_GAIN, 이후 주는 피해 배율 적용
     const base = (5 + (level - 1) * LEVEL_ATTACK_GAIN + (perks.ash ? perkAsh : 0)) *
         (perks.session ? 1.5 : 1);
-    return Math.max(1, base * getDamageMultiplier());
+    return Math.max(1, base * getDamageMultiplier() * hvOutMult());
 }
 
 // ====================================
@@ -170,6 +172,13 @@ function damageWord(index, damage, direct = false) {
 
     // 침몰한 결핍의 파도: 분신은 체력이 없고, 입력 자체가 행동이다
     if (word.waveClone) return waveClonePoke(word, direct);
+
+    // 뒤틀린 천국의 연민: 유형별 피해 보정/회피
+    if (word.heavenWord || word.specialBoss === "heaven") {
+        const hb = heavenBeforeDamage(word, damage, direct);
+        if (hb.result) return hb.result;
+        damage = hb.damage;
+    }
 
     // 방패 병사: 직접 공격으로만 피해를 받는다
     if (word.isWall && !direct) {
@@ -287,6 +296,12 @@ function damageWord(index, damage, direct = false) {
             silentCommanderState.commanderNextAttack =
                 silentCommanderState.elapsed + 1000;
         }
+    }
+
+    // 뒤틀린 천국의 연민: 유형 격파 / 유형별 피해 반응
+    if (word.specialBoss === "heaven") {
+        const ha = heavenAfterDamage(word, damage, direct);
+        if (ha) return ha;
     }
 
     // 처형: 피해를 받고 남은 체력이 기준 이하인 일반 단어는 즉시 처치
