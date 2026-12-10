@@ -35,6 +35,8 @@ let xp = 0;
 let stage = 1;
 
 let spawnedCount = 0;
+let killedCount = 0;      // 처치한 일반/엘리트 단어 수 (100개마다 보스)
+let bossPending = false;  // 100번째 처치 직후 다음 틱에 보스 등장
 
 let elitePity = 0;
 

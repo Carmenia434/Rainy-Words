@@ -42,6 +42,7 @@ function updateTimers() {
     );
 
     interval *= 1.5; // 단어 생성 주기 +50%
+    interval *= 0.88; // 단어 생성 주기 -12%
 
     spawnTimer = setInterval(() => { if (!testNoSpawn) createWord(); }, interval);
 
@@ -199,6 +200,12 @@ function updateGame() {
     if (!gameRunning || gameOver) return;
 
     if (regretTrial) { updateRegretTrial(30); return; }
+
+    if (bossPending && !bossActive) {
+        bossPending = false;
+        createBoss();
+        return;
+    }
 
     if (bossActive) {
         const boss = fallingWords.find(word => word.type === "boss");

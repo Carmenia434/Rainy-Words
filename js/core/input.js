@@ -72,6 +72,7 @@ function handleTypingInput() {
     }
 
     if (waveHandleInput(inputWord)) return;
+    if (impossibleHandleInput(inputWord)) return;
     if (partyHandleInput(inputWord)) return;
 
     const exactIndex = fallingWords.findIndex(word =>
@@ -84,7 +85,7 @@ function handleTypingInput() {
         const stillPossible = fallingWords.some(word =>
             word.text.startsWith(inputWord)
         ) || allies.some(a => a.disabled && a.text.startsWith(inputWord))
-            || waveChipPossible(inputWord) || partyPossible(inputWord);
+            || waveChipPossible(inputWord) || impossibleChipPossible(inputWord) || partyPossible(inputWord);
         if (!stillPossible) {
             if (riskLevels.typoPenalty > 0) typoMs = 3000;
             clearTyping();
@@ -135,7 +136,9 @@ function handleTypingInput() {
         message.innerText = "🛡 예지의 형태가 공격을 방어했습니다!" +
             (result.counter ? " 반격! 체력 -" + fmt(result.counter) : "");
     } else if (result && result.alive) {
-        message.innerText = result.protected
+        message.innerText = result.cancelled
+            ? "🛑 공격 취소! 피해는 주지 못했지만 병사의 공격을 끊었습니다."
+            : result.protected
             ? (target.type === "boss"
                 ? "기사가 살아 있어 지휘관을 공격할 수 없습니다!"
                 : "일반 병사가 남아 있어 다른 적을 공격할 수 없습니다!")

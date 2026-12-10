@@ -84,6 +84,7 @@ function loseHp(damage) {
     }
     // 불가능의 사고와 실현의 저주: 받는 피해 증가 (이번 보스전 동안)
     damage *= 1 + incomingDamageBonus;
+    damage *= impossibleDefenseFactor(); // 불가능의 사고와 실현: 방어 중 받는 피해 50% 감소
     // 회피: 받는 피해 감소
     damage = Math.round(damage * (1 - 0.1 * abilityLevels.evade) * (1 + 0.1 * riskLevels.vulnerable) * 100) / 100;
     hp = Math.max(0, hp - damage);
@@ -176,7 +177,8 @@ function damageWord(index, damage, direct = false) {
     }
     if (word.isCommanderMinion || word.type === "boss") {
         if (!canDamageCommanderTarget(word)) {
-            return { alive: true, damage: 0, protected: true };
+            const cancelled = direct && word.isCommanderMinion && cancelCommanderAttack(word);
+            return { alive: true, damage: 0, protected: true, cancelled };
         }
     }
     // 전뇌적 유희의 사역: 반사 구간에 직접 공격하면 피해 없이 역공당한다
@@ -393,6 +395,12 @@ function registerResult(result) {
             showDamagePopup("🌫 재 +1", "heal");
         }
         if (result.type === "boss") defeatedBossWords.push(result);
+        // 일반/엘리트 단어를 100개 처치할 때마다 보스 등장 (생성된 수가 아니라 처치한 수 기준)
+        else if ((result.type === "normal" || result.type === "elite") && !bossActive && !result.noXp &&
+                 !result.isCommanderMinion && !result.waveClone && !result.regretSummon && !result.regretTrial &&
+                 ++killedCount % 100 === 0) {
+            bossPending = true;
+        }
         toyOnKill(result);
     }
 }

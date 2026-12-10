@@ -211,7 +211,7 @@ function updateRegretBoss(boss, delta) {
         w.y += getFallSpeed(w) * w.speedMult;
         w.element.style.top = w.y + "px";
         if (w.y > game.clientHeight - 65) {
-            const damage = w.attackPower || getEnemyAttackPower();
+            const damage = w.attackPower || getEnemyAttackPower() * 2; // 소환물 공격력도 ×2
             removeWord(fallingWords.indexOf(w));
             loseHp(damage);
             updateStatus();

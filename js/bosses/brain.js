@@ -217,7 +217,11 @@ function brainIntercept(boss) {
             scr.style.display = "none";
             scr.style.pointerEvents = "";
             pendingBossReward = null;
-            createBoss(BRAIN_NAME1, { phase: 2 });
+            // 조각이 떨어진 뒤 화면 전체에 노이즈가 번지다가 2페이즈가 시작된다
+            screenNoise(() => {
+                if (gameOver) return;
+                createBoss(BRAIN_NAME1, { phase: 2 });
+            }, BRAIN_NAME2);
         });
     }, 2000);
 }

@@ -153,9 +153,9 @@ function showBossRewardScreen() {
 
     info.options.forEach(reward => {
         const card = document.createElement("div");
-        card.className = "upgradeCard bossReward";
+        card.className = "upgradeCard bossReward rar-legacy";
         card.innerHTML = `
-            <div class="tag-boss">★ 보스 보상</div>
+            <div class="rar-tag">✦ 유산</div>
             <h3>${reward.name}</h3>
             <p class="benefit">◆ 보상<br>${reward.description}</p>
             <div class="divider"></div>
@@ -424,6 +424,8 @@ function restartGame() {
     stage = 1;
 
     spawnedCount = 0;
+    killedCount = 0;
+    bossPending = false;
     elitePity = 0;
 
     bossActive = false;
