@@ -108,6 +108,7 @@ function applyBossBarStyle(boss) {
         });
     }
     if (key === "wave" && boss.bs) color = WAVE_FORMS[boss.bs.form].color;
+    if (key === "heaven" && boss.bs && boss.bs.type) color = HV_INFO[boss.bs.type].color;
     if (alert.dataset.bb !== key) alert.dataset.bb = key;
     if (color) alert.style.setProperty("--bc", color); else alert.style.removeProperty("--bc");
 }
@@ -216,7 +217,9 @@ function updateSkillDisplay() {
         purgatory: "푸르가토리움",
         rewind: "다시 돌아갈 시간이다!" + (rewindUsed ? " (사용됨)" : ""),
         party: "멈추지 않는 파티야!", script: "이게 바로 멋있는 각본이다!",
-        toy: "너희는 장난감이잖아!" };
+        toy: "너희는 장난감이잖아!",
+        bless: "상냥한 축복과 은혜", rose: "붉은 장미의 꽃잎", thorn: "가시 돋친 사랑",
+        pas: "배척받은 파 드 되" + (pasStacks > 0 ? " " + pasStacks + "/4" : "") };
     const ownedPerks = Object.keys(perks).filter(k => perks[k]);
     const perkTags = ownedPerks.map(k => `<span class="skill-tag rar-legacy">${perkNames[k]}</span>`);
     if (regretRun) regretRun.fakePerks.forEach(n => perkTags.push(`<span class="skill-tag rar-legacy">${n}</span>`));

@@ -75,7 +75,8 @@ const perks = { ally: false, berserk: false, assassin: false, shield: false,
     burn: false, flame: false, ash: false, field: false,
     backup: false, session: false, diskette: false, purgatory: false,
     rage: false, evade: false, watch: false, deep: false,
-    rewind: false, party: false, script: false, toy: false };
+    rewind: false, party: false, script: false, toy: false,
+    bless: false, rose: false, thorn: false, pas: false };
 
 let perkRageCount = 0, perkEvadeCount = 0, perkEvadePending = false;
 
@@ -134,6 +135,8 @@ function resetPerkState() {
     perkRageCount = 0; perkEvadeCount = 0; perkEvadePending = false;
     perkGapMs = -1; perkDeepCount = 0;
     if (deepWave) { deepWave.el.remove(); deepWave = null; }
+    heavenResetAll();
+    heavenPerkReset();
 }
 
 let threats = { doubleSpawn: false, brokenWord: false };

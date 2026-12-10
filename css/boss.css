@@ -463,3 +463,46 @@
 .noiseOverlay .nz-text { position: absolute; left: 0; right: 0; top: 42%; text-align: center; opacity: 0;
     font-size: 42px; font-weight: bold; letter-spacing: 6px; color: #ff3b3b;
     text-shadow: 3px 0 #00e5ff, -3px 0 #fff, 0 0 24px #ff0000; }
+
+/* ===== 뒤틀린 천국의 연민 ===== */
+#bossAlert[data-bb="heaven"] { --bc: #ffd24a; }
+[data-bb="heaven"] #bossBarFill { background: linear-gradient(90deg, #fff, var(--bc)); box-shadow: 0 0 8px var(--bc); }
+[data-bb="heaven"] #bossBarGlow { opacity: .9; background: linear-gradient(90deg, transparent, var(--bc), transparent); }
+.word.heavenWord { border-color: #ffd0ee; }
+.word.heavenWord.hvDodge { opacity: .85; box-shadow: 0 0 10px #4df0e4; }
+.word.hvPrison { box-shadow: 0 0 16px #ffe14a; border-color: #ffe14a; }
+.word.bloomed { box-shadow: 0 0 18px #ff8fd0; border-color: #ff8fd0; }
+.waveChip.hvChip.form { border-color: #ffd24a; }
+.waveChip.hvChip.resolve { border-color: #ffffff; box-shadow: 0 0 10px #ffe9a0; }
+#typing.hvLocked { background: #3a1010; border-color: #ff4a4a; }
+.hvPicker { position: absolute; inset: 0; z-index: 30; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    background: rgba(0,0,0,.72); gap: 18px; }
+.hvPickTitle { color: #fff3c4; font-size: 20px; font-weight: bold; }
+.hvPickRow { display: flex; gap: 14px; }
+.hvPickCard { width: 190px; padding: 16px; border: 2px solid #ffe9a0; border-radius: 12px; background: rgba(40,32,10,.95);
+    color: #fff; text-align: center; cursor: pointer; line-height: 1.5; }
+.hvPickCard:hover { box-shadow: 0 0 16px #ffe9a0; }
+.hvPickCard span { font-size: 13px; color: #ffe9a0; }
+.hvDoom { position: absolute; inset: 0; z-index: 40; overflow: hidden; background: rgba(0,0,0,.35); transition: background 1s; }
+.hvBigCross { position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform: translate(-50%,-50%); transition: all 1s ease-out;
+    animation: hvCrossIn 1s forwards; }
+.hvBigCross::before, .hvBigCross::after { content: ""; position: absolute; background: linear-gradient(#fff, #ffe14a); left: 50%; top: 50%;
+    transform: translate(-50%,-50%); box-shadow: 0 0 40px #fff6b0; }
+.hvBigCross::before { width: 46px; height: 360px; }
+.hvBigCross::after { width: 230px; height: 46px; top: 38%; }
+@keyframes hvCrossIn { from { opacity: 0; transform: translate(-50%,-50%) scale(.2); } to { opacity: 1; transform: translate(-50%,-50%) scale(1); } }
+.hvSmallCross { position: absolute; color: #fff6b0; text-shadow: 0 0 14px #ffe14a; animation: hvFade .6s forwards; }
+@keyframes hvFade { from { opacity: 0; } to { opacity: 1; } }
+.hvDoom.dark { background: rgba(0,0,0,.88); }
+.hvDoom.dark .hvSmallCross { color: #ffd000; text-shadow: 0 0 10px #000; }
+.hvDoom.dark .hvBigCross::before, .hvDoom.dark .hvBigCross::after { background: #111; box-shadow: 0 0 30px #ffd000; }
+.hvDoom.red { background: rgba(70,0,0,.92); }
+.hvDoom.red .hvSmallCross { color: #ff2a2a; text-shadow: 0 0 14px #ff0000; }
+.hvDoom.red .hvBigCross::before, .hvDoom.red .hvBigCross::after { background: #ff1a1a; box-shadow: 0 0 40px #ff0000; }
+.hvDoom.shatter .hvSmallCross, .hvDoom.shatter .hvBigCross { transition: transform 0.7s ease-in, opacity 0.7s;
+    transform: translate(var(--dx), var(--dy)) rotate(var(--rot)); opacity: 0; }
+.roseAlly { position: absolute; z-index: 3; font-size: 30px; transform: translateX(-50%); pointer-events: none; }
+.roseAlly.fast { filter: drop-shadow(0 0 6px #ff8fb0); }
+.roseAlly.slow { filter: drop-shadow(0 0 10px #c00); font-size: 40px; }
+.thornLine { position: absolute; z-index: 3; width: 0; height: 3px; transform-origin: 0 50%; pointer-events: none;
+    background: linear-gradient(90deg, #ff4a6a, #ffd0e0); transition: width .3s linear, opacity .4s; opacity: .95; }
