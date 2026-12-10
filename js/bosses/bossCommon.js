@@ -41,6 +41,7 @@ function createBoss(forcedName = null, opts = {}) {
     if (name === "후회와 비명의 사랑") {
         regretReal = regretPrepare();
         if (!regretReal) bossHp = Math.ceil(bossHp * 0.65);
+        else bossHp = Math.ceil(bossHp * 1.3); // 진짜 보스 체력 ×1.3
     }
     // 전뇌적 유희의 사역 2페이즈는 1페이즈 시작 시점의 스냅샷을 그대로 둔다 (되감기 = 보스전 처음으로)
     if (!(opts.phase === 2)) {
@@ -59,7 +60,7 @@ function createBoss(forcedName = null, opts = {}) {
     boss.y = Math.round(game.clientHeight / 2 - 35);
     boss.element.style.left = "50%";
     boss.element.style.top = boss.y + "px";
-    boss.attackPower = getEnemyAttackPower() * 2;
+    boss.attackPower = getEnemyAttackPower() * 2 * (name === "후회와 비명의 사랑" ? 2 : 1); // 후회: 공격력 ×2
 
     if (name === "침묵의 지휘관") {
         boss.specialBoss = "silentCommander";
@@ -150,6 +151,7 @@ function bossHitPlayer(damage, text) {
 
 function clearBossEffects() {
     waveCleanup();
+    impDefCleanup();
     resetBrainFx();
     if (jamoMode) {
         jamoMode = false;

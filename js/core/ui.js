@@ -218,8 +218,8 @@ function updateSkillDisplay() {
         party: "멈추지 않는 파티야!", script: "이게 바로 멋있는 각본이다!",
         toy: "너희는 장난감이잖아!" };
     const ownedPerks = Object.keys(perks).filter(k => perks[k]);
-    const perkTags = ownedPerks.map(k => `<span class="skill-tag">${perkNames[k]}</span>`);
-    if (regretRun) regretRun.fakePerks.forEach(n => perkTags.push(`<span class="skill-tag">${n}</span>`));
+    const perkTags = ownedPerks.map(k => `<span class="skill-tag rar-legacy">${perkNames[k]}</span>`);
+    if (regretRun) regretRun.fakePerks.forEach(n => perkTags.push(`<span class="skill-tag rar-legacy">${n}</span>`));
     html += perkTags.length > 0 ? perkTags.join("") : "없음";
     html += "<br><strong>보스 위험:</strong><br>";
     const threatTags = [];

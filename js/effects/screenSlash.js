@@ -80,3 +80,62 @@ function screenSlash(target, done, opts = {}) {
         if (done) done();
     }, 720 + 850 + 160);
 }
+
+// ====================================
+// 화면 전체 노이즈 (전뇌적 지배의 자비 2페이즈 진입)
+// ====================================
+// 노이즈가 점점 짙어지고 화면이 흔들리다가, 글리치 문구가 번쩍인 뒤 끊기며 done()을 호출한다.
+function screenNoise(done, label) {
+    const ov = document.createElement("div");
+    ov.className = "noiseOverlay";
+    ov.innerHTML = '<div class="nz-static"></div><div class="nz-lines"></div><div class="nz-bars"></div>' +
+        '<div class="nz-text"></div>';
+    document.body.appendChild(ov);
+    const stat = ov.querySelector(".nz-static");
+    const bars = ov.querySelector(".nz-bars");
+    const text = ov.querySelector(".nz-text");
+    text.innerText = label || "";
+    const RAMP = 1700, HOLD = 700, TOTAL = RAMP + HOLD;
+    const t0 = performance.now();
+    const prevTransform = document.body.style.transform;
+    let alive = true;
+
+    const tick = () => {
+        if (!alive) return;
+        const t = performance.now() - t0;
+        const p = Math.min(1, t / RAMP);
+        const level = p * p; // 점점 가속
+        stat.style.opacity = (0.08 + 0.92 * level).toFixed(3);
+        ov.style.background = "rgba(" + Math.round(40 * level) + ",0,0," + (0.55 * level).toFixed(3) + ")";
+        // 흔들림
+        const j = 1 + 14 * level;
+        document.body.style.transform =
+            "translate(" + ((Math.random() - 0.5) * j).toFixed(1) + "px," + ((Math.random() - 0.5) * j).toFixed(1) + "px)";
+        // 글리치 막대
+        bars.innerHTML = "";
+        const n = Math.floor(2 + 10 * level);
+        for (let i = 0; i < n; i++) {
+            const b = document.createElement("div");
+            const h = 2 + Math.random() * (6 + 30 * level);
+            const c = ["#ff2a2a", "#00e5ff", "#ffffff", "#1a1a1a"][Math.floor(Math.random() * 4)];
+            b.style.cssText = "position:absolute;left:0;right:0;top:" + (Math.random() * 100).toFixed(1) + "%;height:" +
+                h.toFixed(1) + "px;background:" + c + ";opacity:" + (0.25 + 0.6 * Math.random()).toFixed(2) +
+                ";transform:translateX(" + ((Math.random() - 0.5) * 80 * level).toFixed(0) + "px);";
+            bars.appendChild(b);
+        }
+        // 정점 구간: 문구가 깜빡인다
+        text.style.opacity = t > RAMP * 0.7 ? (Math.random() < 0.65 ? 1 : 0.1) : 0;
+        text.style.transform = "translateX(" + ((Math.random() - 0.5) * 14 * level).toFixed(1) + "px)";
+        if (t >= TOTAL) { finish(); return; }
+        setTimeout(tick, 70);
+    };
+    const finish = () => {
+        alive = false;
+        document.body.style.transform = prevTransform;
+        ov.style.transition = "opacity .25s";
+        ov.style.opacity = "0";
+        setTimeout(() => ov.remove(), 260);
+        if (done) done();
+    };
+    tick();
+}

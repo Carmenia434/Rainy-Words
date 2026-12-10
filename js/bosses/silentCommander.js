@@ -6,6 +6,19 @@
 // 보스 생성
 // ====================================
 
+const COMMANDER_TELEGRAPH_MS = 3735; // 2250 × 1.66
+
+// 공격 대기 중인 병사의 공격 예약을 취소한다 (피해를 받지 않는 상태여도 직접 입력하면 취소)
+function cancelCommanderAttack(word) {
+    if (!silentCommanderState || !word.attackPending) return false;
+    silentCommanderState.pendingAttacks =
+        silentCommanderState.pendingAttacks.filter(item => item.word !== word);
+    word.attackPending = false;
+    word.element.classList.remove("attack-ready");
+    removeAttackRing(word);
+    return true;
+}
+
 function createCommanderMinion(role, label, x, y, usedWords) {
     let name = randomWord();
     let attempts = 0;
@@ -35,11 +48,11 @@ function createCommanderMinion(role, label, x, y, usedWords) {
         // 암살자: 단어, 라벨, 체력바, 체력 숫자 모두 같은 투명도
         word.baseOpacity = 0.05;
         applyWordOpacity(word);
-        word.attackCooldown = 10000 / 1.5 / 2; // 주기 50% 단축
+        word.attackCooldown = 10000 / 1.5 / 2 * 0.67; // 주기 50% 단축, 이후 33% 추가 단축
         word.moveAngle = Math.random() * Math.PI * 2;
         word.turnTimer = 1000 + Math.random() * 2000;
     } else {
-        word.attackCooldown = 10000 / 2; // 주기 50% 단축
+        word.attackCooldown = 10000 / 2 * 0.67; // 주기 50% 단축, 이후 33% 추가 단축
     }
     if (role === "berserker") {
         word.attackPower = Math.ceil(word.attackPower * 1.25);
@@ -205,8 +218,8 @@ function scheduleCommanderAttacks() {
         word.element.classList.add("attack-ready");
         state.pendingAttacks.push({
             word,
-            resolveAt: state.elapsed + 2250, // 공격 대기 시간 +50%
-            duration: 2250,
+            resolveAt: state.elapsed + COMMANDER_TELEGRAPH_MS, // 공격 대기 시간 +50%, 이후 +66%
+            duration: COMMANDER_TELEGRAPH_MS,
             commander: false
         });
         createAttackRing(word);

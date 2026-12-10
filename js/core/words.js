@@ -186,14 +186,6 @@ function spawnOneWord() {
 
     updateStage();
 
-    // 100번째마다 보스 등장
-    if (spawnedCount % 100 === 0) {
-
-        createBoss();
-
-        return;
-    }
-
     // 엘리트 확률 판정
     let chance = getEliteChance();
 

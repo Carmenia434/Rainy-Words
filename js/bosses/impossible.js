@@ -35,7 +35,76 @@ function lockTyping(ms) {
     }, ms);
 }
 
+// ---------- 방어 (3초간 받는 피해 50% 감소, 사용 후 3초 재사용 대기) ----------
+let impDef = null;
+
+function impDefInit() {
+    impDefCleanup();
+    const used = new Set(fallingWords.map(w => w.text));
+    const text = randomWord("", 0, used);
+    const el = document.createElement("div");
+    el.className = "waveChip def";
+    el.style.cssText = "left:50%;bottom:10px";
+    el.innerHTML = "<small>🛡 방어</small><b></b>";
+    el.lastChild.innerText = displayText(text);
+    game.appendChild(el);
+    impDef = { el, text, ms: 0, cd: 0 };
+}
+
+function impDefCleanup() {
+    if (impDef) impDef.el.remove();
+    impDef = null;
+}
+
+// 받는 피해 배율 (loseHp에서 곱한다)
+function impossibleDefenseFactor() {
+    return impDef && impDef.ms > 0 ? 0.5 : 1;
+}
+
+function impDefUpdateView() {
+    const d = impDef;
+    if (!d) return;
+    d.el.classList.toggle("on", d.ms > 0);
+    d.el.classList.toggle("locked", d.ms <= 0 && d.cd > 0);
+    d.el.firstChild.innerText = d.ms > 0 ? "🛡 방어 중 " + (d.ms / 1000).toFixed(1)
+        : d.cd > 0 ? "⏳ 재정비 " + (d.cd / 1000).toFixed(1) : "🛡 방어";
+}
+
+function impDefTick(delta) {
+    const d = impDef;
+    if (!d) return;
+    if (d.ms > 0) {
+        d.ms -= delta;
+        if (d.ms <= 0) { d.ms = 0; d.cd = 3000; }
+    } else if (d.cd > 0) {
+        d.cd = Math.max(0, d.cd - delta);
+    }
+    impDefUpdateView();
+}
+
+function impossibleHandleInput(word) {
+    const d = impDef;
+    if (!d || !bossActive || word !== d.text) return false;
+    clearTyping();
+    const used = new Set(fallingWords.map(w => w.text));
+    d.text = randomWord("", 0, used);
+    d.el.lastChild.innerText = displayText(d.text);
+    if (d.ms > 0 || d.cd > 0) {
+        message.innerText = "🛡 방어를 재정비하는 중입니다!";
+        return true;
+    }
+    d.ms = 3000;
+    message.innerText = "🛡 방어 자세! 3초간 받는 피해가 50% 감소합니다.";
+    impDefUpdateView();
+    return true;
+}
+
+function impossibleChipPossible(prefix) {
+    return !!impDef && impDef.text.startsWith(prefix);
+}
+
 function initImpossibleBoss(boss) {
+    impDefInit();
     boss.bs = {
         forms: IMPOSSIBLE_FORMS.map(f => ({ ...f, stored: 0, banned: false })),
         current: Math.floor(Math.random() * IMPOSSIBLE_FORMS.length),
@@ -371,6 +440,7 @@ const FORM_PASSIVE_TEXT = {
 
 function updateImpossibleBoss(boss, delta) {
     const st = boss.bs;
+    impDefTick(delta);
     st.t += delta;
     updateTelegraph(boss, delta);
     if (gameOver) return;

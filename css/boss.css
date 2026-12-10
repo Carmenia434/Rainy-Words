@@ -86,14 +86,14 @@
 }
 @keyframes darkFlicker { from { opacity: .93; } to { opacity: .55; } }
 #game.brain-blur .word { filter: blur(3px); }
-#game.brain-blur2 .word { filter: blur(6px); }
-#game.brain-blur2 .word.boss { filter: blur(4px); }
+#game.brain-blur2 .word { filter: blur(4.5px); }
+#game.brain-blur2 .word.boss { filter: blur(3px); }
 .word.parry-stun { filter: brightness(1.8) drop-shadow(0 0 10px #fff); }
 #grayOverlay {
     display: none; position: absolute; inset: 0;
     background: rgba(128,128,128,.8); z-index: 6; pointer-events: none;
 }
-#grayOverlay.deep { background: rgba(118,118,118,.96); }
+#grayOverlay.deep { background: rgba(124,124,124,.88); }
 .word.boss.counter { filter: drop-shadow(0 0 14px #ff0000) brightness(1.4) saturate(1.6); }
 .waveChip { position: absolute; transform: translateX(-50%); z-index: 4; padding: 4px 10px;
     border: 1px dashed #7fd7ff; border-radius: 10px; background: rgba(10,30,50,.88);
@@ -102,7 +102,7 @@
 .waveChip small { display: block; font-size: 10px; color: #9fd8ff; font-weight: normal; }
 .waveChip.def { border-color: #7dffb0; }
 .waveChip.def.on { background: rgba(20,90,50,.92); box-shadow: 0 0 12px #7dffb0; }
-.waveChip.def.locked { border-color: #ff6b6b; opacity: .6; }
+.waveChip.def.locked, .waveChip.def.cooling { border-color: #ff6b6b; opacity: .6; }
 .waveChip.pick { border-color: #ffb86b; }
 .waveChip.in { border-color: #ffd24d; }
 .waveChip.out { border-color: #b68dff; }
@@ -448,3 +448,18 @@
 .word.blink-off { visibility: hidden; }
 #fogPatch { position: absolute; z-index: 25; pointer-events: none; border-radius: 40%;
     background: rgba(210,220,235,.38); backdrop-filter: blur(7px); -webkit-backdrop-filter: blur(7px); }
+
+/* 화면 전체 노이즈 (전뇌적 지배의 자비 2페이즈 진입 연출) */
+.noiseOverlay { position: fixed; inset: 0; z-index: 10000; pointer-events: none; overflow: hidden; }
+.noiseOverlay .nz-static { position: absolute; inset: -40px; opacity: .1; mix-blend-mode: screen;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='260'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' seed='7'/><feColorMatrix type='matrix' values='1 0 0 0 0  0 .4 0 0 0  0 .4 0 0 0  0 0 0 1 0'/></filter><rect width='260' height='260' filter='url(%23n)'/></svg>");
+    animation: nzShift .18s steps(5) infinite; }
+@keyframes nzShift { 0% { background-position: 0 0; } 20% { background-position: -91px 47px; }
+    40% { background-position: 63px -120px; } 60% { background-position: -150px -33px; }
+    80% { background-position: 120px 90px; } 100% { background-position: 30px 150px; } }
+.noiseOverlay .nz-lines { position: absolute; inset: 0; opacity: .5;
+    background: repeating-linear-gradient(0deg, rgba(0,0,0,.4) 0 2px, transparent 2px 5px); }
+.noiseOverlay .nz-bars { position: absolute; inset: 0; mix-blend-mode: hard-light; }
+.noiseOverlay .nz-text { position: absolute; left: 0; right: 0; top: 42%; text-align: center; opacity: 0;
+    font-size: 42px; font-weight: bold; letter-spacing: 6px; color: #ff3b3b;
+    text-shadow: 3px 0 #00e5ff, -3px 0 #fff, 0 0 24px #ff0000; }

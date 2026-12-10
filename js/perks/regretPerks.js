@@ -9,7 +9,7 @@ let snapBossStart = null, snapLastBoss = null;
 
 function takeSnap() {
     return {
-        score, hp, maxHp, rawMaxHp, level, xp, stage, spawnedCount, elitePity, bossesDefeated,
+        score, hp, maxHp, rawMaxHp, level, xp, stage, spawnedCount, killedCount, elitePity, bossesDefeated,
         abilityLevels: Object.assign({}, abilityLevels),
         riskLevels: Object.assign({}, riskLevels),
         usedBossNames: usedBossNames.slice(),
@@ -36,7 +36,7 @@ function tryRewind() {
     document.getElementById("bossIntroOverlay").style.display = "none";
     document.getElementById("bossAlert").style.display = "none";
     score = snap.score; hp = snap.hp; maxHp = snap.maxHp; rawMaxHp = snap.rawMaxHp; level = snap.level; xp = snap.xp;
-    stage = snap.stage; spawnedCount = snap.spawnedCount; elitePity = snap.elitePity;
+    stage = snap.stage; spawnedCount = snap.spawnedCount; killedCount = snap.killedCount; bossPending = false; elitePity = snap.elitePity;
     bossesDefeated = snap.bossesDefeated;
     abilityLevels = Object.assign({}, snap.abilityLevels);
     riskLevels = Object.assign({}, snap.riskLevels);
@@ -197,8 +197,8 @@ function showPickScreen(title, desc, options, onPick) {
     document.getElementById("upgradeDesc").innerText = desc;
     options.forEach(reward => {
         const card = document.createElement("div");
-        card.className = "upgradeCard bossReward";
-        card.innerHTML = `<div class="tag-boss">★ 각본</div><h3>${reward.name}</h3>
+        card.className = "upgradeCard bossReward rar-legacy";
+        card.innerHTML = `<div class="rar-tag">✦ 유산 · 각본</div><h3>${reward.name}</h3>
             <p class="benefit">◆ 보상<br>${reward.description}</p>
             <div class="current-level">선택하기</div>`;
         card.addEventListener("click", () => onPick(reward));

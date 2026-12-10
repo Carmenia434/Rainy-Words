@@ -16,9 +16,10 @@ input {
 }
 
 /* 보스 보상/위험 카드 */
-.upgradeCard.bossReward { border-color: #ffd36b; }
-.upgradeCard.bossReward:hover { border-color: #fff0b0; }
-.upgradeCard .tag-boss { color: #ffd36b; font-size: 12px; text-align: center; }
+.upgradeCard.bossReward { border-color: #ff3fd0; box-shadow: 0 0 20px rgba(255,63,208,.5); }
+.upgradeCard.bossReward:hover { border-color: #ffa8ec; }
+.rar-legacy .rar-tag { color: #ff5ee0; }
+.skill-tag.rar-legacy { background: #4a1245; color: #ff8cec; }
 
 #testPanel {
     margin: 10px auto;
