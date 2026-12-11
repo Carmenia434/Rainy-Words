@@ -200,3 +200,12 @@ button {
 #buildPanel:not(.open) #buildPanelBody { display: none; }
 @media (max-width: 1199px) { #buildPanel { top: auto; bottom: 8px; width: 220px; opacity: .96; }
     #buildPanelBody { max-height: 45vh; } }
+
+/* 시작 / 게임 오버 오버레이 (게임 화면 정중앙) */
+#startOverlay, #gameOverOverlay { display: none; position: absolute; inset: 0; z-index: 60;
+    flex-direction: column; align-items: center; justify-content: center; gap: 18px; }
+#startOverlay { display: flex; }
+#gameOverOverlay { background: rgba(0,0,0,.72); }
+#startOverlay button, #gameOverOverlay button { font-size: 22px; padding: 14px 34px; cursor: pointer; }
+.goText { font-size: 56px; font-weight: bold; color: #ff4a5a; letter-spacing: 4px; text-shadow: 0 0 18px #ff0030; }
+.goScore { font-size: 20px; color: #ffd8dc; }

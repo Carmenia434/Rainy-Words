@@ -189,9 +189,9 @@ h1 { color: #55e6ff; }
     100% { opacity: 0; transform: scale(1.25); }
 }
 #eliteAlert {
-    display: none; position: absolute; top: 58px; left: 50%;
+    display: none; position: absolute; top: -40px; left: 50%;
     transform: translateX(-50%); z-index: 8; padding: 9px 16px;
-    border-radius: 10px; border: 1px solid #ff79dc;
+    border-radius: 10px; border: 1px solid #ff79dc; white-space: nowrap;
     background: rgba(74,20,72,.92); color: #ffd5f4;
     font-weight: bold; box-shadow: 0 0 18px rgba(255,0,183,.45);
     pointer-events: none; animation: elitePop .25s ease-out;

@@ -199,6 +199,7 @@ const LEVEL_HP_GAIN = 3;
 
      // 레벨업당 체력/최대체력 증가
 const LEVEL_ATTACK_GAIN = 2;
+let commonAtkBonus = 0; // 일반 등급 능력을 고를 때마다 공격력 +1
 
 // 체력 감소. 실제로 입은 피해량을 반환한다(무적이면 0).
 let testGodMode = false;

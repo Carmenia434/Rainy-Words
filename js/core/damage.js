@@ -119,7 +119,7 @@ function getDamageMultiplier() {
 function getAttackPower() {
     if (testAttack9999) return 9999;
     // 레벨 1 기준 5, 레벨업마다 +LEVEL_ATTACK_GAIN, 이후 주는 피해 배율 적용
-    const base = (5 + (level - 1) * LEVEL_ATTACK_GAIN + (perks.ash ? perkAsh : 0)) *
+    const base = (5 + (level - 1) * LEVEL_ATTACK_GAIN + commonAtkBonus + (perks.ash ? perkAsh : 0)) *
         (perks.session ? 1.5 : 1);
     return Math.max(1, base * getDamageMultiplier() * hvOutMult());
 }
