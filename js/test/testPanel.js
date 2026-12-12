@@ -96,6 +96,7 @@ function testSpawnBoss(name) {
         message.innerText = "[테스트] 게임 진행 중(보스전 제외)에만 소환할 수 있습니다.";
         return;
     }
+    testBossSpawn = true;
     createBoss(name);
 }
 
@@ -105,6 +106,7 @@ function testSpawnHeaven(type) {
         message.innerText = "[테스트] 게임 진행 중(보스전 제외)에만 소환할 수 있습니다.";
         return;
     }
+    testBossSpawn = true;
     createBoss(HEAVEN_NAME);
     const boss = fallingWords.find(w => w.type === "boss");
     if (!boss || !hv) return;

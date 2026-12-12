@@ -25,6 +25,10 @@ let maxHp = 5;
 let bossesDefeated = 0;
 
 let usedBossNames = [];
+let bossQueue = [];      // 이번 판에 나올 보스 3명 (시작할 때 정해짐)
+let twinCounter = 0;     // 쌍둥이 습격: 생성 횟수 카운터
+let testBossSpawn = false;
+const BOSS_CLEAR_COUNT = 3; // 이 수만큼 보스를 처치하면 게임 클리어
 
  // 이미 등장한 보스
 

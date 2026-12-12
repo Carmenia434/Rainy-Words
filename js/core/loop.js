@@ -6,10 +6,26 @@
 // 게임 시작
 // ====================================
 
-function startGame() {
+function rollBossQueue() {
+    bossQueue = shuffle(bossWords.slice()).slice(0, BOSS_CLEAR_COUNT);
+    updateNextBoss();
+}
 
-    if (gameRunning || gameOver || bossIntroActive ||
+// skipPick가 true면 시작 능력 선택 없이 바로 시작한다 (시작 능력을 고른 뒤 / 테스트용)
+function startGame(skipPick) {
+
+    if (gameRunning || gameOver || bossIntroActive || startPickActive ||
         pendingLevelUps > 0 || pendingBossReward) return;
+
+    if (bossQueue.length === 0) rollBossQueue();
+    document.getElementById("startOverlay").style.display = "none";
+    document.getElementById("gameOverOverlay").style.display = "none";
+    document.getElementById("clearOverlay").style.display = "none";
+    if (!skipPick && !startAbility) {
+        typing.blur();
+        showStartPick();
+        return;
+    }
 
     gameRunning = true;
     document.getElementById("startOverlay").style.display = "none";

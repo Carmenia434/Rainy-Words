@@ -3,6 +3,7 @@
 // ====================================
 
 // 초기 화면
+rollBossQueue(); // 이번 판의 보스 3명을 미리 정한다
 updateStatus();
 
 updateSkillDisplay();

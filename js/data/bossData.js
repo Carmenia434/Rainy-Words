@@ -199,7 +199,7 @@ const BOSS_THREATS = [
     {
         id: "doubleSpawn",
         name: "쌍둥이 습격",
-        description: "이제 단어가 생성될 때 한 번에 2개씩 생성됩니다."
+        description: "이제 4번째 단어가 등장할 때마다 단어가 1개 더 등장합니다."
     },
     {
         id: "brokenWord",

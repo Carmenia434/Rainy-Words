@@ -41,11 +41,13 @@
     <div id="xpBar">
         <div id="xpFill"></div>
     </div>
+    <div id="nextBoss"></div>
 </div>
 
 <div id="damageFlash"></div>
 <div id="game">
     <div id="startOverlay"><button onclick="startGame()">게임 시작</button></div>
+    <div id="clearOverlay"><div class="goText clear">GAME CLEAR!</div><div class="goScore" id="clearScore"></div><button onclick="restartGame()">다시 시작?</button></div>
     <div id="gameOverOverlay"><div class="goText">GAME OVER</div><div class="goScore" id="goScore"></div><button onclick="restartGame()">다시 시작?</button></div>
     <div id="grayOverlay"></div>
     <div id="darkOverlay"></div>
@@ -119,6 +121,7 @@
 <script src="js/data/bossData.js"></script>
 <script src="js/data/abilities.js"></script>
 <script src="js/data/risks.js"></script>
+<script src="js/data/startAbilities.js"></script>
 <script src="js/core/state.js"></script>
 <script src="js/core/ui.js"></script>
 <script src="js/core/words.js"></script>
@@ -141,6 +144,7 @@
 <script src="js/perks/wavePerks.js"></script>
 <script src="js/perks/regretPerks.js"></script>
 <script src="js/perks/heavenPerks.js"></script>
+<script src="js/perks/startAbilities.js"></script>
 <!-- 테스트 패널: 공개할 때는 아래 한 줄을 지우세요 -->
 <script src="js/test/testPanel.js"></script>
 <script src="js/main.js"></script>
