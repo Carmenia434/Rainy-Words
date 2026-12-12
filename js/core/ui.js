@@ -17,7 +17,16 @@ function showDamagePopup(text, extraClass = "") {
 // 화면 갱신
 // ====================================
 
+function updateNextBoss() {
+    const el = document.getElementById("nextBoss");
+    if (!el) return;
+    if (bossesDefeated >= BOSS_CLEAR_COUNT) { el.innerText = ""; return; }
+    const name = bossQueue[bossesDefeated];
+    el.innerText = name ? "다음 보스 (" + (bossesDefeated + 1) + "/" + BOSS_CLEAR_COUNT + "): " + name : "";
+}
+
 function updateStatus() {
+    updateNextBoss();
 
     document.getElementById("score").innerText = score;
 
@@ -131,7 +140,12 @@ function updateSkillDisplay() {
     let display =
         document.getElementById("selectedSkills");
 
-    let html = "<strong>획득 능력:</strong><br>";
+    let html = "";
+    if (startAbility) {
+        const sa = START_ABILITIES.find(a => a.id === startAbility);
+        html += "<strong>시작 능력:</strong><br><span class='skill-tag rar-origin'>" + sa.name + "</span><br>";
+    }
+    html += "<strong>획득 능력:</strong><br>";
 
     let count = 0;
 

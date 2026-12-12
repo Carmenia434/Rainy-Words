@@ -209,3 +209,13 @@ button {
 #startOverlay button, #gameOverOverlay button { font-size: 22px; padding: 14px 34px; cursor: pointer; }
 .goText { font-size: 56px; font-weight: bold; color: #ff4a5a; letter-spacing: 4px; text-shadow: 0 0 18px #ff0030; }
 .goScore { font-size: 20px; color: #ffd8dc; }
+
+/* 태초 등급 (시작 능력) */
+.upgradeCard.rar-origin { border-color: #46e07a; box-shadow: 0 0 18px rgba(70,224,122,.45); }
+.rar-origin .rar-tag { color: #46e07a; }
+.skill-tag.rar-origin { background: #123a22; color: #6dffa0; }
+#clearOverlay { display: none; position: absolute; inset: 0; z-index: 60; flex-direction: column; align-items: center;
+    justify-content: center; gap: 18px; background: rgba(0,20,10,.78); }
+#clearOverlay button { font-size: 22px; padding: 14px 34px; cursor: pointer; }
+.goText.clear { color: #ffe36a; text-shadow: 0 0 18px #ffb400; }
+#nextBoss { margin-top: 4px; font-size: 13px; color: #ffb3b3; }

@@ -154,7 +154,9 @@ function createWord() {
 
     if (!gameRunning || bossActive) return;
 
-    const batch = threats.doubleSpawn ? 2 : 1;
+    // 쌍둥이 습격: 4번째 생성마다 단어가 1개 더 등장 (생성률 x1.25)
+    twinCounter++;
+    const batch = threats.doubleSpawn && twinCounter % 4 === 0 ? 2 : 1;
     let prevX = null;
 
     for (let k = 0; k < batch; k++) {

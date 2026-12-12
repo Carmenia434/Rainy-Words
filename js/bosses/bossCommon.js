@@ -3,6 +3,7 @@
 // ====================================
 
 function createBoss(forcedName = null, opts = {}) {
+    const isTestSpawn = testBossSpawn; testBossSpawn = false;
     bossActive = true;
     bossIntroActive = true;
     bossAttackElapsed = 0;
@@ -25,6 +26,7 @@ function createBoss(forcedName = null, opts = {}) {
 
     // 이미 나온 보스는 제외하고 무작위 선택 (모두 나왔다면 다시 처음부터)
     let name = forcedName;
+    if (!name && bossQueue[bossesDefeated]) name = bossQueue[bossesDefeated];
     if (!name) {
         let pool = bossWords.filter(n => !usedBossNames.includes(n));
         if (pool.length === 0) {
@@ -51,6 +53,7 @@ function createBoss(forcedName = null, opts = {}) {
 
     let boss = createWordObject(randomBossWord(), "boss", bossHp);
     boss.bossName = name;
+    boss.testSpawn = isTestSpawn;
     if (name === "후회와 비명의 사랑" && regretRun && regretRun.revives > 0) {
         boss.hp = Math.ceil(boss.maxHp * 0.5);
         updateWordHealth(boss);

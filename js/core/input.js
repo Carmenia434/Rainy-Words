@@ -196,6 +196,7 @@ function handleTypingInput() {
     }
     if (hit && !target.isWall) {
         applyAttackExtras(target, targetX, targetY, attack, targetCY);
+        startMultiHit(target, attack);
     }
     if (result && !(result.protected || result.reflected || result.waveNoAttack)) {
         lastAttackDealt = playerDealtLog - dealtBefore; // 추가 피해까지 모두 합산

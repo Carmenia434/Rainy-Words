@@ -78,7 +78,7 @@ function flushRewards() {
 
     if (rewardXP > 0) {
         const gain = Math.round(rewardXP * (1 + 0.2 * abilityLevels.greed + 0.05 * abilityLevels.mind) *
-            Math.max(0.2, 1 - 0.04 * riskLevels.xpTax) * blessXpMult());
+            Math.max(0.2, 1 - 0.04 * riskLevels.xpTax) * blessXpMult() * startXpMult());
         rewardXP = 0;
         addXP(gain);
     }
@@ -115,6 +115,9 @@ function handleBossDefeat(boss) {
     }
     restoreWordsAfterBoss();
 
+    // 보스 3명을 모두 처치하면 게임 클리어
+    if (!boss.testSpawn && bossesDefeated >= BOSS_CLEAR_COUNT) { gameClear(); return; }
+
     message.innerText =
         "🎉 보스 처치! 적들의 공격력이 " +
         getEnemyAttackPower() + "로 증가했습니다!";
@@ -143,7 +146,20 @@ function handleBossDefeat(boss) {
     showBossRewardScreen();
 }
 
+function gameClear() {
+    gameOver = true;
+    gameRunning = false;
+    clearInterval(spawnTimer);
+    clearInterval(animationTimer);
+    typing.blur();
+    typing.disabled = true;
+    message.innerText = "🎉 GAME CLEAR! 최종 점수: " + score;
+    document.getElementById("clearScore").innerText = "최종 점수: " + score;
+    document.getElementById("clearOverlay").style.display = "flex";
+}
+
 function showBossRewardScreen() {
+    clearFog();
     const info = pendingBossReward;
     const container = document.getElementById("upgradeCards");
     container.innerHTML = "";
@@ -225,6 +241,7 @@ function finishBossReward() {
 function showUpgradeScreen() {
 
     if (pendingLevelUps <= 0) return;
+    clearFog(); // 안개가 보상 화면을 가리지 않도록
 
     const container =
         document.getElementById("upgradeCards");
@@ -423,6 +440,10 @@ function restartGame() {
     lightningCount = 0; breathCount = 0; breathShield = false;
     game.classList.remove("breathed");
     bossesDefeated = 0;
+    bossQueue = [];
+    twinCounter = 0;
+    startAbilityReset();
+    document.getElementById("clearOverlay").style.display = "none";
     usedBossNames = [];
 
     level = 1;

@@ -60,6 +60,7 @@ function loseHp(damage) {
         showDamagePopup("🛡 무적!", "block");
         return 0;
     }
+    if (damage > 0 && startShieldBlock()) return 0; // 시작 능력 '유일한 의지'
     // 완벽의 편린: 입력 성공으로 쌓인 회피 확률
     if (perks.perfect && perkDodge > 0 && Math.random() < perkDodge) {
         perkDodge = 0;
@@ -111,7 +112,7 @@ function getDamageMultiplier() {
     // 위기 대응: 잃은 체력 비율에 비례(0% → 0, 70% 이상 → 최대 +40%)
     const crisis = abilityLevels.crisis > 0
         ? 0.4 * Math.min(1, Math.max(0, 1 - hp / maxHp) / 0.7) : 0;
-    return (1 + 0.05 * abilityLevels.mind + 0.1 * abilityLevels.stance +
+    return startDeathDefyMult() * (1 + 0.05 * abilityLevels.mind + 0.1 * abilityLevels.stance +
             0.2 * abilityLevels.blood + comboBonus + crisis) *
         Math.pow(0.95, riskLevels.weakAttack);
 }
@@ -119,7 +120,7 @@ function getDamageMultiplier() {
 function getAttackPower() {
     if (testAttack9999) return 9999;
     // 레벨 1 기준 5, 레벨업마다 +LEVEL_ATTACK_GAIN, 이후 주는 피해 배율 적용
-    const base = (5 + (level - 1) * LEVEL_ATTACK_GAIN + commonAtkBonus + (perks.ash ? perkAsh : 0)) *
+    const base = (5 + (level - 1) * LEVEL_ATTACK_GAIN + commonAtkBonus + startAtkBonus + (perks.ash ? perkAsh : 0)) *
         (perks.session ? 1.5 : 1);
     return Math.max(1, base * getDamageMultiplier() * hvOutMult());
 }
