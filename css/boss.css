@@ -524,3 +524,8 @@
 .taiji.yin { background: #111; } .taiji.yin::after { background: #fff; }
 .taiji.bossTaiji { position: absolute; right: -36px; top: 50%; margin-top: -13px; }
 .taiji.playerTaiji { position: absolute; left: 50%; bottom: 8px; transform: translateX(-50%); width: 34px; height: 34px; z-index: 4; }
+
+#bossIntroOverlay span#bossIntroLine { font-size: clamp(18px,3.4vw,26px); font-weight: bold; min-height: 1.4em; text-align: center;
+    padding: 0 24px; line-height: 1.5; text-shadow: 0 0 14px currentColor; }
+#goReason { max-width: 80%; text-align: center; font-size: 20px; line-height: 1.6; font-weight: bold; text-shadow: 0 0 12px currentColor; }
+#goReason em { display: block; font-style: normal; font-size: 14px; opacity: .8; letter-spacing: 2px; }

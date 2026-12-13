@@ -61,6 +61,7 @@ function decorateNormalWord(word) {
 
 function thornPunish(target) {
     if (!target || !target.thorn) return;
+    deathCause = "가시 돋친 단어 「" + target.text + "」(공세 반격)에게 찔렸습니다";
     const dealt = loseHp(getEnemyAttackPower());
     updateStatus();
     showDamagePopup("🌵 가시!", "block");
