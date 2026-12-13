@@ -27,7 +27,7 @@ const TRAIT_NAMES = { ironArm: "철완", agile: "민첩", madness: "광기", bal
 // 새로 나온 일반 단어에 위협 효과를 입힌다
 function decorateNormalWord(word) {
     const parts = [];
-    if (riskLevels.eliteTrait > 0 && Math.random() < Math.min(0.4, 0.04 * riskLevels.eliteTrait)) {
+    if (threats.eliteTrait && Math.random() < 0.25) {
         const keys = Object.keys(ELITE_TRAITS);
         const g = keys[Math.floor(Math.random() * keys.length)];
         const t = ELITE_TRAITS[g];

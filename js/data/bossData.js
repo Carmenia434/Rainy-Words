@@ -180,5 +180,10 @@ const BOSS_THREATS = [
         id: "brokenWord",
         name: "괴이 왜곡",
         description: "모든 낱말(글자)이 0.5% 확률로 기이한 글자(예: 궭, 뜛, 롃, 셷)로 대체됩니다"
+    },
+    {
+        id: "eliteTrait",
+        name: "정예 단련",
+        description: "단어가 25% 확률로 엘리트 강화(철완/민첩/광기/균형)를 가진 일반 단어로 등장 (경험치는 일반 단어와 동일)"
     }
 ];

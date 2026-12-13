@@ -2,8 +2,11 @@
 // js/core/ascension.js — 승천 시스템 (게임 내내 적용되는 페널티, 대신 점수 증가)
 // ====================================
 
-let ascension = 0;
-try { ascension = Math.max(0, Math.min(ASC_MAX, parseInt(localStorage.getItem("ts_ascension") || "0", 10) || 0)); } catch (e) {}
+// 이전 단계 승천을 1회 클리어해야 다음 단계 해금. 아직 한 번도 클리어하지 못했다면 승천은 보이지 않는다.
+function maxUnlockedAsc() { return Math.max(0, Math.min(ASC_MAX, saveData.clearedAsc + 1)); }
+function ascVisible() { return saveData.clearedAsc >= 0; }
+
+let ascension = Math.max(0, Math.min(maxUnlockedAsc(), saveData.selectedAsc || 0));
 
 function ascOn(n) { return ascension >= n; }
 
@@ -20,8 +23,8 @@ function gameDifficulty() { return Math.floor(killedCount / 10) + 1; }
 
 function ascDescriptionHtml(n) {
     if (n <= 0) return "승천 없음";
-    let h = "<div class='ascLine'>공통: " + ASC_COMMON.replace("(승천)", n) + "</div>";
-    for (let i = 1; i <= n; i++) h += "<div class='ascLine" + (i === n ? " now" : "") + "'>" + i + "승천: " + ASCENSIONS[i] + "</div>";
+    let h = "<div class='ascLine'>" + ASC_COMMON.replace("(승천)", n) + "</div>";
+    for (let i = 1; i <= n; i++) h += "<div class='ascLine" + (i === n ? " now" : "") + "'>" + ASCENSIONS[i] + "</div>";
     h += "<div class='ascLine'>점수 +" + Math.round(ASC_SCORE_PER_LEVEL * n * 100) + "%</div>";
     return h;
 }
@@ -29,12 +32,16 @@ function ascDescriptionHtml(n) {
 function updateAscUI() {
     document.querySelectorAll(".ascVal").forEach(e => { e.innerText = ascension; });
     document.querySelectorAll(".ascDesc").forEach(e => { e.innerHTML = ascDescriptionHtml(ascension); });
+    document.querySelectorAll(".ascPick").forEach(e => { e.style.display = ascVisible() ? "" : "none"; });
+    document.querySelectorAll(".bestScore").forEach(e => {
+        e.innerText = saveData.bestScore > 0 ? "최고 점수: " + saveData.bestScore : "";
+    });
 }
 
 function changeAscension(d) {
-    ascension = Math.max(0, Math.min(ASC_MAX, ascension + d));
-    try { localStorage.setItem("ts_ascension", String(ascension)); } catch (e) {}
-    if (!gameRunning && bossesDefeated === 0) rollBossQueue();   // 4번째 보스 개방 등 반영
+    ascension = Math.max(0, Math.min(maxUnlockedAsc(), ascension + d));
+    saveData.selectedAsc = ascension;
+    writeSave();
     updateAscUI();
     updateStatus();
 }

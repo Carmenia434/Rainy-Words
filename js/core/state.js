@@ -143,7 +143,7 @@ function resetPerkState() {
     heavenPerkReset();
 }
 
-let threats = { doubleSpawn: false, brokenWord: false };
+let threats = { doubleSpawn: false, brokenWord: false, eliteTrait: false };
 
 let defeatedBossNames = [];
 
