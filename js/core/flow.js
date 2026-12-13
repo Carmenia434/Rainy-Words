@@ -120,7 +120,12 @@ function handleBossDefeat(boss) {
     }
     restoreWordsAfterBoss();
 
-    // 보스 3명을 모두 처치하면 게임 클리어
+    // 격파 대사를 보여준 뒤 보상(또는 클리어)으로 진행
+    showBossOutro(boss, () => afterBossDefeat(boss));
+}
+
+function afterBossDefeat(boss) {
+    // 보스를 모두 처치하면 게임 클리어
     if (!boss.testSpawn && bossesDefeated >= bossClearCount()) { gameClear(); return; }
 
     message.innerText =
@@ -415,6 +420,7 @@ function chooseUpgrade(abilityId, riskId) {
 function endGame() {
 
     if (!hvForceDefeat && tryRewind()) return;
+    const deathReason = getDeathReason();   // 보스 대사/사인은 보스 효과가 정리되기 전에 정한다
 
     gameRunning = false;
     gameOver = true;
@@ -446,6 +452,11 @@ function endGame() {
         "GAME OVER! 최종 점수: " + score;
     document.getElementById("goScore").innerText = "최종 점수: " + score;
     recordRunEnd(false);
+    const gr = document.getElementById("goReason");
+    gr.style.color = deathReason.color;
+    gr.innerHTML = deathReason.segs
+        ? "<em>" + deathReason.name + "</em>「 " + segmentsHtml(deathReason.segs, deathReason.color) + " 」"
+        : deathReason.text;
     document.getElementById("gameOverOverlay").style.display = "flex";
 }
 

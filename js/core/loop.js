@@ -312,6 +312,7 @@ function updateGame() {
         if (word.y > game.clientHeight - 65) {
             const damage = word.attackPower || getEnemyAttackPower(word.gimmick);
             removeWord(i);
+            deathCause = describeKiller(word);
             loseHp(damage);
             updateStatus();
 

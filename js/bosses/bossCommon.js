@@ -99,13 +99,13 @@ function createBoss(forcedName = null, opts = {}) {
     document.getElementById("bossNameText").innerText = "⚠ " + shownName + " ⚠";
     updateBossHeader(boss);
     document.getElementById("bossAlert").style.display = "block";
-    document.getElementById("bossIntroName").innerText = shownName;
-    document.getElementById("bossIntroOverlay").style.display = "flex";
     message.innerText = "보스가 등장합니다! 잠시 후 전투가 시작됩니다.";
 
-    // 약 1.8초 동안 게임을 정지한 뒤 보스전을 시작한다.
-    clearTimeout(bossIntroTimeout);
-    bossIntroTimeout = setTimeout(() => {
+    // 보스의 대사를 한 글자씩 보여주고, 모두 보여준 2초 뒤에 보스전을 시작한다.
+    const introLines = BOSS_LINES[name];
+    showBossDialog("⚠ 보스 등장! ⚠", shownName,
+        introLines ? introLines.intro : [["전투를 준비하세요..."]],
+        dialogColor(name), () => {
         document.getElementById("bossIntroOverlay").style.display = "none";
         bossIntroActive = false;
         if (gameOver || !bossActive) return;
@@ -114,7 +114,7 @@ function createBoss(forcedName = null, opts = {}) {
         message.innerText = "보스가 중앙에서 특수 공격을 준비합니다!";
         updateTimers();
         typing.focus();
-    }, 1800);
+    });
 }
 
     // 차갑게 식은 재
