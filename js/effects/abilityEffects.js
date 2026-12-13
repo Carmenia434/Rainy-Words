@@ -17,7 +17,7 @@ function bloodMult() { return Math.max(0.1, 1 - 0.1 * abilityLevels.blood); }
 function setRawMaxHp(value, gainHp = true) {
     const old = maxHp;
     rawMaxHp = Math.max(1, value);
-    maxHp = Math.max(1, Math.round(rawMaxHp * bloodMult()));
+    maxHp = Math.max(1, Math.round(rawMaxHp * bloodMult() * hardshipHpMult()));
     if (gainHp && maxHp > old) hp += maxHp - old;
     hp = Math.min(hp, maxHp);
 }

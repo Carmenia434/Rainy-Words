@@ -75,6 +75,12 @@ function getFallSpeed(word) {
 
     let speed = 1 + (stage - 1) * 0.08;
 
+    // 고난: 빙판(+30%) / 극복 보상(-30%)
+    if (word.type !== "boss") {
+        if (hardshipOn("ice")) speed *= 1.3;
+        speed *= hardshipSpeedMult();
+    }
+
     // 시간 왜곡
     speed *= Math.max(0.1, 1 - 0.30 * abilityLevels.time);
 
