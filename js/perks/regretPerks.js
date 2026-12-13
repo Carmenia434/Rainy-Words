@@ -157,12 +157,7 @@ function updatePartyTick(delta) {
         while (fireworkAcc >= 410) { fireworkAcc -= 410; fireworkBurst(); }
     }
     if (party) {
-        party.life -= delta;
-        if (party.life <= 0) {
-            party.words.forEach(w => w.el.remove());
-            party = null;
-            partyCooldown = 20000;
-        }
+        // 파티 단어는 공격받지 않고, 시간이 지나도 사라지지 않는다 (입력하거나 게임이 초기화될 때만 사라짐)
     } else if (!bossIntroActive && !regretTrial) {
         partyCooldown -= delta;
         if (partyCooldown <= 0) partySpawn();
