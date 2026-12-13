@@ -21,13 +21,13 @@ const risks = [
     {
         id: "weakAttack",
         name: "나약한 주먹",
-        description: "플레이어가 주는 피해 x0.95"
+        description: "플레이어가 주는 피해 ×0.95"
     },
     {
         id: "dim",
         name: "인지 저하",
-        description: "적 투명도 x0.85, 최대 6회까지 적용",
-        describe: n => "적 투명도 x0.85, 최대 6회까지 적용 (현재 " + Math.min(n, 6) + ")"
+        description: "적 투명도 ×0.85, 최대 6회까지 적용",
+        describe: n => "적 투명도 ×0.85, 최대 6회까지 적용 (현재 " + Math.min(n, 6) + ")"
     },
     {
         id: "exoskeleton",
@@ -43,8 +43,8 @@ const risks = [
     {
         id: "swarm",
         name: "대군 진격",
-        description: "단어 생성 주기 x0.85 (곱연산)",
-        describe: n => "단어 생성 주기 x0.85 (총 x" + Math.pow(0.85, n).toFixed(2) + ")"
+        description: "단어 생성 주기 ×0.85 (곱연산)",
+        describe: n => "단어 생성 주기 ×0.85 (총 ×" + Math.pow(0.85, n).toFixed(2) + ")"
     },
     {
         id: "regen",
@@ -129,7 +129,7 @@ const risks = [
         id: "dullExtra",
         name: "나태한 대비",
         description: "추가 피해(연쇄·번개 등)가 약해짐",
-        describe: n => "직접 공격이 아닌 추가 피해 x0.75 (총 x" + Math.pow(0.75, n).toFixed(2) + ")"
+        describe: n => "직접 공격이 아닌 추가 피해 ×0.75 (총 ×" + Math.pow(0.75, n).toFixed(2) + ")"
     },
     {
         id: "bleed",

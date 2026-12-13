@@ -469,9 +469,13 @@
 [data-bb="heaven"] #bossBarFill { background: linear-gradient(90deg, #fff, var(--bc)); box-shadow: 0 0 8px var(--bc); }
 [data-bb="heaven"] #bossBarGlow { opacity: .9; background: linear-gradient(90deg, transparent, var(--bc), transparent); }
 .word.heavenWord { border-color: #ffd0ee; }
-.word.heavenWord.hvDodge { opacity: .85; box-shadow: 0 0 10px #4df0e4; }
+.word.heavenWord.hvDodge { opacity: .9; }
+.word.heavenWord.hvDodge > div:nth-child(2) { text-shadow: 0 0 6px #4df0e4, 0 0 12px #4df0e4; }
+.word.hvBolt > div:nth-child(2) { color: #e8dcff; text-shadow: 0 0 6px #b08cff, 0 0 12px #b08cff; }
 .word.hvPrison { box-shadow: 0 0 16px #b08cff; border-color: #b08cff; }
-.word.bloomed { box-shadow: 0 0 18px #ff8fd0; border-color: #ff8fd0; }
+.word.bloomed > div:nth-child(2) { text-shadow: 0 0 6px #ff8fd0, 0 0 14px #ff8fd0; }
+.bloomPetal { position: absolute; width: 9px; height: 15px; border-radius: 50% 50% 50% 50% / 70% 70% 30% 30%;
+    background: radial-gradient(circle at 50% 70%, #ffd0e6, #ff7fb8); box-shadow: 0 0 6px #ff9fd0; pointer-events: none; }
 .waveChip.hvChip.form { border-color: #ffd24a; }
 .waveChip.hvChip.resolve { border-color: #ffffff; box-shadow: 0 0 10px #ffe9a0; }
 #typing.hvLocked { background: #3a1010; border-color: #ff4a4a; }
@@ -485,20 +489,25 @@
 .hvPickCard span { font-size: 13px; color: #ffe9a0; }
 .hvDoom { position: absolute; inset: 0; z-index: 40; overflow: hidden; background: rgba(0,0,0,.35); transition: background 1s; }
 .hvBigCross { position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform: translate(-50%,-50%); transition: all 1s ease-out;
-    animation: hvCrossIn 1s forwards; }
+    animation: hvCrossIn .5s cubic-bezier(.5,0,1,.6) both; }
 .hvBigCross::before, .hvBigCross::after { content: ""; position: absolute; background: linear-gradient(#fff, #ffe14a); left: 50%; top: 50%;
     transform: translate(-50%,-50%); box-shadow: 0 0 40px #fff6b0; }
 .hvBigCross::before { width: 46px; height: 360px; }
 .hvBigCross::after { width: 230px; height: 46px; top: calc(50% - 80px); transition: top 1s ease-in-out; }
-@keyframes hvCrossIn { from { opacity: 0; transform: translate(-50%,-50%) scale(.2); } to { opacity: 1; transform: translate(-50%,-50%) scale(1); } }
-.hvSmallCross { position: absolute; color: #fff6b0; text-shadow: 0 0 14px #ffe14a; animation: hvFade .6s forwards; }
+@keyframes hvCrossIn { from { translate: 0 -120vh; } to { translate: 0 0; } }
+.hvSmallCross { position: absolute; color: #fff6b0; text-shadow: 0 0 14px #ffe14a; animation: hvStab .35s cubic-bezier(.5,0,1,.6) both; line-height: 1; }
+.hvSmallCross i { display: block; font-style: normal; transition: transform .6s; }
+@keyframes hvStab { from { translate: 0 -120vh; } to { translate: 0 0; } }
+#game.hvTremor { animation: hvTremorAnim .09s linear infinite; }
+@keyframes hvTremorAnim { 0% { translate: 0 0; } 25% { translate: 2px -2px; } 50% { translate: -2px 1px; } 75% { translate: 1px 2px; } 100% { translate: 0 0; } }
 @keyframes hvFade { from { opacity: 0; } to { opacity: 1; } }
 .hvDoom.dark { background: rgba(0,0,0,.88); }
 .hvDoom.dark .hvSmallCross { color: #ffd000; text-shadow: 0 0 10px #000; }
 .hvDoom.dark .hvBigCross::before, .hvDoom.dark .hvBigCross::after { background: #111; box-shadow: 0 0 30px #ffd000; }
 .hvDoom.red { background: rgba(70,0,0,.92); }
 .hvDoom.red .hvBigCross::after { top: calc(50% + 80px); }
-.hvDoom.red .hvSmallCross { transform: rotate(180deg); color: #ff2a2a; text-shadow: 0 0 14px #ff0000; }
+.hvDoom.red .hvSmallCross { color: #ff2a2a; text-shadow: 0 0 14px #ff0000; }
+.hvDoom.red .hvSmallCross i { transform: rotate(180deg); }
 .hvDoom.red .hvBigCross::before, .hvDoom.red .hvBigCross::after { background: #ff1a1a; box-shadow: 0 0 40px #ff0000; }
 .hvDoom.shatter .hvSmallCross, .hvDoom.shatter .hvBigCross { transition: transform 0.7s ease-in, opacity 0.7s;
     transform: translate(var(--dx), var(--dy)) rotate(var(--rot)); opacity: 0; }

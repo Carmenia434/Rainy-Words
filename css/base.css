@@ -206,3 +206,19 @@ h1 { color: #55e6ff; }
     text-shadow: 0 0 10px rgba(255,170,0,.9), 0 2px 0 #000; }
 #comboBanner.pop { animation: comboPop .25s ease-out; }
 @keyframes comboPop { 0% { transform: translateY(-50%) scale(1.5); } 100% { transform: translateY(-50%) scale(1); } }
+
+/* 회복(초록) 화면 효과 — 피해 효과의 초록색 버전 */
+#healFlash { position: fixed; inset: 0; background: rgba(0, 255, 120, .28);
+    box-shadow: inset 0 0 120px rgba(0, 255, 120, .65); pointer-events: none; opacity: 0; z-index: 999; }
+#healFlash.active { animation: damageFlashAnim .45s ease-out; }
+/* 단어 피해/회복 효과 */
+.word.wordHurt { animation: wordHurtAnim .45s ease-out; }
+.word.wordHeal { animation: wordHealAnim .45s ease-out; }
+@keyframes wordHurtAnim {
+    0% { box-shadow: 0 0 0 2px rgba(255,0,0,.9), 0 0 26px 8px rgba(255,0,0,.75), inset 0 0 18px rgba(255,0,0,.6); background-color: rgba(255,0,0,.22); }
+    100% { box-shadow: 0 0 0 0 rgba(255,0,0,0), 0 0 0 0 rgba(255,0,0,0), inset 0 0 0 rgba(255,0,0,0); background-color: rgba(255,0,0,0); }
+}
+@keyframes wordHealAnim {
+    0% { box-shadow: 0 0 0 2px rgba(40,255,130,.9), 0 0 26px 8px rgba(40,255,130,.75), inset 0 0 18px rgba(40,255,130,.6); background-color: rgba(40,255,130,.2); }
+    100% { box-shadow: 0 0 0 0 rgba(40,255,130,0), 0 0 0 0 rgba(40,255,130,0), inset 0 0 0 rgba(40,255,130,0); background-color: rgba(40,255,130,0); }
+}

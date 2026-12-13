@@ -43,6 +43,13 @@ function updateStatus() {
     document.getElementById("comboStat").style.display =
         abilityLevels.precision > 0 ? "" : "none";
     document.getElementById("combo").innerText = combo;
+    // 플레이어 회복: 초록 화면 효과 (최대 체력 증가로 늘어난 분량은 제외)
+    if (typeof lastFlashHp === "number" && gameRunning && !gameOver &&
+        (hp - lastFlashHp) > Math.max(0, maxHp - lastFlashMax) + 1e-9) {
+        const hf = document.getElementById("healFlash");
+        if (hf) { hf.classList.remove("active"); void hf.offsetWidth; hf.classList.add("active"); }
+    }
+    lastFlashHp = hp; lastFlashMax = maxHp;
     const cb = document.getElementById("comboBanner");
     if (cb) {
         const show = abilityLevels.precision > 0 && combo > 0;
@@ -96,6 +103,19 @@ function updateWordHealth(word) {
     );
 
     word.fill.style.width = percentage + "%";
+
+    // 피해(빨강)/회복(초록) 효과
+    if (word._lastHp !== undefined && word.element) {
+        const cls = word.hp < word._lastHp ? "wordHurt" : (word.hp > word._lastHp ? "wordHeal" : "");
+        if (cls) {
+            word.element.classList.remove("wordHurt", "wordHeal");
+            void word.element.offsetWidth;
+            word.element.classList.add(cls);
+            clearTimeout(word._flashT);
+            word._flashT = setTimeout(() => word.element.classList.remove(cls), 500);
+        }
+    }
+    word._lastHp = word.hp;
 
     word.hpText.innerText =
         Math.ceil(word.hp) + "/" + word.maxHp;
