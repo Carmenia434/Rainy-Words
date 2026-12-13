@@ -82,5 +82,11 @@ function chooseStartAbility(id) {
     document.getElementById("upgradeScreen").style.display = "none";
     updateSkillDisplay();
     updateStatus();
+    if (id === "memory") {
+        // 기억 속 유산: 올라간 레벨만큼 레벨업 보상을 1회 선택
+        pendingLevelUps++;
+        showUpgradeScreen();
+        return;
+    }
     startGame(true);
 }

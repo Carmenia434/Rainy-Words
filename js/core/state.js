@@ -174,6 +174,7 @@ function freshRiskLevels() {
 
 // 정밀 타격 / 폭주 / 흡수 상태
 let combo = 0;
+let lastFlashHp = null, lastFlashMax = 0; // 회복 효과 판정용
 
 let comboBroken = false;
 

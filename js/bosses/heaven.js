@@ -198,6 +198,7 @@ function hvSummon(opts = {}) {
     w.element.style.top = w.y + "px";
     w.element.classList.add("heavenWord");
     if (opts.dodge) { w.hvDodge = true; w.element.classList.add("hvDodge"); }
+    if (opts.cls) w.element.classList.add(opts.cls);
     if (opts.style) w.element.style.cssText += ";" + opts.style;
     if (opts.vy !== undefined) w.hvVy = opts.vy; // px/ms
     if (opts.still) w.hvStill = true;
@@ -539,12 +540,18 @@ function hvDoom() {
         c.className = "hvSmallCross";
         c.style.left = (4 + Math.random() * 92) + "%";
         c.style.top = (4 + Math.random() * 88) + "%";
-        c.style.fontSize = (22 + Math.random() * 40) + "px";
-        c.innerText = "✝";
+        c.style.fontSize = ((22 + Math.random() * 40) * (1 + Math.random() * 2)).toFixed(0) + "px";
+        c.style.animationDelay = "0s";
+        c.innerHTML = "<i>✝</i>";
         crosses.push(c);
     }
     const at = (ms, fn) => setTimeout(() => { if (!gameOver) fn(); }, ms);
-    at(900, () => crosses.forEach((c, i) => setTimeout(() => box.appendChild(c), i * 25)));
+    at(450, () => hammerShake()); // 큰 십자가가 꽂히는 순간
+    at(900, () => {
+        game.classList.add("hvTremor");
+        crosses.forEach((c, i) => setTimeout(() => box.appendChild(c), i * 25));
+        setTimeout(() => game.classList.remove("hvTremor"), 28 * 25 + 600);
+    });
     at(2300, () => box.classList.add("dark"));
     at(3300, () => box.classList.add("red"));
     at(4300, () => {
@@ -556,6 +563,7 @@ function hvDoom() {
         });
     });
     at(5000, () => {
+        game.classList.remove("hvTremor");
         screenSlash(game, () => {
             box.remove();
             hvDoomOn = false;
@@ -731,7 +739,7 @@ HV_UPDATE.giove = (boss, s, delta) => {
         const vy = (game.clientHeight - 65) / 2000;
         hvSummon({
             kind: "bolt", vy,
-            style: "background:#2a1850;color:#e8dcff;border-color:#b08cff;box-shadow:0 0 12px #b08cff;",
+            cls: "hvBolt",
             onExit: () => hvHit(2, "⚡ 놓친 번개!")
         });
     }
@@ -739,8 +747,20 @@ HV_UPDATE.giove = (boss, s, delta) => {
 
 // ---------- 베네레 ----------
 function hvBloomLabel(w) {
-    setWordLabel(w, w.bloom >= 3 ? "🌸 만개" : "🌱".repeat(w.bloom) || "");
+    setWordLabel(w, w.bloom >= 3 ? "만개" : "");
     w.element.classList.toggle("bloomed", w.bloom >= 3);
+    // 개화 스택마다 단어 주변(12시 방향 기준 0°, 120°, 240°)에 분홍 꽃잎 1장씩
+    w.element.querySelectorAll(".bloomPetal").forEach(p => p.remove());
+    const rx = w.element.offsetWidth / 2 + 10, ry = w.element.offsetHeight / 2 + 10;
+    for (let i = 0; i < Math.min(3, w.bloom); i++) {
+        const deg = i * 120, rad = deg * Math.PI / 180;
+        const p = document.createElement("span");
+        p.className = "bloomPetal";
+        p.style.left = "calc(50% + " + (Math.sin(rad) * rx).toFixed(1) + "px)";
+        p.style.top = "calc(50% + " + (-Math.cos(rad) * ry).toFixed(1) + "px)";
+        p.style.transform = "translate(-50%,-50%) rotate(" + deg + "deg)";
+        w.element.appendChild(p);
+    }
 }
 
 function hvBloomWord(x, y, bloom, awake) {
