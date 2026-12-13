@@ -219,3 +219,9 @@ button {
 #clearOverlay button { font-size: 22px; padding: 14px 34px; cursor: pointer; }
 .goText.clear { color: #ffe36a; text-shadow: 0 0 18px #ffb400; }
 #nextBoss { margin-top: 4px; font-size: 13px; color: #ffb3b3; }
+
+/* 스테이지 고난 */
+#stageFog { display: none; position: absolute; left: 0; right: 0; top: 0; height: 33%; z-index: 6; pointer-events: none;
+    background: linear-gradient(to bottom, rgba(8,12,20,1) 85%, rgba(8,12,20,.92)); border-bottom: 2px dashed rgba(160,190,220,.35); }
+.upgradeCard.rar-hardship { border-color: #c0392b; box-shadow: 0 0 14px rgba(192,57,43,.45); }
+.upgradeCard.rar-hardship .rar-tag { color: #ff8a7a; }

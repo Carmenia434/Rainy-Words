@@ -71,7 +71,8 @@ function updateStatus() {
 
     document.getElementById("level").innerText = level;
 
-    document.getElementById("stage").innerText = stage;
+    document.getElementById("stage").innerText = stage +
+        (stageMode ? " (고난: " + HARDSHIPS.find(h => h.id === stageMode).name + ")" : "");
 
     document.getElementById("spawnCount").innerText =
         spawnedCount;
@@ -244,6 +245,10 @@ function updateSkillDisplay() {
     if (abilityLevels.breath > 0) abSt.push("🌬 호흡 " + breathCount + "/7" + (breathShield ? " (보호막 ✔)" : ""));
     if (abilityLevels.blood > 0) abSt.push("🩸 최대 체력 x" + bloodMult().toFixed(1));
     if (abSt.length > 0) html += "<br><strong>능력 상태:</strong> " + abSt.join(" · ") + "<br>";
+
+    const hsTags = HARDSHIPS.filter(h => hardshipCount[h.id] > 0)
+        .map(h => `<span class="skill-tag rar-legacy">${h.name} x${hardshipCount[h.id]} · ${h.after}</span>`);
+    if (hsTags.length > 0) html += "<br><strong>고난 보상:</strong><br>" + hsTags.join("");
 
     html += "<br><strong>보스 보상:</strong><br>";
     const perkNames = { ally: "병사", berserk: "광전사", assassin: "암살자", shield: "방패",

@@ -37,6 +37,9 @@ function addXP(amount) {
     xp += amount;
     let gainedLevels = 0;
 
+    // 고난: 혈공 — 이번 스테이지 동안 레벨업 불가 (경험치는 쌓임)
+    if (hardshipOn("blood")) { updateStatus(); return; }
+
     while (xp >= getRequiredXP()) {
 
         xp -= getRequiredXP();
@@ -47,7 +50,7 @@ function addXP(amount) {
         setRawMaxHp(rawMaxHp + LEVEL_HP_GAIN);
         blessOnLevelUp();
 
-        pendingLevelUps++;
+        pendingLevelUps += bloodDouble ? 2 : 1;
         gainedLevels++;
     }
 
@@ -361,6 +364,12 @@ function chooseUpgrade(abilityId, riskId) {
         return;
     }
 
+    // 새 스테이지 진입 중이었다면, 이어서 평시/고난 선택
+    if (stageChoicePending) {
+        showStageChoice();
+        return;
+    }
+
     message.innerText =
         "능력과 위험이 적용되었습니다!";
 
@@ -457,6 +466,7 @@ function restartGame() {
     xp = 0;
 
     stage = 1;
+    stageReset();
 
     spawnedCount = 0;
     killedCount = 0;

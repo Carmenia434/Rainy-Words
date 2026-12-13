@@ -133,17 +133,26 @@ function getEliteChance() {
 function updateStage() {
 
     let newStage =
-        Math.floor((spawnedCount - 1) / 10) + 1;
+        Math.floor((spawnedCount - 1) / STAGE_WORDS) + 1;
+
+    let paused = false;
 
     if (newStage !== stage) {
+
+        const prevMode = stageMode;
 
         stage = newStage;
 
         message.innerText =
             "STAGE " + stage + " 진입!";
+
+        paused = stageTransition(prevMode);
     }
 
     updateStatus();
+    updateStageFx();
+
+    return paused;
 }
 
 // ====================================
@@ -186,7 +195,8 @@ function spawnOneWord() {
 
     spawnedCount++;
 
-    updateStage();
+    // 새 스테이지 진입으로 평시/고난 선택 화면이 뜨면, 선택 후 이 단어를 다시 등장시킨다
+    if (updateStage()) { spawnedCount--; return; }
 
     // 엘리트 확률 판정
     let chance = getEliteChance();
@@ -217,6 +227,7 @@ function getBaseWordHP() {
     let hpValue = 10 + (stage - 1) * 3;
 
     hpValue *= 1 + 0.15 * riskLevels.strongWords;
+    if (hardshipOn("stim")) hpValue *= 2.5;   // 고난: 촉진
 
     return Math.ceil(hpValue);
 }

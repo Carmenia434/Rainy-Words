@@ -5,6 +5,7 @@
 function getEnemyAttackPower(gimmick = null) {
     let power = 1 + bossesDefeated;
     if (gimmick === "madness" || gimmick === "balance") power *= 2;
+    if (hardshipOn("feast")) power *= 2;   // 고난: 연회
     return power;
 }
 
@@ -121,7 +122,7 @@ function getAttackPower() {
     if (testAttack9999) return 9999;
     // 레벨 1 기준 5, 레벨업마다 +LEVEL_ATTACK_GAIN, 이후 주는 피해 배율 적용
     const base = (5 + (level - 1) * LEVEL_ATTACK_GAIN + commonAtkBonus + startAtkBonus + (perks.ash ? perkAsh : 0)) *
-        (perks.session ? 1.5 : 1);
+        (perks.session ? 1.5 : 1) * hardshipAtkMult();
     return Math.max(1, base * getDamageMultiplier() * hvOutMult());
 }
 
@@ -391,7 +392,10 @@ function canTakeDamage(word, direct = false) {
 function registerResult(result) {
     if (result && !result.alive) {
         score += getWordScore(result);
-        rewardXP += getWordXP(result);
+        let gotXp = getWordXP(result);
+        // 안개 극복 보상: 화면 상단 33%에서 처치하면 경험치 증가
+        if (hardshipCount.fog > 0 && result.y < game.clientHeight * 0.33) gotXp *= hardshipFogXpMult();
+        rewardXP += gotXp;
         // 흡수: 단어를 일정 수 처치할 때마다 체력 회복
         if (abilityLevels.absorb > 0) {
             absorbKills++;
