@@ -43,6 +43,16 @@ function updateStatus() {
     document.getElementById("comboStat").style.display =
         abilityLevels.precision > 0 ? "" : "none";
     document.getElementById("combo").innerText = combo;
+    const cb = document.getElementById("comboBanner");
+    if (cb) {
+        const show = abilityLevels.precision > 0 && combo > 0;
+        if (show && cb.dataset.n !== String(combo)) {
+            cb.innerText = combo + " Combo!";
+            cb.dataset.n = String(combo);
+            cb.classList.remove("pop"); void cb.offsetWidth; cb.classList.add("pop");
+        }
+        if (!show) { cb.innerText = ""; cb.dataset.n = ""; }
+    }
     document.getElementById("playerHpFill").style.width =
         Math.max(0, (regretFakeShown !== null ? regretFakeShown : hp) / maxHp * 100) + "%";
 
@@ -210,7 +220,7 @@ function updateSkillDisplay() {
     }
 
     const abSt = [];
-    if (abilityLevels.lightning > 0) abSt.push("⚡ 번개 " + lightningCount + "/" + (abilityLevels.lightning === 1 ? 7 : 5));
+    if (abilityLevels.lightning > 0) abSt.push("⚡ 뇌격 " + lightningCount + "/" + (abilityLevels.lightning === 1 ? 7 : 5));
     if (abilityLevels.breath > 0) abSt.push("🌬 호흡 " + breathCount + "/7" + (breathShield ? " (보호막 ✔)" : ""));
     if (abilityLevels.blood > 0) abSt.push("🩸 최대 체력 x" + bloodMult().toFixed(1));
     if (abSt.length > 0) html += "<br><strong>능력 상태:</strong> " + abSt.join(" · ") + "<br>";
@@ -240,7 +250,7 @@ function updateSkillDisplay() {
     html += perkTags.length > 0 ? perkTags.join("") : "없음";
     html += "<br><strong>보스 위험:</strong><br>";
     const threatTags = [];
-    if (threats.doubleSpawn) threatTags.push('<span class="risk-tag">쌍둥이 습격 (단어 2개씩 생성)</span>');
+    if (threats.doubleSpawn) threatTags.push('<span class="risk-tag">추가 습격 (4번째마다 +1)</span>');
     if (threats.brokenWord) threatTags.push('<span class="risk-tag">괴이 왜곡 (깨진 낱말 0.5%)</span>');
     if (regretRun && regretRun.fakeThreat) {
         threatTags.push('<span class="risk-tag">' + regretRun.fakeThreat.name + '</span>');

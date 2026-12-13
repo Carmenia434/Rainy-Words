@@ -78,7 +78,7 @@ function flushRewards() {
 
     if (rewardXP > 0) {
         const gain = Math.round(rewardXP * (1 + 0.2 * abilityLevels.greed + 0.05 * abilityLevels.mind) *
-            Math.max(0.2, 1 - 0.04 * riskLevels.xpTax) * blessXpMult() * startXpMult());
+            Math.max(0.2, 1 - 0.04 * riskLevels.xpTax) * blessXpMult() * startXpMult() * (abilityLevels.lvBurst > 0 ? 1.3 : 1));
         rewardXP = 0;
         addXP(gain);
     }
@@ -256,8 +256,15 @@ function showUpgradeScreen() {
     let selectedAbilities =
         pickAbilityCards(choiceCount());
 
-    let selectedRisks =
-        shuffle(risks).slice(0, choiceCount());
+    // 같은 부류(태그)의 능력과 위협은 한 카드에 같이 등장하지 않는다
+    let selectedRisks = shuffle(risks).slice();
+    const sameKind = (a, r) => (a.tags || []).some(t => (r.tags || []).includes(t));
+    const paired = [];
+    for (const a of selectedAbilities) {
+        const idx = selectedRisks.findIndex(r => !sameKind(a, r));
+        paired.push(selectedRisks.splice(idx >= 0 ? idx : 0, 1)[0]);
+    }
+    selectedRisks = paired;
 
     const cardCount = Math.min(selectedAbilities.length, selectedRisks.length);
 

@@ -73,7 +73,7 @@ function updateFlameBadge(word) {
 function flameBlast(cx, cy) {
     const fx = document.createElement("div");
     fx.className = "ring-pop";
-    fx.style.cssText = "left:" + cx + "px;top:" + cy + "px;width:264px;height:264px;" +
+    fx.style.cssText = "left:" + cx + "px;top:" + cy + "px;width:306px;height:306px;" +
         "border:3px solid rgba(255,69,20,.95);box-shadow:0 0 22px rgba(255,69,20,.9);" +
         "background:radial-gradient(circle,rgba(255,110,60,.75),rgba(255,69,20,.45) 60%,rgba(255,69,20,.15));";
     game.appendChild(fx);
@@ -81,7 +81,7 @@ function flameBlast(cx, cy) {
     fallingWords.slice().forEach(w => {
         if (!canTakeDamage(w, false)) return;
         const wy = w.y + w.element.offsetHeight / 2;
-        if (Math.hypot(w.x - cx, wy - cy) <= 132) dealExtraDamage(w, 66);
+        if (Math.hypot(w.x - cx, wy - cy) <= 153) dealExtraDamage(w, getAttackPower() * 5.3);
     });
 }
 
@@ -150,7 +150,7 @@ function updateFireFields(delta) {
 function orderHammer(cx, cy) {
     const fx = document.createElement("div");
     fx.className = "hammer-fx";
-    fx.style.cssText = "left:" + cx + "px;top:" + cy + "px;width:240px;height:240px;";
+    fx.style.cssText = "left:" + cx + "px;top:" + cy + "px;width:300px;height:300px;";
     game.appendChild(fx);
     setTimeout(() => fx.remove(), 950);
     hammerShake();
@@ -158,7 +158,7 @@ function orderHammer(cx, cy) {
     fallingWords.forEach(w => {
         if (w.element.style.display === "none") return;
         const wy = w.y + w.element.offsetHeight / 2;
-        if (Math.hypot(w.x - cx, wy - cy) <= 120) {
+        if (Math.hypot(w.x - cx, wy - cy) <= 150) {
             w.stunMs = Math.max(w.stunMs || 0, 1000);
             w.element.classList.add("stunned");
             n++;
@@ -324,12 +324,15 @@ function updateAllies(delta) {
             const cx = ally.x;
             const cy = ally.y + ah / 2;
             const damage = getAttackPower();
-            const victims = fallingWords.filter(word =>
-                Math.hypot(word.x - cx, word.y - cy) <= ALLY_RANGE &&
-                canTakeDamage(word, false));
-            if (victims.length > 0) {
-                showRange(cx, cy, ALLY_RANGE, "ally-range");
-                victims.forEach(word => dealExtraDamage(word, damage));
+            let near = null, nd = Infinity;
+            fallingWords.forEach(word => {
+                if (!canTakeDamage(word, false)) return;
+                const d = Math.hypot(word.x - cx, word.y - cy);
+                if (d < nd) { nd = d; near = word; }
+            });
+            if (near) {
+                showLinkLine(cx, cy, near.x, near.y + near.element.offsetHeight / 2);
+                dealExtraDamage(near, damage);
             }
         }
     }

@@ -53,7 +53,7 @@ function levelBurst() {
         zapWord(w);
         dealExtraDamage(w, getAttackPower() * 1.5);
     });
-    showDamagePopup("💥 레벨 폭발!", "heal");
+    showDamagePopup("💥 멈출 수 없는 성장!", "heal");
     setTimeout(flushRewards, 0);
 }
 
@@ -78,7 +78,7 @@ function updateAbilityExtras(delta) {
     // 붕대
     if (abilityLevels.bandage > 0) {
         bandageClock += delta;
-        if (bandageClock >= (40 - 2 * abilityLevels.bandage) * 1000) {
+        if (bandageClock >= (20 - abilityLevels.bandage) * 1000) {
             bandageClock = 0;
             const h = rollHeal(1);
             if (hp < maxHp && h > 0) {
@@ -98,7 +98,7 @@ function updateAbilityExtras(delta) {
                 w.stunMs = Math.max(w.stunMs || 0, 3000);
                 w.element.classList.add("stunned");
             });
-            showDamagePopup("⏱ 시간 도둑!", "heal");
+            showDamagePopup("⏱ 찰나의 시간!", "heal");
         }
     }
     // 복수의 불꽃
@@ -150,15 +150,15 @@ function applyAttackExtras(target, targetX, targetY, attack, targetCY) {
             lightningCount = 0;
             const victims = shuffle(fallingWords.filter(w => w !== target && canTakeDamage(w, false)))
                 .slice(0, lv >= 3 ? 5 : 3);
-            victims.forEach(w => { zapWord(w); dealExtraDamage(w, getAttackPower()); });
-            if (victims.length > 0) message.innerText += " ⚡ 번개 " + victims.length + "개";
+            victims.forEach(w => { zapWord(w); dealExtraDamage(w, getAttackPower() * 0.8); });
+            if (victims.length > 0) message.innerText += " ⚡ 뇌격 " + victims.length + "개";
         }
     }
 
     // 연쇄 폭발: 공격한 단어 주변에 준 피해의 일정 비율로 광역 피해
     if (abilityLevels.chain > 0) {
         const lv = Math.min(abilityLevels.chain, CHAIN_RATIOS.length);
-        const radius = 95 + (lv - 1) * 25;
+        const radius = 120 + (lv - 1) * 25;
         const chainDamage = attack * CHAIN_RATIOS[lv - 1];
         showChainRange(targetX, targetY, radius);
 
@@ -211,8 +211,8 @@ function applyAttackExtras(target, targetX, targetY, attack, targetCY) {
             word !== target && canTakeDamage(word, false));
         if (candidates.length > 0) {
             const pick = candidates[Math.floor(Math.random() * candidates.length)];
-            dealExtraDamage(pick, attack * 0.3);
-            message.innerText += " 🗡 암살 " + fmt(attack * 0.3);
+            dealExtraDamage(pick, attack * 0.5);
+            message.innerText += " 🗡 암살 " + fmt(attack * 0.5);
         }
     }
 }

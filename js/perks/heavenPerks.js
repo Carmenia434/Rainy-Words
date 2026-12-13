@@ -139,7 +139,7 @@ function pasMult() { return perks.pas ? 1 + 0.1 * pasStacks : 1; }
 function pasOnDirect(target) {
     if (!perks.pas) return;
     const len = Array.from(target.text).length;
-    if (pasLast !== null) pasStacks = len !== pasLast ? Math.min(4, pasStacks + 1) : 0;
+    if (pasLast !== null) if (len !== pasLast) pasStacks = Math.min(4, pasStacks + 1);
     pasLast = len;
     if (pasStacks >= 4) pasPending = true;
 }
@@ -148,11 +148,19 @@ function pasAfter(target) {
     if (!pasPending) return;
     pasPending = false;
     pasStacks = 0;
-    const t = roseTargets().filter(w => w !== target);
-    if (t.length > 0) {
-        dealExtraDamage(hvRand(t), getAttackPower() * 2);
-        showDamagePopup("💃 파트너의 춤!", "heal");
-    }
+    const cx = target.x, cy = target.y + target.element.offsetHeight / 2;
+    const fx = document.createElement("div");
+    fx.className = "ring-pop";
+    fx.style.cssText = "left:" + cx + "px;top:" + cy + "px;width:298px;height:298px;" +
+        "border:3px solid rgba(255,150,200,.95);box-shadow:0 0 22px rgba(255,150,200,.9);";
+    game.appendChild(fx);
+    setTimeout(() => fx.remove(), 650);
+    fallingWords.slice().forEach(w => {
+        if (w === target || !canTakeDamage(w, false)) return;
+        const wy = w.y + w.element.offsetHeight / 2;
+        if (Math.hypot(w.x - cx, wy - cy) <= 149) dealExtraDamage(w, getAttackPower() * 2);
+    });
+    showDamagePopup("💃 파 드 되!", "heal");
 }
 
 // ---------- 공통 ----------

@@ -109,7 +109,7 @@ function loseHp(damage) {
 
 function getDamageMultiplier() {
     const comboBonus = abilityLevels.precision > 0 ? 0.1 * combo : 0;
-    // 위기 대응: 잃은 체력 비율에 비례(0% → 0, 70% 이상 → 최대 +40%)
+    // 극한 돌파: 잃은 체력 비율에 비례(0% → 0, 70% 이상 → 최대 +40%)
     const crisis = abilityLevels.crisis > 0
         ? 0.4 * Math.min(1, Math.max(0, 1 - hp / maxHp) / 0.7) : 0;
     return startDeathDefyMult() * (1 + 0.05 * abilityLevels.mind + 0.1 * abilityLevels.stance +
@@ -253,7 +253,7 @@ function damageWord(index, damage, direct = false) {
         word.firstHitTaken = true;
         damage *= 1 - Math.min(1, 0.5 * riskLevels.exoskeleton);
         // 날카로운 첫 타
-        damage *= 1 + 0.15 * abilityLevels.firstStrike;
+        damage *= 1 + 0.30 * abilityLevels.firstStrike;
     }
 
     // 디스켓: 저장된 남은 피해를 직접 공격에 더한다 (다른 증감 영향 없음)
@@ -349,9 +349,9 @@ function damageWord(index, damage, direct = false) {
         return removeWord(index);
     }
 
-    // 광전사 보상: 피해를 받으면 0.2초 동안 행동하지 않는다
+    // 광전사 보상: 피해를 받으면 0.12초 동안 행동하지 않는다
     if (perks.berserk) {
-        word.stunMs = Math.max(word.stunMs || 0, 200);
+        word.stunMs = Math.max(word.stunMs || 0, 120);
         word.element.classList.add("stunned");
     }
 
@@ -368,7 +368,7 @@ function damageWord(index, damage, direct = false) {
 
     // 중독: 직접 공격으로 피해를 준 단어가 지속 피해를 받는다
     if (direct && abilityLevels.poison > 0 && damage > 0) {
-        word.poison = { left: 3000, acc: 0, dps: getAttackPower() * 0.1 * abilityLevels.poison };
+        word.poison = { left: 3000, acc: 0, dps: getAttackPower() * 0.2 * abilityLevels.poison };
         word.element.classList.add("poisoned");
     }
 

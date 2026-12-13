@@ -200,3 +200,9 @@ h1 { color: #55e6ff; }
     from { opacity: 0; transform: translate(-50%,-12px) scale(.9); }
     to { opacity: 1; transform: translate(-50%,0) scale(1); }
 }
+
+#comboBanner { position: absolute; right: 18px; top: 50%; transform: translateY(-50%); z-index: 8;
+    pointer-events: none; font-size: 30px; font-weight: 900; color: #ffd24a;
+    text-shadow: 0 0 10px rgba(255,170,0,.9), 0 2px 0 #000; }
+#comboBanner.pop { animation: comboPop .25s ease-out; }
+@keyframes comboPop { 0% { transform: translateY(-50%) scale(1.5); } 100% { transform: translateY(-50%) scale(1); } }

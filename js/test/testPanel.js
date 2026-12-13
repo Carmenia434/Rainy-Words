@@ -45,7 +45,7 @@ document.getElementById("message").insertAdjacentHTML("beforebegin", `<div id="t
         <span>상태</span>
         <button onclick="testHeal()">체력 최대 회복</button>
         <button onclick="testKillBoss()">보스 즉시 처치</button>
-        <button onclick="testToggleThreat('doubleSpawn')">위협: 쌍둥이 습격</button>
+        <button onclick="testToggleThreat('doubleSpawn')">위협: 추가 습격</button>
         <button onclick="testToggleThreat('brokenWord')">위협: 괴이 왜곡</button>
     </div>
     <div class="testRow">

@@ -51,7 +51,7 @@ function decorateNormalWord(word) {
     }
     if (riskLevels.flip > 0 && Math.random() < Math.min(0.4, 0.03 * riskLevels.flip)) {
         word.flipped = true;
-        word.element.children[1].style.transform = "rotate(180deg)";
+        word.element.children[1].style.transform = "scaleY(-1)";
     }
     if (riskLevels.blink > 0) word.blinkOffset = Math.random() * 3000;
     word.labelParts = parts;
