@@ -3,7 +3,7 @@
 // ====================================
 
 // 초기 화면
-rollBossQueue(); // 이번 판의 보스를 미리 정한다
+// 이번 판의 보스는 게임이 시작될 때 정한다 (startGame)
 updateAscUI();
 updateStatus();
 

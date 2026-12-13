@@ -51,7 +51,7 @@
 <div id="game">
     <div id="comboBanner"></div>
     <div id="stageFog"></div>
-    <div id="startOverlay"><div class="ascPick"><div><button onclick="changeAscension(-1)">◀</button> <span class="ascTitle">승천 <b class="ascVal">0</b></span> <button onclick="changeAscension(1)">▶</button></div><div class="ascDesc"></div></div><button onclick="startGame()">게임 시작</button></div>
+    <div id="startOverlay"><div class="bestScore goScore"></div><div class="ascPick"><div><button onclick="changeAscension(-1)">◀</button> <span class="ascTitle">승천 <b class="ascVal">0</b></span> <button onclick="changeAscension(1)">▶</button></div><div class="ascDesc"></div></div><button onclick="startGame()">게임 시작</button></div>
     <div id="clearOverlay"><div class="goText clear">GAME CLEAR!</div><div class="goScore" id="clearScore"></div><div class="ascPick"><div><button onclick="changeAscension(-1)">◀</button> <span class="ascTitle">승천 <b class="ascVal">0</b></span> <button onclick="changeAscension(1)">▶</button></div><div class="ascDesc"></div></div><button onclick="restartGame()">다시 시작?</button></div>
     <div id="gameOverOverlay"><div class="goText">GAME OVER</div><div class="goScore" id="goScore"></div><div class="ascPick"><div><button onclick="changeAscension(-1)">◀</button> <span class="ascTitle">승천 <b class="ascVal">0</b></span> <button onclick="changeAscension(1)">▶</button></div><div class="ascDesc"></div></div><button onclick="restartGame()">다시 시작?</button></div>
     <div id="grayOverlay"></div>
@@ -134,6 +134,7 @@
 <script src="js/core/words.js"></script>
 <script src="js/core/damage.js"></script>
 <script src="js/core/input.js"></script>
+<script src="js/core/save.js"></script>
 <script src="js/core/ascension.js"></script>
 <script src="js/core/stage.js"></script>
 <script src="js/core/flow.js"></script>

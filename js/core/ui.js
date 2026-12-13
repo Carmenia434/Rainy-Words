@@ -280,6 +280,7 @@ function updateSkillDisplay() {
     const threatTags = [];
     if (threats.doubleSpawn) threatTags.push('<span class="risk-tag">추가 습격 (4번째마다 +1)</span>');
     if (threats.brokenWord) threatTags.push('<span class="risk-tag">괴이 왜곡 (깨진 낱말 0.5%)</span>');
+    if (threats.eliteTrait) threatTags.push('<span class="risk-tag">정예 단련 (엘리트 강화 단어 25%)</span>');
     if (regretRun && regretRun.fakeThreat) {
         threatTags.push('<span class="risk-tag">' + regretRun.fakeThreat.name + '</span>');
     }
@@ -292,7 +293,7 @@ function updateSkillDisplay() {
         const nA = abilities.filter(a => abilityLevels[a.id] > 0).length +
             INFINITE_ABILITIES.filter(a => abilityLevels[a.id] > 0).length;
         const nR = risks.filter(r => riskLevels[r.id] > 0).length +
-            ["doubleSpawn", "brokenWord"].filter(k => threats[k]).length;
+            ["doubleSpawn", "brokenWord", "eliteTrait"].filter(k => threats[k]).length;
         document.getElementById("buildCount").innerText =
             "능력 " + nA + " · 위험 " + nR + " · 보상 " + Object.keys(perks).filter(k => perks[k]).length;
     }

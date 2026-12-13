@@ -158,8 +158,11 @@ function gameClear() {
     clearInterval(animationTimer);
     typing.blur();
     typing.disabled = true;
+    const prevCleared = saveData.clearedAsc;
+    recordRunEnd(true);
     message.innerText = "🎉 GAME CLEAR! 최종 점수: " + score;
-    document.getElementById("clearScore").innerText = "최종 점수: " + score;
+    document.getElementById("clearScore").innerText = "최종 점수: " + score +
+        (ascension > prevCleared && ascension < ASC_MAX ? "  ·  🔓 승천 " + (ascension + 1) + " 해금!" : "");
     document.getElementById("clearOverlay").style.display = "flex";
 }
 
@@ -442,6 +445,7 @@ function endGame() {
     message.innerText =
         "GAME OVER! 최종 점수: " + score;
     document.getElementById("goScore").innerText = "최종 점수: " + score;
+    recordRunEnd(false);
     document.getElementById("gameOverOverlay").style.display = "flex";
 }
 
@@ -515,7 +519,7 @@ function restartGame() {
     partyClear();
     rewindUsed = false; snapBossStart = null; snapLastBoss = null;
     defeatedBossNames = [];
-    threats = { doubleSpawn: false, brokenWord: false };
+    threats = { doubleSpawn: false, brokenWord: false, eliteTrait: false };
     pendingBossReward = null;
     invulnMs = 0;
     lastStandElapsed = 0;
