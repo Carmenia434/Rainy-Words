@@ -88,7 +88,7 @@ button {
     display: none;
     position: fixed;
     inset: 0;
-    z-index: 10;
+    z-index: 20000; /* 모든 화면(안개·노이즈·파티 단어 등)보다 위 */
     background: rgba(0,0,0,.92);
     justify-content: center;
     align-items: center;
