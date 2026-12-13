@@ -6,6 +6,7 @@ function getEnemyAttackPower(gimmick = null) {
     let power = 1 + bossesDefeated;
     if (gimmick === "madness" || gimmick === "balance") power *= 2;
     if (hardshipOn("feast")) power *= 2;   // 고난: 연회
+    power *= ascStatMult();                // 승천 공통
     return power;
 }
 
@@ -391,7 +392,7 @@ function canTakeDamage(word, direct = false) {
 
 function registerResult(result) {
     if (result && !result.alive) {
-        score += getWordScore(result);
+        score += Math.round(getWordScore(result) * ascScoreMult());
         let gotXp = getWordXP(result);
         // 안개 극복 보상: 화면 상단 33%에서 처치하면 경험치 증가
         if (hardshipCount.fog > 0 && result.y < game.clientHeight * 0.33) gotXp *= hardshipFogXpMult();

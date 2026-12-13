@@ -22,6 +22,8 @@
     <div class="stat">레벨: <span id="level">1</span></div>
     <div class="stat" id="comboStat" style="display:none">콤보: <span id="combo">0</span></div>
     <div class="stat">스테이지: <span id="stage">1</span></div>
+    <div class="stat">난이도: <span id="difficulty">1</span></div>
+    <div class="stat" id="ascStat" style="display:none">승천: <span id="ascNow">0</span></div>
     <div class="stat">등장 단어: <span id="spawnCount">0</span></div>
 </div>
 
@@ -49,9 +51,9 @@
 <div id="game">
     <div id="comboBanner"></div>
     <div id="stageFog"></div>
-    <div id="startOverlay"><button onclick="startGame()">게임 시작</button></div>
-    <div id="clearOverlay"><div class="goText clear">GAME CLEAR!</div><div class="goScore" id="clearScore"></div><button onclick="restartGame()">다시 시작?</button></div>
-    <div id="gameOverOverlay"><div class="goText">GAME OVER</div><div class="goScore" id="goScore"></div><button onclick="restartGame()">다시 시작?</button></div>
+    <div id="startOverlay"><div class="ascPick"><div><button onclick="changeAscension(-1)">◀</button> <span class="ascTitle">승천 <b class="ascVal">0</b></span> <button onclick="changeAscension(1)">▶</button></div><div class="ascDesc"></div></div><button onclick="startGame()">게임 시작</button></div>
+    <div id="clearOverlay"><div class="goText clear">GAME CLEAR!</div><div class="goScore" id="clearScore"></div><div class="ascPick"><div><button onclick="changeAscension(-1)">◀</button> <span class="ascTitle">승천 <b class="ascVal">0</b></span> <button onclick="changeAscension(1)">▶</button></div><div class="ascDesc"></div></div><button onclick="restartGame()">다시 시작?</button></div>
+    <div id="gameOverOverlay"><div class="goText">GAME OVER</div><div class="goScore" id="goScore"></div><div class="ascPick"><div><button onclick="changeAscension(-1)">◀</button> <span class="ascTitle">승천 <b class="ascVal">0</b></span> <button onclick="changeAscension(1)">▶</button></div><div class="ascDesc"></div></div><button onclick="restartGame()">다시 시작?</button></div>
     <div id="grayOverlay"></div>
     <div id="darkOverlay"></div>
     <div id="waveFog"></div>
@@ -126,11 +128,13 @@
 <script src="js/data/risks.js"></script>
 <script src="js/data/startAbilities.js"></script>
 <script src="js/data/hardships.js"></script>
+<script src="js/data/ascension.js"></script>
 <script src="js/core/state.js"></script>
 <script src="js/core/ui.js"></script>
 <script src="js/core/words.js"></script>
 <script src="js/core/damage.js"></script>
 <script src="js/core/input.js"></script>
+<script src="js/core/ascension.js"></script>
 <script src="js/core/stage.js"></script>
 <script src="js/core/flow.js"></script>
 <script src="js/core/loop.js"></script>

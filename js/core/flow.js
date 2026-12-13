@@ -3,7 +3,9 @@
 // ====================================
 
 function getRequiredXP() {
-    return 20 + (level - 1) * 10;
+    let need = 20 + (level - 1) * 10;
+    if (ascOn(2) && bossesDefeated >= 2) need = Math.round(need * 1.5);   // 승천 2
+    return need;
 }
 
 // ====================================
@@ -119,13 +121,13 @@ function handleBossDefeat(boss) {
     restoreWordsAfterBoss();
 
     // 보스 3명을 모두 처치하면 게임 클리어
-    if (!boss.testSpawn && bossesDefeated >= BOSS_CLEAR_COUNT) { gameClear(); return; }
+    if (!boss.testSpawn && bossesDefeated >= bossClearCount()) { gameClear(); return; }
 
     message.innerText =
         "🎉 보스 처치! 적들의 공격력이 " +
         getEnemyAttackPower() + "로 증가했습니다!";
 
-    const pool = (BOSS_REWARDS[boss.bossName] || []).filter(r => !perks[r.id]);
+    const pool = (BOSS_REWARDS[boss.bossName] || []).filter(r => !perks[r.id] && !(ascOn(8) && r.id === "script"));
     const options = shuffle(pool).slice(0, choiceCount());
     if (options.length === 0) {
         // 보상이 없는 보스: 바로 다음 구간으로 진행
@@ -171,6 +173,26 @@ function showBossRewardScreen() {
     document.getElementById("upgradeDesc").innerText =
         info.bossName + " 처치! 보상 1개를 선택하세요. (위험은 고정됩니다)";
 
+    // 승천 8: 보스 보상은 1개만 소유 — 이미 있으면 '능력 유지' 선택지를 추가
+    const ownedId = ascOn(8) && !info.fake ? ownedBossPerks()[0] : null;
+    if (ownedId) {
+        document.getElementById("upgradeDesc").innerText =
+            "⚠ 보스 능력은 여러 개를 가질 수 없습니다! 새 능력을 고르면 기존 능력은 사라집니다.";
+        const own = findReward(ownedId);
+        const keep = document.createElement("div");
+        keep.className = "upgradeCard bossReward rar-common";
+        keep.innerHTML = `
+            <div class="rar-tag">보유 중</div>
+            <h3>능력 유지</h3>
+            <p class="benefit">◆ ${own.name}<br>${own.description}</p>
+            <div class="divider"></div>
+            <p class="risk">◆ 위험 (고정)<br>${info.threat ? info.threat.name + "<br>" + info.threat.description : "없음"}</p>
+            <div class="current-level">유지하기</div>
+        `;
+        keep.addEventListener("click", () => chooseBossReward(null));
+        container.appendChild(keep);
+    }
+
     info.options.forEach(reward => {
         const card = document.createElement("div");
         card.className = "upgradeCard bossReward rar-legacy";
@@ -207,7 +229,10 @@ function chooseBossReward(id) {
     if (pendingBossReward.fake) { regretChooseFake(id); return; }
 
     const info = pendingBossReward;
-    applyPerk(id);
+    if (id !== null) {
+        if (ascOn(8)) ownedBossPerks().forEach(removePerk);   // 승천 8: 기존 보스 능력 제거
+        applyPerk(id);
+    }
     if (info.threat) {
         threats[info.threat.id] = true;
     }

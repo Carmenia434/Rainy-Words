@@ -89,7 +89,7 @@ function randomWordBase(previous = "", tierOffset = 0, excluded = new Set()) {
     if (available.length === 0) available = [...words];
 
     // 보스를 처치할 때마다 단어 난이도가 한 단계씩 상승
-    const target = Math.min(34, 5 + (bossesDefeated + tierOffset) * WORD_DIFFICULTY_PER_BOSS);
+    const target = Math.min(34, 5 + ascWordDiff() + (bossesDefeated + tierOffset) * WORD_DIFFICULTY_PER_BOSS);
     const ranked = available.map(text => ({
         text,
         difficulty: getWordDifficulty(text)
@@ -224,7 +224,8 @@ function spawnOneWord() {
 
 function getBaseWordHP() {
 
-    let hpValue = 10 + (stage - 1) * 3;
+    let hpValue = 10 + (gameDifficulty() - 1) * 3;
+    hpValue *= ascStatMult();   // 승천 공통: 스테이지마다 체력 증가
 
     hpValue *= 1 + 0.15 * riskLevels.strongWords;
     if (hardshipOn("stim")) hpValue *= 2.5;   // 고난: 촉진
@@ -441,6 +442,7 @@ function createElite(forcedGimmick = null) {
     hpMultiplier *= 1 + 0.1 * riskLevels.eliteTrain;
     speedMultiplier *= 1 + 0.1 * riskLevels.eliteTrain;
 
+    if (ascOn(5)) hpMultiplier *= 1.25;   // 승천 5: 엘리트 체력 +25%
     let hpValue = Math.ceil(getBaseWordHP() * hpMultiplier);
     let word = createWordObject(name, "elite", hpValue);
     word.gimmick = gimmick;

@@ -36,7 +36,8 @@ function createBoss(forcedName = null, opts = {}) {
         name = pool[Math.floor(Math.random() * pool.length)];
     }
     if (!usedBossNames.includes(name)) usedBossNames.push(name);
-    let bossHp = 150 + stage * 25;
+    let bossHp = 150 + gameDifficulty() * 25;
+    bossHp *= ascStatMult() * (ascOn(5) ? 1.25 : 1);
     bossHp = Math.ceil(bossHp * (1 + 0.15 * riskLevels.strongWords));
 
     let regretReal = false;
