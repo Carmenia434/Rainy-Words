@@ -54,7 +54,7 @@ const abilities = [
       describe: n => (n === 1 ? 7 : 5) + "번째 공격마다 무작위 적 " + (n >= 3 ? 5 : 3) + "개에 공격력의 80% 피해" },
     { id: "breath", name: "무결성 검사", rarity: "rare", max: 1,
       describe: n => "수정 없이 7번 연속 입력 시 피해 1회를 막는 보호막 획득" },
-    { id: "crisis", name: "사생결단", rarity: "rare", max: 1,
+    { id: "crisis", name: "극한 돌파", rarity: "rare", max: 1,
       describe: n => "잃은 체력에 비례해 주는 피해 증가 (잃은 체력 0%에서 +0%, 70% 이상에서 최대 +40%)" },
     { id: "mark", name: "사냥감의 표식", rarity: "rare", max: 1,
       describe: n => "엘리트·보스에게 주는 피해 +25%" },

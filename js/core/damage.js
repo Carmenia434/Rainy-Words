@@ -109,7 +109,7 @@ function loseHp(damage) {
 
 function getDamageMultiplier() {
     const comboBonus = abilityLevels.precision > 0 ? 0.1 * combo : 0;
-    // 위기 대응: 잃은 체력 비율에 비례(0% → 0, 70% 이상 → 최대 +40%)
+    // 극한 돌파: 잃은 체력 비율에 비례(0% → 0, 70% 이상 → 최대 +40%)
     const crisis = abilityLevels.crisis > 0
         ? 0.4 * Math.min(1, Math.max(0, 1 - hp / maxHp) / 0.7) : 0;
     return startDeathDefyMult() * (1 + 0.05 * abilityLevels.mind + 0.1 * abilityLevels.stance +
