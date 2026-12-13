@@ -76,7 +76,7 @@ function getFallSpeed(word) {
     let speed = 1 + (stage - 1) * 0.08;
 
     // 시간 왜곡
-    speed *= Math.max(0.1, 1 - 0.15 * abilityLevels.time);
+    speed *= Math.max(0.1, 1 - 0.30 * abilityLevels.time);
 
     // 재앙의 속도
     speed *= 1 + 0.1 * riskLevels.fastWords;
@@ -197,9 +197,9 @@ function updateAbilityTick(delta) {
     }
     if (perks.burn) {
         perkBurnClock += delta;
-        if (perkBurnClock >= 6000) {
-            perkBurnClock -= 6000;
-            const dmg = 16 * getDamageMultiplier();
+        if (perkBurnClock >= 5300) {
+            perkBurnClock -= 5300;
+            const dmg = getAttackPower() * 1.53;
             fallingWords.slice().forEach(w => {
                 if (canTakeDamage(w, false)) dealExtraDamage(w, dmg);
             });

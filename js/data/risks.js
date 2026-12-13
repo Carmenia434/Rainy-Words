@@ -5,53 +5,52 @@
 const risks = [
     {
         id: "strongWords",
-        name: "강화된 단어",
-        description: "단어 체력 +15% (기본 체력에서 합연산)"
+        name: "활성화 육체",
+        description: "단어 체력 +15%"
     },
     {
         id: "fastWords",
-        name: "재앙의 속도",
-        description: "낙하 속도 +10% (합연산)"
+        name: "긴급 출동",
+        description: "낙하 속도 +10%"
     },
     {
         id: "lifeCost",
-        name: "생명의 대가",
+        name: "병약한 육체",
         description: "최대 체력 -1"
     },
     {
         id: "weakAttack",
-        name: "약화된 공격",
-        description: "플레이어가 주는 피해 x0.95 (곱연산)"
+        name: "나약한 주먹",
+        description: "플레이어가 주는 피해 x0.95"
     },
     {
         id: "dim",
         name: "인지 저하",
-        description: "단어 투명도 x0.85 (최대 6회까지만 적용)",
-        describe: n => "단어 투명도 x0.85 (" + Math.min(n, 6) + "/6회 적용, 총 x" +
-            Math.pow(0.85, Math.min(n, 6)).toFixed(2) + ", 이후 효과 없음)"
+        description: "적 투명도 x0.85, 최대 6회까지 적용",
+        describe: n => "적 투명도 x0.85, 최대 6회까지 적용 (현재 " + Math.min(n, 6) + ")"
     },
     {
         id: "exoskeleton",
         name: "외골격 보호",
-        description: "단어가 처음 받는 피해 -50% (합연산)"
+        description: "단어가 처음 받는 피해 -50%"
     },
     {
         id: "erratic",
-        name: "변칙 행동",
+        name: "변칙 궤도",
         description: "단어가 수직에서 틀어져 이동",
         describe: n => "단어가 생성 위치의 수직에서 " + n + "도 틀어져서 이동 (현재 " + (n - 1) + "도)"
     },
     {
         id: "swarm",
-        name: "몰려오는 무리",
+        name: "대군 진격",
         description: "단어 생성 주기 x0.85 (곱연산)",
         describe: n => "단어 생성 주기 x0.85 (총 x" + Math.pow(0.85, n).toFixed(2) + ")"
     },
     {
         id: "regen",
-        name: "재생하는 단어",
-        description: "피해를 받지 않은 채 3초가 지나면 초당 최대 체력의 1%씩 회복",
-        describe: n => "피해를 받지 않은 채 3초가 지나면 초당 최대 체력의 " + n + "% 회복"
+        name: "자가 수복",
+        description: "3초간 피해를 입지 않은 적이 매 초마다 최대 체력의 1% 회복",
+        describe: n => "3초간 피해를 입지 않은 적이 매 초마다 최대 체력의 " + n + "% 회복"
     },
     {
         id: "safeguard",
@@ -62,35 +61,33 @@ const risks = [
     {
         id: "secondLife",
         name: "두 번째 목숨",
-        description: "처치될 때 확률로 체력 30%로 한 번 부활",
-        describe: n => "단어(보스 제외)가 처치될 때 " + Math.min(50, 5 * n) +
-            "% 확률로 체력 30%로 한 번 부활 (부활 전에 쌓은 경험치·점수는 사라짐)"
+        description: "일반ㆍ엘리트 사망 시 5%로 사망하지 않고 최대 체력의 30%를 회복",
+        describe: n => "일반ㆍ엘리트 사망 시 " + Math.min(50, 5 * n) + "%로 사망하지 않고 최대 체력의 30%를 회복"
     },
     {
         id: "wardWord",
-        name: "보호막 단어",
+        name: "이계의 축복",
         description: "일부 단어가 첫 피해를 무효화하는 보호막과 함께 등장",
         describe: n => "단어가 " + Math.min(50, 5 * n) + "% 확률로 첫 피해를 무효화하는 보호막과 함께 등장"
     },
     {
         id: "herd",
-        name: "무리 짓기",
+        name: "군집 현상",
         description: "주변에 다른 단어가 있으면 받는 피해 감소",
         describe: n => "반경 100 안의 다른 단어 1개당 받는 피해 -" + (3 * n) + "% (최대 -50%)"
     },
     {
         id: "eliteTrait",
-        name: "정예 단어",
+        name: "정예 단련",
         description: "엘리트의 강화 효과를 가진 일반 단어가 등장",
         describe: n => "단어가 " + Math.min(40, 4 * n) +
             "% 확률로 엘리트 강화(철완/민첩/광기/균형)를 가진 일반 단어로 등장 (경험치는 일반 단어와 동일)"
     },
     {
         id: "thorn",
-        name: "가시 돋친 글자",
-        description: "가시 단어를 직접 공격할 때마다 적 공격력만큼 체력 손실",
-        describe: n => "단어가 " + Math.min(30, 3 * n) +
-            "% 확률로 가시 단어로 등장. 직접 공격할 때마다 적 기본 공격력만큼 체력을 잃음"
+        name: "공세 반격",
+        description: "적이 3%로 공격 받을 시 반격하는 가시를 얻음",
+        describe: n => "적이 " + Math.min(30, 3 * n) + "%로 공격 받을 시 반격하는 가시를 얻음"
     },
     {
         id: "plunge",
@@ -106,31 +103,31 @@ const risks = [
     },
     {
         id: "typoPenalty",
-        name: "오타 처벌",
-        description: "없는 단어를 입력하면 단어들이 빨라짐",
-        describe: n => "없는 단어를 입력하면 3초간 모든 단어 이동 속도 +" + (10 * n) + "%"
+        name: "완벽주의",
+        description: "잘못된 단어를 입력하면 단어들이 빨라짐",
+        describe: n => "잘못된 단어를 입력하면 3초간 모든 단어 이동 속도 +" + (10 * n) + "%"
     },
     {
         id: "frailHeal",
-        name: "쇠약한 회복",
+        name: "혈우병",
         description: "체력 회복량 감소",
         describe: n => "체력 회복량 -" + Math.min(80, 20 * n) + "% (1 회복은 확률로 적용)"
     },
     {
         id: "xpTax",
-        name: "경험치 세금",
+        name: "적응 미숙",
         description: "얻는 경험치 감소",
         describe: n => "얻는 경험치 -" + Math.min(80, 4 * n) + "%"
     },
     {
         id: "vulnerable",
-        name: "취약한 몸",
+        name: "신체 취약",
         description: "받는 피해 증가",
         describe: n => "받는 피해 +" + (10 * n) + "%"
     },
     {
         id: "dullExtra",
-        name: "둔한 추가타",
+        name: "나태한 대비",
         description: "추가 피해(연쇄·번개 등)가 약해짐",
         describe: n => "직접 공격이 아닌 추가 피해 x0.75 (총 x" + Math.pow(0.75, n).toFixed(2) + ")"
     },
@@ -149,20 +146,28 @@ const risks = [
     },
     {
         id: "blink",
-        name: "깜빡이는 단어",
+        name: "은신 점멸",
         description: "단어가 주기적으로 잠깐 사라짐",
         describe: n => "단어가 3초마다 " + Math.min(1.5, 0.2 * n).toFixed(1) + "초 동안 사라짐"
     },
     {
         id: "flip",
-        name: "거꾸로 쓰기",
-        description: "일부 단어가 180도 뒤집혀 표시됨",
-        describe: n => "단어가 " + Math.min(40, 3 * n) + "% 확률로 180도 뒤집힌 채 등장 (입력은 그대로)"
+        name: "거울 반전",
+        description: "적이 3%로 위아래로 뒤집힌 채로 등장",
+        describe: n => "적이 " + Math.min(40, 3 * n) + "%로 위아래로 뒤집힌 채로 등장"
     },
     {
         id: "eliteTrain",
-        name: "단련된 엘리트",
+        name: "최고 정예",
         description: "엘리트의 체력과 이동 속도 증가",
         describe: n => "엘리트 체력·이동 속도 +" + (10 * n) + "%"
     }
 ];
+
+// 같은 부류(태그)의 능력과 위협은 한 카드에 같이 등장하지 않는다
+const RISK_TAGS = {
+    fastWords: ["speed"], plunge: ["speed"], typoPenalty: ["speed"],
+    lifeCost: ["maxHp"], weakAttack: ["dealt"], fatigue: ["dealt"], exoskeleton: ["firstHit"],
+    frailHeal: ["heal"], bleed: ["heal"], xpTax: ["xp"], vulnerable: ["taken"], dullExtra: ["extra"]
+};
+risks.forEach(r => { r.tags = RISK_TAGS[r.id] || []; });
