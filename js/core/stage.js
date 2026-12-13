@@ -62,8 +62,10 @@ function showStageChoice() {
         card.addEventListener("click", onPick);
         container.appendChild(card);
     };
-    make("rar-common", "평시", "평시", "<p class='benefit'>변화 없이 이번 스테이지를 진행합니다.</p>", () => chooseStage(null));
-    shuffle(HARDSHIPS.slice()).slice(0, 3).forEach(h => {
+    if (!(ascOn(6) && stage >= 4)) {   // 승천 6: 4스테이지부터 평시 선택 불가
+        make("rar-common", "평시", "평시", "<p class='benefit'>변화 없이 이번 스테이지를 진행합니다.</p>", () => chooseStage(null));
+    }
+    shuffle(HARDSHIPS.slice()).slice(0, ascOn(6) && stage >= 4 ? 4 : 3).forEach(h => {
         const n = hardshipCount[h.id];
         make("rar-hardship", h.cat, h.name + (n > 0 ? " (보상 x" + n + ")" : ""),
             `<p class="risk">◆ 이번 스테이지<br>${h.now}</p><div class="divider"></div>

@@ -225,3 +225,10 @@ button {
     background: linear-gradient(to bottom, rgba(8,12,20,1) 85%, rgba(8,12,20,.92)); border-bottom: 2px dashed rgba(160,190,220,.35); }
 .upgradeCard.rar-hardship { border-color: #c0392b; box-shadow: 0 0 14px rgba(192,57,43,.45); }
 .upgradeCard.rar-hardship .rar-tag { color: #ff8a7a; }
+
+/* 승천 선택 */
+.ascPick { text-align: center; color: #ffd8a0; max-width: 520px; }
+.ascPick button { font-size: 18px !important; padding: 4px 12px !important; }
+.ascTitle { font-size: 22px; font-weight: bold; margin: 0 10px; }
+.ascDesc { font-size: 13px; margin-top: 8px; max-height: 210px; overflow-y: auto; line-height: 1.5; color: #e8d0b0; }
+.ascLine.now { color: #ff9a6a; font-weight: bold; }

@@ -7,7 +7,7 @@
 // ====================================
 
 function rollBossQueue() {
-    bossQueue = shuffle(bossWords.slice()).slice(0, BOSS_CLEAR_COUNT);
+    bossQueue = shuffle(bossWords.slice()).slice(0, bossClearCount());
     updateNextBoss();
 }
 
@@ -51,7 +51,7 @@ function updateTimers() {
 
     let interval = Math.max(
         400,
-        1500 - (stage - 1) * 45
+        1500 - (gameDifficulty() - 1) * 45
     );
 
     interval *= Math.pow(
@@ -73,7 +73,8 @@ function updateTimers() {
 
 function getFallSpeed(word) {
 
-    let speed = 1 + (stage - 1) * 0.08;
+    let speed = 1 + (gameDifficulty() - 1) * 0.08;
+    speed *= ascSpeedMult();   // 승천 1: 이동속도 +5%
 
     // 고난: 빙판(+30%) / 극복 보상(-30%)
     if (word.type !== "boss") {
@@ -238,19 +239,19 @@ function updateGame() {
         if (!boss) return;
 
         if (boss.specialBoss === "silentCommander") {
-            updateSilentCommander(30);
+            updateSilentCommander(ascDt());
             return;
         }
         if (boss.stunMs > 0 && boss.specialBoss !== "silentCommander") return; // 질서의 망치
-        if (boss.specialBoss === "brain") { updateBrainBoss(boss, 30); return; }
-        if (boss.specialBoss === "seed") { updateSeedBoss(boss, 30); return; }
-        if (boss.specialBoss === "wave") { updateWaveBoss(boss, 30); return; }
-        if (boss.specialBoss === "regret") { updateRegretBoss(boss, 30); return; }
-        if (boss.specialBoss === "impossible") { updateImpossibleBoss(boss, 30); return; }
-        if (boss.specialBoss === "heaven") { updateHeavenBoss(boss, 30); return; }
+        if (boss.specialBoss === "brain") { updateBrainBoss(boss, ascDt()); return; }
+        if (boss.specialBoss === "seed") { updateSeedBoss(boss, ascDt()); return; }
+        if (boss.specialBoss === "wave") { updateWaveBoss(boss, ascDt()); return; }
+        if (boss.specialBoss === "regret") { updateRegretBoss(boss, ascDt()); return; }
+        if (boss.specialBoss === "impossible") { updateImpossibleBoss(boss, ascDt()); return; }
+        if (boss.specialBoss === "heaven") { updateHeavenBoss(boss, ascDt()); return; }
 
         // 보스는 화면 중앙에 고정되고, 주기적으로 공격을 준비한다.
-        if (!(boss.stunMs > 0)) bossAttackElapsed += 30;
+        if (!(boss.stunMs > 0)) bossAttackElapsed += ascDt();
 
         if (!bossWarningActive && bossAttackElapsed >= 3600) {
             bossWarningActive = true;
@@ -262,7 +263,7 @@ function updateGame() {
         }
 
         if (bossWarningActive) {
-            bossWarningElapsed += 30;
+            bossWarningElapsed += ascDt();
             if (bossWarningElapsed >= 900) {
                 const shockwave = document.createElement("div");
                 shockwave.id = "bossShockwave";

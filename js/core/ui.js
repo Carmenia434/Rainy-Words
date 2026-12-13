@@ -20,9 +20,9 @@ function showDamagePopup(text, extraClass = "") {
 function updateNextBoss() {
     const el = document.getElementById("nextBoss");
     if (!el) return;
-    if (bossesDefeated >= BOSS_CLEAR_COUNT) { el.innerText = ""; return; }
+    if (bossesDefeated >= bossClearCount()) { el.innerText = ""; return; }
     const name = bossQueue[bossesDefeated];
-    el.innerText = name ? "다음 보스 (" + (bossesDefeated + 1) + "/" + BOSS_CLEAR_COUNT + "): " + name : "";
+    el.innerText = name ? "다음 보스 (" + (bossesDefeated + 1) + "/" + bossClearCount() + "): " + (ascOn(3) ? "???" : name) : "";
 }
 
 function updateStatus() {
@@ -71,6 +71,9 @@ function updateStatus() {
 
     document.getElementById("level").innerText = level;
 
+    document.getElementById("difficulty").innerText = gameDifficulty();
+    document.getElementById("ascStat").style.display = ascension > 0 ? "" : "none";
+    document.getElementById("ascNow").innerText = ascension;
     document.getElementById("stage").innerText = stage +
         (stageMode ? " (고난: " + HARDSHIPS.find(h => h.id === stageMode).name + ")" : "");
 
