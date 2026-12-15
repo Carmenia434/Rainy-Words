@@ -105,6 +105,7 @@ function handleBossDefeat(boss) {
     if (boss.specialBoss === "regret" && !boss.regretFinal) { regretIntercept(boss); return; }
     if (boss.specialBoss === "brain" && boss.bs && boss.bs.phase === 1) { brainIntercept(boss); return; }
     bossesDefeated++;
+    if (!boss.testSpawn) recordBoss(boss.bossName, true);
     if (!defeatedBossNames.includes(boss.bossName)) defeatedBossNames.push(boss.bossName);
     bossActive = false;
     bossIntroActive = false;
@@ -223,6 +224,7 @@ function showBossRewardScreen() {
 
 function applyPerk(id) {
     perks[id] = true;
+    recordSeen("p", id);
     if (id === "ally") spawnAllies();
     if (id === "session") {
         hp = Math.ceil(hp * 1.5);
@@ -366,6 +368,7 @@ function chooseUpgrade(abilityId, riskId) {
     if (gameOver) return;
 
     abilityLevels[abilityId]++;
+    recordSeen("a", abilityId);
     const picked = abilities.find(a => a.id === abilityId);
     if (picked && picked.rarity === "common") commonAtkBonus++; // 일반 등급 능력: 공격력 +1
 

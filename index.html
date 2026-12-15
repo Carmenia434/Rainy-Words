@@ -7,6 +7,7 @@
 <link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/boss.css">
 <link rel="stylesheet" href="css/screens.css">
+<link rel="stylesheet" href="css/menu.css">
 
 </head>
 
@@ -51,9 +52,18 @@
 <div id="game">
     <div id="comboBanner"></div>
     <div id="stageFog"></div>
-    <div id="startOverlay"><div class="bestScore goScore"></div><div class="ascPick"><div><button onclick="changeAscension(-1)">◀</button> <span class="ascTitle">승천 <b class="ascVal">0</b></span> <button onclick="changeAscension(1)">▶</button></div><div class="ascDesc"></div></div><button onclick="startGame()">게임 시작</button></div>
-    <div id="clearOverlay"><div class="goText clear">GAME CLEAR!</div><div class="goScore" id="clearScore"></div><div class="ascPick"><div><button onclick="changeAscension(-1)">◀</button> <span class="ascTitle">승천 <b class="ascVal">0</b></span> <button onclick="changeAscension(1)">▶</button></div><div class="ascDesc"></div></div><button onclick="restartGame()">다시 시작?</button></div>
-    <div id="gameOverOverlay"><div class="goText">GAME OVER</div><div class="goScore" id="goScore"></div><div id="goReason"></div><div class="ascPick"><div><button onclick="changeAscension(-1)">◀</button> <span class="ascTitle">승천 <b class="ascVal">0</b></span> <button onclick="changeAscension(1)">▶</button></div><div class="ascDesc"></div></div><button onclick="restartGame()">다시 시작?</button></div>
+    <div id="startOverlay">
+        <div class="menuTitle">⚔ TYPING<br>SURVIVOR ⚔</div>
+        <div class="bestScore menuBest"></div>
+        <div class="ascPick"><div><button onclick="changeAscension(-1)">◀</button> <span class="ascTitle">승천 <b class="ascVal">0</b></span> <button onclick="changeAscension(1)">▶</button></div><div class="ascDesc"></div></div>
+        <button class="menuBtn primary" onclick="startGame()">게임 시작</button>
+        <button class="menuBtn" onclick="openMenuPanel('info')">정보 목록</button>
+        <button class="menuBtn" onclick="openMenuPanel('settings')">환경설정</button>
+        <button class="menuBtn" onclick="openMenuPanel('transfer')">데이터 이관</button>
+    </div>
+    <div id="menuPanel"><div id="menuPanelHead"><button class="menuBtn sub" onclick="closeMenuPanel()">← 뒤로</button><span id="menuPanelTitle"></span></div><div id="menuPanelBody"></div></div>
+    <div id="clearOverlay"><div class="goText clear">GAME CLEAR!</div><div class="goScore" id="clearScore"></div><div class="ascPick"><div><button onclick="changeAscension(-1)">◀</button> <span class="ascTitle">승천 <b class="ascVal">0</b></span> <button onclick="changeAscension(1)">▶</button></div><div class="ascDesc"></div></div><button onclick="restartGame()">다시 시작?</button><button class="menuBtn sub" onclick="location.reload()">메인 화면</button></div>
+    <div id="gameOverOverlay"><div class="goText">GAME OVER</div><div class="goScore" id="goScore"></div><div id="goReason"></div><div class="ascPick"><div><button onclick="changeAscension(-1)">◀</button> <span class="ascTitle">승천 <b class="ascVal">0</b></span> <button onclick="changeAscension(1)">▶</button></div><div class="ascDesc"></div></div><button onclick="restartGame()">다시 시작?</button><button class="menuBtn sub" onclick="location.reload()">메인 화면</button></div>
     <div id="grayOverlay"></div>
     <div id="darkOverlay"></div>
     <div id="waveFog"></div>
@@ -136,6 +146,7 @@
 <script src="js/core/damage.js"></script>
 <script src="js/core/input.js"></script>
 <script src="js/core/save.js"></script>
+<script src="js/core/menu.js"></script>
 <script src="js/core/ascension.js"></script>
 <script src="js/core/stage.js"></script>
 <script src="js/core/flow.js"></script>

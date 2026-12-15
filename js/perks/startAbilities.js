@@ -38,6 +38,7 @@ function startMultiHit(target, attack) {
 
 function applyStartAbility(id) {
     startAbility = id;
+    recordSeen("s", id);
     switch (id) {
         case "madShard": startAtkBonus += 2; setRawMaxHp(rawMaxHp + 2); break;
         case "memory":
