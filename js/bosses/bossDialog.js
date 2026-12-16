@@ -3,7 +3,7 @@
 // ====================================
 
 let fastDialogs = false;          // 테스트용: true면 대기 없이 바로 진행
-const DIALOG_CHAR_MS = 45;        // 한 글자당 표시 간격
+const DIALOG_SPEEDS = { slow: 75, normal: 45, fast: 22, instant: 0 };   // 한 글자당 표시 간격(ms)
 const DIALOG_HOLD_MS = 2000;      // 대사가 끝난 뒤 대기
 
 function dialogColor(name) { return (BOSS_LINES[name] && BOSS_LINES[name].color) || "#ff6666"; }
@@ -18,6 +18,8 @@ function typeDialog(el, segs, color, hold, done) {
     const chars = [];
     segs.forEach(s => Array.from(s[0]).forEach(ch => chars.push([ch, s[1] || color])));
     if (fastDialogs) { el.innerHTML = segmentsHtml(segs, color); done(); return; }
+    const ms = DIALOG_SPEEDS[saveData.settings.dialogSpeed];
+    if (ms === 0) { el.innerHTML = segmentsHtml(segs, color); bossIntroTimeout = setTimeout(done, hold); return; }
     let i = 0;
     const step = () => {
         if (i >= chars.length) { bossIntroTimeout = setTimeout(done, hold); return; }
@@ -26,7 +28,7 @@ function typeDialog(el, segs, color, hold, done) {
         sp.textContent = chars[i][0];
         el.appendChild(sp);
         i++;
-        bossIntroTimeout = setTimeout(step, DIALOG_CHAR_MS);
+        bossIntroTimeout = setTimeout(step, ms === undefined ? 45 : ms);
     };
     step();
 }

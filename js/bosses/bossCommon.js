@@ -54,6 +54,7 @@ function createBoss(forcedName = null, opts = {}) {
 
     let boss = createWordObject(randomBossWord(), "boss", bossHp);
     boss.bossName = name;
+    if (!isTestSpawn) recordBoss(name, false);
     boss.testSpawn = isTestSpawn;
     if (name === "후회와 비명의 사랑" && regretRun && regretRun.revives > 0) {
         boss.hp = Math.ceil(boss.maxHp * 0.5);
