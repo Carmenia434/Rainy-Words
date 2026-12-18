@@ -40,3 +40,5 @@
 .set-noflash #damageFlash, .set-noflash #healFlash { display: none !important; }
 .set-noshake #game.hammer-shake, .set-noshake #game.hvTremor { animation: none !important; }
 .set-nocombo #comboBanner { display: none !important; }
+.menuTabs.filter { flex-wrap: wrap; margin-top: -2px; }
+.menuTabs.filter .menuTab { padding: 4px 11px; font-size: 13px; }

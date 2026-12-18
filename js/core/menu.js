@@ -17,6 +17,8 @@ const RARITY_NAME = { common: "일반", rare: "희귀", epic: "영웅" };
 
 // ---------- 패널 열기/닫기 ----------
 let infoTab = "tutorial";
+let infoRarity = "all";   // 능력 탭 등급 필터
+const RARITY_FILTERS = [["all", "전체"], ["common", "일반"], ["rare", "희귀"], ["epic", "영웅"], ["start", "태초"], ["legacy", "유산"]];
 
 function openMenuPanel(kind) {
     const titles = { info: "정보 목록", settings: "환경설정", transfer: "데이터 이관" };
@@ -50,6 +52,18 @@ function renderInfo(body) {
     body.appendChild(tabs);
     const box = document.createElement("div");
     box.className = "infoBox";
+    if (infoTab === "abilities") {
+        const f = document.createElement("div");
+        f.className = "menuTabs filter";
+        RARITY_FILTERS.forEach(([id, label]) => {
+            const b = document.createElement("button");
+            b.innerText = label;
+            b.className = "menuTab" + (infoRarity === id ? " on" : "");
+            b.onclick = () => { infoRarity = id; renderMenuPanel(); };
+            f.appendChild(b);
+        });
+        body.appendChild(f);
+    }
     if (infoTab === "tutorial") box.innerHTML = TUTORIAL.map(t => `<div class="infoItem"><h4>${t[0]}</h4><p>${t[1]}</p></div>`).join("");
     else if (infoTab === "abilities") box.innerHTML = abilityInfoHtml();
     else box.innerHTML = bossInfoHtml();
@@ -69,14 +83,24 @@ function abilityInfoHtml() {
         Object.values(BOSS_REWARDS).reduce((n, l) => n + l.filter(r => S.p[r.id]).length, 0);
     const total = all.length + START_ABILITIES.length +
         Object.values(BOSS_REWARDS).reduce((n, l) => n + l.length, 0);
-    let h = `<div class="infoSum">획득한 능력 ${got} / ${total}</div><h3>능력</h3>`;
-    all.forEach(a => { h += infoCard(S.a[a.id], a.name, RARITY_NAME[a.rarity] || "", a.describe(1)); });
-    h += "<h3>시작 능력 (태초)</h3>";
-    START_ABILITIES.forEach(a => { h += infoCard(S.s[a.id], a.name, "태초", a.description); });
-    h += "<h3>보스 보상</h3>";
-    Object.keys(BOSS_REWARDS).forEach(boss => {
-        BOSS_REWARDS[boss].forEach(r => { h += infoCard(S.p[r.id], r.name, boss, r.description); });
-    });
+    let h = `<div class="infoSum">획득한 능력 ${got} / ${total}</div>`;
+    const f = infoRarity;
+    // 일반/희귀/영웅 능력 (등급 필터 적용)
+    const shown = all.filter(a => f === "all" || f === a.rarity);
+    if (shown.length > 0) {
+        h += "<h3>능력</h3>";
+        shown.forEach(a => { h += infoCard(S.a[a.id], a.name, RARITY_NAME[a.rarity] || "", a.describe(1)); });
+    }
+    if (f === "all" || f === "start") {
+        h += "<h3>시작 능력 (태초)</h3>";
+        START_ABILITIES.forEach(a => { h += infoCard(S.s[a.id], a.name, "태초", a.description); });
+    }
+    if (f === "all" || f === "legacy") {
+        h += "<h3>보스 보상 (유산)</h3>";
+        Object.keys(BOSS_REWARDS).forEach(boss => {
+            BOSS_REWARDS[boss].forEach(r => { h += infoCard(S.p[r.id], r.name, boss, r.description); });
+        });
+    }
     return h;
 }
 
