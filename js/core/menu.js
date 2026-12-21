@@ -18,7 +18,8 @@ const RARITY_NAME = { common: "일반", rare: "희귀", epic: "영웅" };
 // ---------- 패널 열기/닫기 ----------
 let infoTab = "tutorial";
 let infoRarity = "all";   // 능력 탭 등급 필터
-const RARITY_FILTERS = [["all", "전체"], ["common", "일반"], ["rare", "희귀"], ["epic", "영웅"], ["start", "태초"], ["legacy", "유산"]];
+const RARITY_FILTERS = [["all", "전체", "#9fb4c8"], ["common", "일반", "#e8eef5"], ["rare", "희귀", "#4aa8ff"],
+    ["epic", "영웅", "#ffd23f"], ["start", "태초", "#46e07a"], ["legacy", "유산", "#ff5ee0"]];
 
 function openMenuPanel(kind) {
     const titles = { info: "정보 목록", settings: "환경설정", transfer: "데이터 이관" };
@@ -42,7 +43,7 @@ function renderMenuPanel() {
 function renderInfo(body) {
     const tabs = document.createElement("div");
     tabs.className = "menuTabs";
-    [["tutorial", "튜토리얼"], ["abilities", "능력"], ["bosses", "보스"]].forEach(([id, label]) => {
+    [["tutorial", "튜토리얼"], ["abilities", "능력"], ["hardships", "고난"], ["bosses", "보스"]].forEach(([id, label]) => {
         const b = document.createElement("button");
         b.innerText = label;
         b.className = "menuTab" + (infoTab === id ? " on" : "");
@@ -55,10 +56,11 @@ function renderInfo(body) {
     if (infoTab === "abilities") {
         const f = document.createElement("div");
         f.className = "menuTabs filter";
-        RARITY_FILTERS.forEach(([id, label]) => {
+        RARITY_FILTERS.forEach(([id, label, color]) => {
             const b = document.createElement("button");
             b.innerText = label;
-            b.className = "menuTab" + (infoRarity === id ? " on" : "");
+            b.className = "menuTab rarBtn" + (infoRarity === id ? " on" : "");
+            b.style.setProperty("--rc", color);
             b.onclick = () => { infoRarity = id; renderMenuPanel(); };
             f.appendChild(b);
         });
@@ -66,6 +68,7 @@ function renderInfo(body) {
     }
     if (infoTab === "tutorial") box.innerHTML = TUTORIAL.map(t => `<div class="infoItem"><h4>${t[0]}</h4><p>${t[1]}</p></div>`).join("");
     else if (infoTab === "abilities") box.innerHTML = abilityInfoHtml();
+    else if (infoTab === "hardships") box.innerHTML = hardshipInfoHtml();
     else box.innerHTML = bossInfoHtml();
     body.appendChild(box);
 }
@@ -104,23 +107,76 @@ function abilityInfoHtml() {
     return h;
 }
 
+function hardshipInfoHtml() {
+    const S = saveData.seen.h;
+    const got = HARDSHIPS.filter(h => S[h.id]).length;
+    let h = `<div class="infoSum">경험한 고난 ${got} / ${HARDSHIPS.length}</div>`;
+    HARDSHIPS.forEach(x => {
+        const rec = S[x.id];
+        if (!rec) { h += `<div class="infoItem locked"><h4>???</h4><p>아직 선택해 본 적이 없습니다.</p></div>`; return; }
+        h += `<div class="infoItem"><h4>${x.name} <small>${x.cat}</small></h4>
+            <p>◆ 이번 스테이지: ${x.now}</p><p>◆ 극복 후: ${x.after}</p>
+            <p>선택 ${rec.taken}회 · 극복 ${rec.cleared}회</p></div>`;
+    });
+    return h;
+}
+
 function bossInfoHtml() {
     const S = saveData.seen.b;
     const names = Object.keys(BOSS_LINES);
     const met = names.filter(n => S[n]).length;
     let h = `<div class="infoSum">대면한 보스 ${met} / ${names.length}</div>`;
+    const rate = (r) => r.faced > 0 ? Math.round(r.defeated / r.faced * 100) + "%" : "-";
     names.forEach(n => {
         const rec = S[n], L = BOSS_LINES[n];
         if (!rec) { h += `<div class="infoItem locked"><h4>???</h4><p>아직 만나지 못했습니다.</p></div>`; return; }
         const quote = segs => segs.map(s => s[0]).join("");
-        const rewards = (BOSS_REWARDS[n] || []).map(r => `<li><b>${r.name}</b> — ${r.description}</li>`).join("");
+        // 승천별 만난 횟수와 승률
+        const asc = rec.asc || {};
+        const rows = Object.keys(asc).map(Number).sort((a, b) => a - b)
+            .map(k => `<tr><td>승천 ${k}</td><td>${asc[k].faced}회</td><td>${rate(asc[k])}</td></tr>`);
+        const known = Object.values(asc).reduce((x, r) => x + r.faced, 0);
+        if (rec.faced > known) rows.unshift(`<tr><td>이전 기록</td><td>${rec.faced - known}회</td><td>-</td></tr>`);
         h += `<div class="infoItem"><h4 style="color:${L.color}">${n}</h4>
-            <p>만난 횟수 ${rec.faced} · 격파 횟수 ${rec.defeated}</p>
-            <p class="quote" style="color:${L.color}">「 ${quote(L.intro)} 」</p>
-            ${rec.defeated > 0 ? `<p class="quote" style="color:${L.color}">「 ${quote(L.win)} 」</p><ul>${rewards}</ul>` : ""}
-            </div>`;
+            <table class="ascTable"><tr><th></th><th>만난 횟수</th><th>승률</th></tr>${rows.join("")}
+            <tr class="total"><td>전체</td><td>${rec.faced}회</td><td>${rate(rec)}</td></tr></table>`;
+        if (rec.defeated > 0) {
+            const pats = (BOSS_PATTERNS[n] || []).map(t => `<li>${t}</li>`).join("");
+            const rewards = (BOSS_REWARDS[n] || []).map(r => `<li><b>${r.name}</b> — ${r.description}</li>`).join("");
+            h += `<h5>패턴</h5><ul>${pats}</ul>
+                <h5>보상</h5><ul>${rewards}</ul>
+                <p class="quote" style="color:${L.color}">「 ${quote(L.intro)} 」<br>「 ${quote(L.win)} 」</p>`;
+        } else {
+            h += `<p class="hint">🔒 처음 처치하면 패턴 정보가 공개됩니다.</p>`;
+        }
+        h += `</div>`;
     });
     return h;
+}
+
+// ---- 테스트: 정보 전체 개방 / 전체 잠금 ----
+function testUnlockAllInfo() {
+    const S = saveData.seen;
+    abilities.concat(INFINITE_ABILITIES).forEach(a => { S.a[a.id] = true; });
+    START_ABILITIES.forEach(a => { S.s[a.id] = true; });
+    Object.values(BOSS_REWARDS).forEach(l => l.forEach(r => { S.p[r.id] = true; }));
+    HARDSHIPS.forEach(h => { S.h[h.id] = { taken: 2, cleared: 1 }; });
+    Object.keys(BOSS_LINES).forEach(n => {
+        S.b[n] = { faced: 5, defeated: 3, asc: { 0: { faced: 3, defeated: 2 }, 1: { faced: 2, defeated: 1 } } };
+    });
+    saveData.clearedAsc = ASC_MAX;
+    saveData.clears = Math.max(saveData.clears, 1);
+    writeSave();
+    updateAscUI();
+    message.innerText = "[테스트] 모든 정보를 개방했습니다.";
+}
+function testLockAllInfo() {
+    saveData.seen = { a: {}, s: {}, p: {}, b: {}, h: {} };
+    saveData.clearedAsc = -1; saveData.selectedAsc = 0; saveData.clears = 0; saveData.bestScore = 0;
+    ascension = 0;
+    writeSave();
+    updateAscUI();
+    message.innerText = "[테스트] 모든 정보를 다시 잠갔습니다.";
 }
 
 // ---------- 환경설정 ----------

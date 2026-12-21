@@ -27,6 +27,7 @@ function hardshipFogXpMult() { return 1 + 0.5 * hardshipCount.fog; }
 function grantHardshipReward(id) {
     if (!id) return;
     hardshipCount[id]++;
+    recordHardship(id, true);
     const h = HARDSHIPS.find(x => x.id === id);
     if (id === "feast") setRawMaxHp(rawMaxHp);
     if (id === "blood") { bloodDouble = true; addXP(0); bloodDouble = false; }
@@ -79,6 +80,7 @@ function chooseStage(id) {
     if (!stageChoicePending) return;
     stageChoicePending = false;
     stageMode = id;
+    if (id) recordHardship(id, false);
     document.getElementById("upgradeScreen").style.display = "none";
     const h = HARDSHIPS.find(x => x.id === id);
     message.innerText = h ? "고난 '" + h.name + "' 시작! " + h.now : "평시로 진행합니다.";

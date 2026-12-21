@@ -42,3 +42,11 @@
 .set-nocombo #comboBanner { display: none !important; }
 .menuTabs.filter { flex-wrap: wrap; margin-top: -2px; }
 .menuTabs.filter .menuTab { padding: 4px 11px; font-size: 13px; }
+.menuTab.rarBtn { border-color: var(--rc); color: var(--rc); background: #0b1626; }
+.menuTab.rarBtn.on { background: var(--rc); color: #08121f; font-weight: bold; }
+.ascTable { width: 100%; border-collapse: collapse; font-size: 12.5px; margin: 4px 0; }
+.ascTable th, .ascTable td { text-align: left; padding: 2px 6px; border-bottom: 1px solid #1d3550; }
+.ascTable th { color: #8aa9c4; font-weight: normal; }
+.ascTable tr.total td { color: #ffd24a; font-weight: bold; }
+.infoItem h5 { margin: 8px 0 2px; color: #7fe8ff; font-size: 13px; }
+.infoItem .hint { color: #8aa9c4; }

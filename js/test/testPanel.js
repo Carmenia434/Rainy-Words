@@ -48,6 +48,8 @@ document.getElementById("message").insertAdjacentHTML("beforebegin", `<div id="t
         <button onclick="testToggleThreat('doubleSpawn')">위협: 추가 습격</button>
         <button onclick="testToggleThreat('brokenWord')">위협: 괴이 왜곡</button>
         <button onclick="testToggleThreat('eliteTrait')">위협: 정예 단련</button>
+        <button onclick="testUnlockAllInfo()">정보 전체 개방</button>
+        <button onclick="testLockAllInfo()">정보 전체 잠금</button>
     </div>
     <div class="testRow">
         <span>보상</span>
